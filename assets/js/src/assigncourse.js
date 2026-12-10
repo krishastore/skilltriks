@@ -25,7 +25,7 @@ jQuery(function($) {
         }
     });
 
-    let debounceTimers = {};
+    const debounceTimers = {};
 
     $('input[data-list]').on('input', function() {
         const $input = $(this);
@@ -38,7 +38,7 @@ jQuery(function($) {
         debounceTimers[listSelector] = setTimeout(() => {
             const query = $input.val().toLowerCase();
             let visibleCount = 0;
-            let visibleItems = [];
+            const visibleItems = [];
 
             $listItems.each(function() {
                 const text = $(this).text().toLowerCase();
@@ -187,7 +187,7 @@ jQuery(document).on('click', '.hideSnackbar', function (e) {
     e.preventDefault();
     jQuery(this).closest('.stlms-snackbar').removeClass('show');
     jQuery(this).closest('.stlms-snackbar').addClass('hide');
-    var url = new URL(window.location.href);
+    const url = new URL(window.location.href);
     url.searchParams.delete('status');
     window.history.replaceState(null, null, url.toString());
     clearTimeout(snackbarTimeout);
@@ -319,13 +319,13 @@ jQuery(function($) {
             $row = $row.prevAll('tr[data-key]').first();
         }
 
-        var courseName = $row.find('td').eq(0).text().trim();
-        var assignedTo = $row.find('td').eq(1).text().trim();
-        var timestamp = $row.find('td[data-date]').data('date') || '';
-        var formattedDate = '';
+        const courseName = $row.find('td').eq(0).text().trim();
+        const assignedTo = $row.find('td').eq(1).text().trim();
+        const timestamp = $row.find('td[data-date]').data('date') || '';
+        let formattedDate = '';
         const today = new Date().toISOString().split('T')[0];
         if (timestamp) {
-            var dateObj = new Date(timestamp * 1000);
+            const dateObj = new Date(timestamp * 1000);
             formattedDate = dateObj.toISOString().split('T')[0];
         }
 
@@ -354,7 +354,7 @@ jQuery('#myTable').on('click', '.stlms-assigned-course__button.edit, .stlms-assi
 function UpdateAssignCourse(actionType) {
     if (!currentActionKey) return;
 
-    let data = {
+    const data = {
         action: 'update_assign_course',
         type: actionType,
         key: currentActionKey,

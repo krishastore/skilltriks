@@ -102,12 +102,11 @@ window.wp = window.wp || {};
 		 * Snackbar notice.
 		 */
 		snackbarNotice: function (message) {
-			var _t = this;
 			$('.stlms-snackbar-notice').find('p').html(message);
 			$('.stlms-snackbar-notice').toggleClass('open', 1000);
 			if ($('.stlms-snackbar-notice').hasClass('open')) {
-				setTimeout(function () {
-					_t.snackbarNotice('');
+				setTimeout(() => {
+					this.snackbarNotice('');
 				}, 3000);
 			}
 		},
@@ -115,7 +114,7 @@ window.wp = window.wp || {};
 		 * Init sortable.
 		 */
 		initSortable: function (obj) {
-			var _this = obj;
+			const _this = obj;
 			// Drag curriculum section.
 			$('ul.stlms-quiz-qus-list', document)
 			.sortable({
@@ -164,8 +163,8 @@ window.wp = window.wp || {};
 			.disableSelection();
 		},
 		removeSection: function() {
-			var parentItem = $(this).parents('li');
-			var totalCurriculum = $('> li', $(this).parents('ul.stlms-quiz-qus-list'));
+			const parentItem = $(this).parents('li');
+			const totalCurriculum = $('> li', $(this).parents('ul.stlms-quiz-qus-list'));
 			if ( totalCurriculum.length > 1 ) {
 				parentItem.remove();
 				courseModule.inputRename('.stlms-quiz-qus-list > li');
@@ -174,14 +173,14 @@ window.wp = window.wp || {};
 			courseModule.resetCurriculum(parentItem);
 		},
 		removeSectionItem: function() {
-			var itemParent = $(this).parents('.stlms-quiz-qus-item__body');
+			const itemParent = $(this).parents('.stlms-quiz-qus-item__body');
 			$(this)
 			.parents('.stlms-curriculum-item')
 			.remove();
 			courseModule.countCurriculum(itemParent);
 		},
 		removeSettingItem: function() {
-			var parentGroup = $(this).parents('ul.cs-drag-list-group');
+			const parentGroup = $(this).parents('ul.cs-drag-list-group');
 			$(this)
 			.parents('li')
 			.remove();
@@ -195,7 +194,7 @@ window.wp = window.wp || {};
 		},
 		addMoreSettingItem: function() {
 			$('button[data-add_more="true"]', document).on('click', function(e) {
-				var newItem = $(this)
+				const newItem = $(this)
 				.parents('.stlms-cs-row')
 				.find('.stlms-cs-action')
 				.removeClass('hidden')
@@ -215,15 +214,15 @@ window.wp = window.wp || {};
 		 * Add media.
 		 */
 		addMedia: function() {
-			var _this = this;
+			const _this = this;
 			// On upload button click.
 			$( 'body' ).on( 'click', '.stlms-open-media', function( e ) {
 				e.preventDefault();
-				var libraryType = $(this).attr('data-library_type');
-				var allowedExt = $(this).attr('data-ext');
-				var button = $( this );
+				const libraryType = $(this).attr('data-library_type');
+				const allowedExt = $(this).attr('data-ext');
+				const button = $( this );
 
-				var wp_media_uploader = wp.media( {
+				const wp_media_uploader = wp.media( {
 					state: 'customState',
 					states: [
 						new wp.media.controller.Library({
@@ -236,16 +235,16 @@ window.wp = window.wp || {};
 						})
 					]
 				} ).on( 'select', function() { // it also has "open" and "close" events
-					var attachment = {
+					let attachment = {
 						id: 0,
 						name: '',
 						url: ''
 					};
-					var buttonText = courseObject.i18n.emptyMediaButtonTitle;
-					var mediaName  = courseObject.i18n.nullMediaMessage;
+					let buttonText = courseObject.i18n.emptyMediaButtonTitle;
+					let mediaName  = courseObject.i18n.nullMediaMessage;
 					if ( wp_media_uploader.state().get( 'selection' ).length ) {
 						attachment = wp_media_uploader.state().get( 'selection' ).first().toJSON();
-						var attachmentUrl = attachment.url;
+						const attachmentUrl = attachment.url;
 						mediaName = '<a href="' + attachmentUrl + '" target="_blank">' + attachmentUrl.split('/').pop() + '</a>';
 						buttonText = courseObject.i18n.MediaButtonTitle;
 						button.parent().find( 'input:hidden' ).val( attachment.id ).trigger( 'change' );
@@ -262,7 +261,7 @@ window.wp = window.wp || {};
 					.removeAttr('disabled');
 				} )
 				.once( 'uploader:ready', function() {
-					var uploader = wp_media_uploader.uploader.uploader.uploader;
+					const uploader = wp_media_uploader.uploader.uploader.uploader;
 					uploader.setOption(
 						'filters',
 						{
@@ -280,12 +279,12 @@ window.wp = window.wp || {};
 				} );
 
 				wp_media_uploader.on( 'open', function() {
-					var selectedVal = button.parent().find( 'input:hidden' ).val();
+					const selectedVal = button.parent().find( 'input:hidden' ).val();
 					if ( '' === selectedVal ) {
 						return;
 					}
-					var selection = wp_media_uploader.state().get('selection');
-					attachment = wp.media.attachment(selectedVal);
+					const selection = wp_media_uploader.state().get('selection');
+					const attachment = wp.media.attachment(selectedVal);
 					attachment.fetch();
 					selection.add( attachment ? [ attachment ] : [] );
 				} );
@@ -323,17 +322,17 @@ window.wp = window.wp || {};
 		 * Handle materials.
 		 */
 		handleMaterials: function() {
-			var _this = this;
+			const _this = this;
 			$(document).on('click', '.stlms-materials-box__footer button', function(e) {
-				var tmpl = $('#materials_item_tmpl').html();
-				var parentElement = $(this).parents('.stlms-materials-box').find('.stlms-materials-box__body .stlms-materials-list');
+				const tmpl = $('#materials_item_tmpl').html();
+				const parentElement = $(this).parents('.stlms-materials-box').find('.stlms-materials-box__body .stlms-materials-list');
 				$(tmpl).appendTo(parentElement);
 				_this.inputRename('.stlms-materials-item');
 				e.preventDefault();
 			});
 			$(document).on('change', '.material-type select', function() {
-				var type = $(this).val();
-				var parentElement = $(this).parents('.stlms-materials-item');
+				const type = $(this).val();
+				const parentElement = $(this).parents('.stlms-materials-item');
 				if ( 'external' === type ) {
 					$('[data-media_type="choose_file"]', parentElement).addClass('hidden');
 					$('[data-media_type="file_url"]', parentElement).removeClass('hidden');
@@ -363,9 +362,9 @@ window.wp = window.wp || {};
 
 			// Save Material
 			$(document).on('click', '.stlms-save-material', function(e) {
-				var parentElement = $(this).parents('.stlms-materials-list-item');
-				var fileTitle = $('input.material-file-title', parentElement ).val();
-				var typeText = $('option:selected', $(parentElement).find('.material-type select') ).text();
+				const parentElement = $(this).parents('.stlms-materials-list-item');
+				const fileTitle = $('input.material-file-title', parentElement ).val();
+				const typeText = $('option:selected', $(parentElement).find('.material-type select') ).text();
 				parentElement
 				.find('li.assignment-type')
 				.text(typeText)
@@ -382,9 +381,9 @@ window.wp = window.wp || {};
 			} );
 		},
 		handleCurriculum: function() {
-			var _this = this;
+			const _this = this;
 			$(document).on('keydown', '.stlms-curriculum-item-name', function(e){ 
-				var id = e.which || 0;
+				const id = e.which || 0;
 				if (id == 13) {
 					_this.createNewCurriculum(this);
 					e.preventDefault();
@@ -396,8 +395,8 @@ window.wp = window.wp || {};
 				e.preventDefault();
 			});
 			$(document).on('click', '.stlms-curriculum-type li', function(e){
-				var selectedType = $(this).attr('data-type');
-				var iconSelector = '.icon.' + selectedType + '-icon';
+				const selectedType = $(this).attr('data-type');
+				const iconSelector = '.icon.' + selectedType + '-icon';
 
 				$(this)
 				.parents('.stlms-curriculum-dd')
@@ -422,8 +421,8 @@ window.wp = window.wp || {};
 			});
 		},
 		createNewCurriculum: function(element) {
-			var currentItem = $(element).parents('.stlms-curriculum-item');
-			var itemName = currentItem.find('.stlms-curriculum-item-name').val().trim();
+			const currentItem = $(element).parents('.stlms-curriculum-item');
+			const itemName = currentItem.find('.stlms-curriculum-item-name').val().trim();
 			if ( '' === itemName ) {
 				return;
 			}
@@ -450,7 +449,7 @@ window.wp = window.wp || {};
 						.next('.curriculum-edit-item')
 						.attr('href', response.edit_link);
 
-						newItemHtml = currentItem.clone();
+						const newItemHtml = currentItem.clone();
 						// Clear input data.
 						currentItem.find('.stlms-curriculum-item-name').removeClass('ui-autocomplete-loading').val('');
 						currentItem.find('.stlms-curriculum-item-name').prev('input:hidden').val('');
@@ -474,11 +473,11 @@ window.wp = window.wp || {};
 			);
 		},
 		countCurriculum: function(element) {
-			var totalLesson = 0, totalQuiz = 0;
+			let totalLesson = 0, totalQuiz = 0;
 			$('.stlms-quiz-qus-item', element.parents('li')).find('.stlms-curriculum-item:not(:last)').each(function(){
-				var mainItemWrap = $(this).parents('.stlms-quiz-qus-item');
-				var headerPoints = mainItemWrap.find('.stlms-quiz-qus-point');
-				var selectedType = $(this).find('svg.quiz-icon:not(.hidden)').length ? 'quiz' : 'lesson';
+				const mainItemWrap = $(this).parents('.stlms-quiz-qus-item');
+				const headerPoints = mainItemWrap.find('.stlms-quiz-qus-point');
+				const selectedType = $(this).find('svg.quiz-icon:not(.hidden)').length ? 'quiz' : 'lesson';
 				if ( 'lesson' === selectedType ) {
 					totalLesson++;
 					// Update count.
@@ -513,7 +512,7 @@ window.wp = window.wp || {};
 			courseModule.inputRename('.stlms-quiz-qus-list > li');
 		},
 		addNewSection: function() {
-			var cloneItem = $(this).parent('.stlms-quiz-qus-footer').prev('ul.stlms-quiz-qus-list').find('> li:last').clone();
+			const cloneItem = $(this).parent('.stlms-quiz-qus-footer').prev('ul.stlms-quiz-qus-list').find('> li:last').clone();
 			courseModule.resetCurriculum(cloneItem);
 			$(this).parent('.stlms-quiz-qus-footer').prev('ul.stlms-quiz-qus-list').append(cloneItem);
 			courseModule.inputRename('.stlms-quiz-qus-list > li');
@@ -562,7 +561,7 @@ window.wp = window.wp || {};
 			});
 			// Select Items.
 			$(document).on('click', '.select-items', function(e) {
-				var parentElement = $(this).parents('.stlms-quiz-qus-item.active').addClass('opened-item');
+				const parentElement = $(this).parents('.stlms-quiz-qus-item.active').addClass('opened-item');
 				window.courseModule.addedItemsArray = $('input:hidden[name^="_stlms_course"]:not(:last)', parentElement)
 				.map(
 				function(){
@@ -574,8 +573,8 @@ window.wp = window.wp || {};
 			});
 
 			$(document).on('input', 'input.stlms-qus-bank-search', function () {
-				var searchBox = $(this);
-				var searchKeyword = searchBox.val();
+				const searchBox = $(this);
+				const searchKeyword = searchBox.val();
 				clearTimeout($.data(this, "timer"));
 				$(this).data( 'timer', setTimeout(function() {
 					searchBox
@@ -584,8 +583,8 @@ window.wp = window.wp || {};
 					.addClass("searching")
 					.find('.stlms-qus-list-scroll li')
 					.each(function(i, e) {
-						var text = jQuery(e).find('label').text().toLowerCase();
-						var matched = text.indexOf(searchKeyword.toLowerCase());
+						const text = jQuery(e).find('label').text().toLowerCase();
+						const matched = text.indexOf(searchKeyword.toLowerCase());
 						if ( matched >= 0 ) {
 							$(e).removeClass('hidden');
 							return;
@@ -608,7 +607,7 @@ window.wp = window.wp || {};
 			});
 
 			$(document).on('click', 'button[data-tab="assign-quiz-list"]', function() {
-				var currentTab = $(this);
+				const currentTab = $(this);
 				currentTab
 				.parents('.stlms-qus-bank-modal')
 				.addClass("searching")
@@ -632,7 +631,7 @@ window.wp = window.wp || {};
 			} );
 
 			$(document).on('change', '.stlms-choose-item', function () {
-				var totalChecked = $('input:checkbox:checked', $(this).parents('ul'));
+				const totalChecked = $('input:checkbox:checked', $(this).parents('ul'));
 				$(this)
 				.parents('.stlms-qus-bank-modal')
 				.find('.stlms-add-item')
@@ -646,7 +645,7 @@ window.wp = window.wp || {};
 			});
 
 			$(document).on('click', '.stlms-add-item', function (e) {
-				var _btn = $(this);
+				const _btn = $(this);
 				$('.stlms-choose-item:visible').attr('disabled', true);
 				_btn
 				.parent('div')
@@ -656,13 +655,13 @@ window.wp = window.wp || {};
 				.find('button')
 				.attr('disabled', true);
 
-				var selectType = $('.stlms-qus-bank-modal .stlms-tab.active').data('filter_type').replace('stlms_', '');
+				const selectType = $('.stlms-qus-bank-modal .stlms-tab.active').data('filter_type').replace('stlms_', '');
 				$('#curriculums_list ul li:not(.disabled-choose-item) .stlms-choose-item:checked').each(function(index, element){
-					var itemId = $(this).val();
-					var itemText = $(this).next('label').text();
+					const itemId = $(this).val();
+					const itemText = $(this).next('label').text();
 					// Insert new item.
-					var lastItem = $('.opened-item .stlms-curriculum-item:visible:last');
-					var newItemHtml = lastItem.clone();
+					const lastItem = $('.opened-item .stlms-curriculum-item:visible:last');
+					const newItemHtml = lastItem.clone();
 					$(newItemHtml)
 					.find('.stlms-curriculum-item-name')
 					.val(itemText)

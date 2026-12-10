@@ -2,8 +2,8 @@ import countdowntimer from '@countdowntimer/dist/js/jQuery.countdownTimer.js';
 
 jQuery(function ($) {
 	
-	var quizCountDownTimer = function(stopTimer) {
-		var timerElement = $(document).find('.stlms-quiz-countdown');
+	const quizCountDownTimer = function(stopTimer) {
+		const timerElement = $(document).find('.stlms-quiz-countdown');
 		if ( timerElement.length === 0 ) {
 			return;
 		}
@@ -11,9 +11,9 @@ jQuery(function ($) {
 			timerElement.countdowntimer('pause', 'pause');
 			return;
 		}
-		var startTimer = timerElement.data('timestamp');
-		var minutes = startTimer / 60;
-		var timerOptions = {
+		const startTimer = timerElement.data('timestamp');
+		const minutes = startTimer / 60;
+		const timerOptions = {
 			minutes: minutes,
 			seconds: 0,
 			displayFormat: 'MS',

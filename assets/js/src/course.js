@@ -309,12 +309,12 @@ window.wp = window.wp || {};
 		 */
 		refreshCurriculumIds: function () {
 			$('.stlms-quiz-qus-list > li').each(function (sectionIndex, section) {
-				var sectionNameId = 'stlms-section-name-' + sectionIndex;
-				var sectionDescId = 'stlms-section-desc-' + sectionIndex;
+				const sectionNameId = `stlms-section-name-${sectionIndex}`;
+				const sectionDescId = `stlms-section-desc-${sectionIndex}`;
 				$(section).find('.stlms-quiz-qus-name > input[type="text"]').attr('id', sectionNameId).prev('label').attr('for', sectionNameId);
 				$(section).find('.stlms-curriculum-desc > textarea').attr('id', sectionDescId).prev('label').attr('for', sectionDescId);
 				$(section).find('.stlms-curriculum-item').each(function (itemIndex, item) {
-					var itemNameId = 'stlms-curriculum-item-name-' + sectionIndex + '-' + itemIndex;
+					const itemNameId = `stlms-curriculum-item-name-${sectionIndex}-${itemIndex}`;
 					$(item).find('input.stlms-curriculum-item-name').attr('id', itemNameId).next('label').attr('for', itemNameId);
 				});
 			});

@@ -51,7 +51,8 @@ foreach ( $materials as $key => $material ) :
 			</div>
 			<div class="stlms-media-choose material-type">
 				<label for="stlms-course-material-method-<?php echo (int) $key; ?>"><?php esc_html_e( 'Method', 'skilltriks' ); ?></label>
-				<select id="stlms-course-material-method-<?php echo (int) $key; ?>" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[material][<?php echo (int) $key; ?>][method]">
+				<select id="stlms-course-material-method-<?php echo (int) $key; ?>"
+					name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[material][<?php echo (int) $key; ?>][method]">
 					<option value="upload"<?php selected( 'upload', $method ); ?>><?php esc_html_e( 'Upload', 'skilltriks' ); ?></option>
 					<option value="external"<?php selected( 'external', $method ); ?>><?php esc_html_e( 'External', 'skilltriks' ); ?></option>
 				</select>

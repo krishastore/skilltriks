@@ -28,7 +28,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 										<use xlink:href="<?php echo esc_url( STLMS_ASSETS ); ?>/images/sprite.svg#drag"></use>
 									</svg>
 								</div>
-								<label for="stlms-course-info-requirement-<?php echo (int) $index; ?>" class="screen-reader-text"><?php esc_html_e( 'Course Requirement', 'skilltriks' ); ?></label>
+								<label
+									for="stlms-course-info-requirement-<?php echo (int) $index; ?>"
+									class="screen-reader-text"
+								><?php esc_html_e( 'Course Requirement', 'skilltriks' ); ?></label>
 								<input
 									type="text"
 									id="stlms-course-info-requirement-<?php echo (int) $index; ?>"
@@ -68,7 +71,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 									<use xlink:href="<?php echo esc_url( STLMS_ASSETS ); ?>/images/sprite.svg#drag"></use>
 								</svg>
 							</div>
-							<label for="stlms-course-info-what-you-learn-<?php echo (int) $index; ?>" class="screen-reader-text"><?php esc_html_e( 'What You\'ll Learn', 'skilltriks' ); ?></label>
+							<label
+								for="stlms-course-info-what-you-learn-<?php echo (int) $index; ?>"
+								class="screen-reader-text"
+							><?php esc_html_e( 'What You\'ll Learn', 'skilltriks' ); ?></label>
 							<input
 								type="text"
 								id="stlms-course-info-what-you-learn-<?php echo (int) $index; ?>"
@@ -108,7 +114,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 									<use xlink:href="<?php echo esc_url( STLMS_ASSETS ); ?>/images/sprite.svg#drag"></use>
 								</svg>
 							</div>
-							<label for="stlms-course-info-skills-you-gain-<?php echo (int) $index; ?>" class="screen-reader-text"><?php esc_html_e( 'Skills You\'ll Gain', 'skilltriks' ); ?></label>
+							<label
+								for="stlms-course-info-skills-you-gain-<?php echo (int) $index; ?>"
+								class="screen-reader-text"
+							><?php esc_html_e( 'Skills You\'ll Gain', 'skilltriks' ); ?></label>
 							<input
 								type="text"
 								id="stlms-course-info-skills-you-gain-<?php echo (int) $index; ?>"
@@ -148,7 +157,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 									<use xlink:href="<?php echo esc_url( STLMS_ASSETS ); ?>/images/sprite.svg#drag"></use>
 								</svg>
 							</div>
-							<label for="stlms-course-info-course-includes-<?php echo (int) $index; ?>" class="screen-reader-text"><?php esc_html_e( 'This Course Includes', 'skilltriks' ); ?></label>
+							<label
+								for="stlms-course-info-course-includes-<?php echo (int) $index; ?>"
+								class="screen-reader-text"
+							><?php esc_html_e( 'This Course Includes', 'skilltriks' ); ?></label>
 							<input
 								type="text"
 								id="stlms-course-info-course-includes-<?php echo (int) $index; ?>"
@@ -186,7 +198,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 						<ul class="cs-drag-list cs-no-drag">
 							<li>
 								<div class="stlms-cs-drag-field">
-									<label for="stlms-course-info-faq-question-<?php echo (int) $key; ?>" class="screen-reader-text"><?php esc_html_e( 'FAQ Question', 'skilltriks' ); ?></label>
+									<label
+										for="stlms-course-info-faq-question-<?php echo (int) $key; ?>"
+										class="screen-reader-text"
+									><?php esc_html_e( 'FAQ Question', 'skilltriks' ); ?></label>
 									<input
 										type="text"
 										id="stlms-course-info-faq-question-<?php echo (int) $key; ?>"
@@ -205,7 +220,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 							</li>
 							<li>
 								<div class="stlms-cs-drag-field">
-									<label for="stlms-course-info-faq-answer-<?php echo (int) $key; ?>" class="screen-reader-text"><?php esc_html_e( 'FAQ Answer', 'skilltriks' ); ?></label>
+									<label
+										for="stlms-course-info-faq-answer-<?php echo (int) $key; ?>"
+										class="screen-reader-text"
+									><?php esc_html_e( 'FAQ Answer', 'skilltriks' ); ?></label>
 									<textarea
 										id="stlms-course-info-faq-answer-<?php echo (int) $key; ?>"
 										name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[information][faq_answer][]"

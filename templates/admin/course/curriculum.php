@@ -129,7 +129,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 										id="stlms-curriculum-item-name-<?php echo (int) $key; ?>-<?php echo (int) $item_index; ?>"
 										placeholder="<?php esc_attr_e( 'Add A New Item', 'skilltriks' ); ?>"
 										value="<?php echo ! empty( $item_title ) ? esc_attr( $item_title ) : ''; ?>"<?php echo '' !== $attached_id ? ' readonly' : ''; ?>>
-									<label for="stlms-curriculum-item-name-<?php echo (int) $key; ?>-<?php echo (int) $item_index; ?>" class="screen-reader-text"><?php esc_html_e( 'Curriculum Item Name', 'skilltriks' ); ?></label>
+									<label for="stlms-curriculum-item-name-<?php echo (int) $key; ?>-<?php echo (int) $item_index; ?>"
+										class="screen-reader-text"><?php esc_html_e( 'Curriculum Item Name', 'skilltriks' ); ?></label>
 									<div class="stlms-curriculum-item-action<?php echo empty( $attached_id ) ? ' hidden' : ''; ?>">
 										<?php if ( ! empty( $item_id ) && \is_post_type_viewable( get_post_type( $item_id ) ) ) : ?>
 											<a href="<?php echo esc_url( get_the_permalink( $item_id ) ); ?>" class="curriculum-view-item" target="_blank">
@@ -140,7 +141,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 										<?php endif; ?>
 										<?php $suffix = 'lesson' === $item_type ? $item_type . 's' : $item_type . 'zes'; ?>
 										<?php
-										$can_edit_item = ( current_user_can( 'edit_others_' . $suffix ) && current_user_can( 'edit_published_' . $suffix ) ) // phpcs:ignore WordPress.WP.Capabilities.Unknown
+										$can_edit_item = ( current_user_can( 'edit_others_' . $suffix ) // phpcs:ignore WordPress.WP.Capabilities.Unknown
+											&& current_user_can( 'edit_published_' . $suffix ) ) // phpcs:ignore WordPress.WP.Capabilities.Unknown
 											|| current_user_can( 'manage_options' );
 										?>
 										<?php if ( $can_edit_item ) : ?>

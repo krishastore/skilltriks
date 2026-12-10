@@ -58,7 +58,9 @@ class OverDueCourseNotification extends \ST\Lms\Helpers\Notification {
 		 *
 		 * @param string $subject Email subject.
 		 */
-		return $is_assigner ? apply_filters( 'stlms/over_due_course_assigner_notification/subject', $this->subject ) : apply_filters( 'stlms/over_due_course_notification/subject', $this->subject );
+		return $is_assigner
+			? apply_filters( 'stlms/over_due_course_assigner_notification/subject', $this->subject )
+			: apply_filters( 'stlms/over_due_course_notification/subject', $this->subject );
 	}
 
 	/**
@@ -95,7 +97,9 @@ class OverDueCourseNotification extends \ST\Lms\Helpers\Notification {
 		 *
 		 * @param string $message Email message template.
 		 */
-		return $is_assigner ? apply_filters( 'stlms/over_due_course_assigner_notification/message', $this->message ) : apply_filters( 'stlms/over_due_course_notification/message', $this->message );
+		return $is_assigner
+			? apply_filters( 'stlms/over_due_course_assigner_notification/message', $this->message )
+			: apply_filters( 'stlms/over_due_course_notification/message', $this->message );
 	}
 
 	/**

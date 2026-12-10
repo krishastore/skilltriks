@@ -35,7 +35,9 @@ $setting_tags = apply_filters(
 				$count = 0;
 				foreach ( $setting_tags as $key => $setting_tag ) :
 					?>
-					<a href="javascript:;" class="stlms-tab<?php echo 0 === $count ? ' active' : ''; ?>" data-tab="<?php echo esc_attr( $key ); ?>"><?php echo isset( $setting_tag['name'] ) ? esc_html( $setting_tag['name'] ) : ''; ?></a>
+					<a href="javascript:;"
+						class="stlms-tab<?php echo 0 === $count ? ' active' : ''; ?>"
+						data-tab="<?php echo esc_attr( $key ); ?>"><?php echo isset( $setting_tag['name'] ) ? esc_html( $setting_tag['name'] ) : ''; ?></a>
 					<?php
 					++$count;
 				endforeach;

@@ -305,6 +305,21 @@ window.wp = window.wp || {};
 			});
 		},
 		/**
+		 * Keep curriculum field ids unique and in sync with their labels after cloning.
+		 */
+		refreshCurriculumIds: function () {
+			$('.stlms-quiz-qus-list > li').each(function (sectionIndex, section) {
+				const sectionNameId = `stlms-section-name-${sectionIndex}`;
+				const sectionDescId = `stlms-section-desc-${sectionIndex}`;
+				$(section).find('.stlms-quiz-qus-name > input[type="text"]').attr('id', sectionNameId).prev('label').attr('for', sectionNameId);
+				$(section).find('.stlms-curriculum-desc > textarea').attr('id', sectionDescId).prev('label').attr('for', sectionDescId);
+				$(section).find('.stlms-curriculum-item').each(function (itemIndex, item) {
+					const itemNameId = `stlms-curriculum-item-name-${sectionIndex}-${itemIndex}`;
+					$(item).find('input.stlms-curriculum-item-name').attr('id', itemNameId).next('label').attr('for', itemNameId);
+				});
+			});
+		},
+		/**
 		 * Handle materials.
 		 */
 		handleMaterials: function() {
@@ -450,6 +465,7 @@ window.wp = window.wp || {};
 						$(newItemHtml).find('.stlms-curriculum-item-drag').find('.drag-icon').removeClass('hidden');
 						$(newItemHtml).find('.stlms-curriculum-item-action.hidden').removeClass('hidden');
 						$(newItemHtml).insertBefore(currentItem);
+						courseModule.refreshCurriculumIds();
 						courseModule.countCurriculum(currentItem);
 						courseModule.snackbarNotice(response.message);
 					}
@@ -501,6 +517,7 @@ window.wp = window.wp || {};
 			courseModule.resetCurriculum(cloneItem);
 			$(this).parent('.stlms-quiz-qus-footer').prev('ul.stlms-quiz-qus-list').append(cloneItem);
 			courseModule.inputRename('.stlms-quiz-qus-list > li');
+			courseModule.refreshCurriculumIds();
 		},
 		toggleAssessment: function() {
 			if ( '2' === $(this).val() ) {
@@ -667,6 +684,7 @@ window.wp = window.wp || {};
 					$(newItemHtml).insertBefore(lastItem);
 					courseModule.countCurriculum(lastItem);
 				});
+				courseModule.refreshCurriculumIds();
 				courseModule.snackbarNotice(courseObject?.i18n?.itemAddedMessage.replace('%s', selectType));
 				
 				$('.stlms-choose-item:visible').attr('disabled', false);

@@ -18,7 +18,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<ul class="cs-drag-list">
 					<?php foreach ( ST\Lms\stlms_evaluation_list( $last_quiz ) as $key => $evaluation ) : ?>
 						<li>
-							<label><input type="radio" value="<?php echo esc_attr( $key ); ?>" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[assessment][evaluation]"<?php checked( $key, $assessment['evaluation'] ); ?>> <?php echo isset( $evaluation['label'] ) ? esc_html( $evaluation['label'] ) : ''; ?></label>
+							<label for="stlms-course-assessment-evaluation-<?php echo esc_attr( $key ); ?>"><input
+								type="radio"
+								id="stlms-course-assessment-evaluation-<?php echo esc_attr( $key ); ?>"
+								value="<?php echo esc_attr( $key ); ?>"
+								name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[assessment][evaluation]"
+								<?php checked( $key, $assessment['evaluation'] ); ?>
+							> <?php echo isset( $evaluation['label'] ) ? esc_html( $evaluation['label'] ) : ''; ?></label>
 							<?php if ( ! empty( $evaluation['notice'] ) ) : ?>
 								<div class="stlms-cs-passing-grade">
 									<?php
@@ -47,7 +53,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<div class="stlms-cs-drag-list">
 				<ul class="cs-drag-list">
 					<li>
-						<input type="number" value="<?php echo esc_attr( $assessment['passing_grade'] ); ?>" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[assessment][passing_grade]" min="0" max="100" step="1">
+						<label for="stlms-course-assessment-passing-grade" class="screen-reader-text"><?php esc_html_e( 'Passing Grade', 'skilltriks' ); ?> (%)</label>
+						<input
+							type="number"
+							id="stlms-course-assessment-passing-grade"
+							value="<?php echo esc_attr( $assessment['passing_grade'] ); ?>"
+							name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[assessment][passing_grade]"
+							min="0"
+							max="100"
+							step="1"
+						>
 					</li>
 					<li><?php esc_html_e( 'The conditions that must be achieved to finish the course.', 'skilltriks' ); ?></li>
 				</ul>

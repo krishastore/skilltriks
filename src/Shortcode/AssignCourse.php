@@ -67,7 +67,15 @@ class AssignCourse extends \ST\Lms\Shortcode\Register {
 		$_user_id                     = (int) $_user_id;
 		$curr_user_id                 = get_current_user_id();
 
-		$course_assigned_by_me = get_user_meta( $curr_user_id, STLMS_COURSE_ASSIGN_BY_ME, true ) ? get_user_meta( $curr_user_id, STLMS_COURSE_ASSIGN_BY_ME, true ) : array();
+		$course_assigned_by_me = get_user_meta(
+			$curr_user_id,
+			STLMS_COURSE_ASSIGN_BY_ME,
+			true
+		) ? get_user_meta(
+			$curr_user_id,
+			STLMS_COURSE_ASSIGN_BY_ME,
+			true
+		) : array();
 		$course_assigned_to_me = get_user_meta( $_user_id, STLMS_COURSE_ASSIGN_TO_ME, true ) ? get_user_meta( $_user_id, STLMS_COURSE_ASSIGN_TO_ME, true ) : array();
 		$existing_users        = get_post_meta( $course_id, META_KEY_COURSE_ASSIGNED, true ) ? get_post_meta( $course_id, META_KEY_COURSE_ASSIGNED, true ) : array();
 
@@ -88,7 +96,15 @@ class AssignCourse extends \ST\Lms\Shortcode\Register {
 		}
 
 		if ( 'edit' === $type ) {
-			$course_assigned_by_me = get_user_meta( $curr_user_id, STLMS_COURSE_ASSIGN_BY_ME, true ) ? get_user_meta( $curr_user_id, STLMS_COURSE_ASSIGN_BY_ME, true ) : array();
+			$course_assigned_by_me = get_user_meta(
+				$curr_user_id,
+				STLMS_COURSE_ASSIGN_BY_ME,
+				true
+			) ? get_user_meta(
+				$curr_user_id,
+				STLMS_COURSE_ASSIGN_BY_ME,
+				true
+			) : array();
 			$course_assigned_to_me = get_user_meta( $_user_id, STLMS_COURSE_ASSIGN_TO_ME, true ) ? get_user_meta( $_user_id, STLMS_COURSE_ASSIGN_TO_ME, true ) : array();
 
 			$course_assigned_by_me[ "{$course_id}_{$_user_id}" ]     = $completion_date;

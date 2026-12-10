@@ -42,12 +42,17 @@ foreach ( $materials as $key => $material ) :
 		</ul>
 		<div class="stlms-materials-item hidden">
 			<div class="stlms-media-choose">
-				<label><?php esc_html_e( 'File Title', 'skilltriks' ); ?></label>
-				<input type="text" class="material-file-title" value="<?php echo isset( $material['title'] ) ? esc_attr( $material['title'] ) : ''; ?>" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[material][<?php echo (int) $key; ?>][title]" placeholder="<?php esc_attr_e( 'Enter File Title', 'skilltriks' ); ?>">
+				<label for="stlms-course-material-title-<?php echo (int) $key; ?>"><?php esc_html_e( 'File Title', 'skilltriks' ); ?></label>
+				<input type="text" class="material-file-title"
+					id="stlms-course-material-title-<?php echo (int) $key; ?>"
+					value="<?php echo isset( $material['title'] ) ? esc_attr( $material['title'] ) : ''; ?>"
+					name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[material][<?php echo (int) $key; ?>][title]"
+					placeholder="<?php esc_attr_e( 'Enter File Title', 'skilltriks' ); ?>">
 			</div>
 			<div class="stlms-media-choose material-type">
-				<label><?php esc_html_e( 'Method', 'skilltriks' ); ?></label>
-				<select name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[material][<?php echo (int) $key; ?>][method]">
+				<label for="stlms-course-material-method-<?php echo (int) $key; ?>"><?php esc_html_e( 'Method', 'skilltriks' ); ?></label>
+				<select id="stlms-course-material-method-<?php echo (int) $key; ?>"
+					name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[material][<?php echo (int) $key; ?>][method]">
 					<option value="upload"<?php selected( 'upload', $method ); ?>><?php esc_html_e( 'Upload', 'skilltriks' ); ?></option>
 					<option value="external"<?php selected( 'external', $method ); ?>><?php esc_html_e( 'External', 'skilltriks' ); ?></option>
 				</select>
@@ -57,18 +62,27 @@ foreach ( $materials as $key => $material ) :
 				<div class="stlms-media-file">
 				<?php if ( $media_id ) : ?>
 					<?php $fileurl = wp_get_attachment_url( $media_id ); ?>
-					<a href="javascript:;" class="stlms-open-media button" data-library_type="application/pdf, text/plain" data-ext="<?php echo esc_attr( apply_filters( 'stlms_lesson_allowed_material_types', 'pdf,txt' ) ); ?>"><?php esc_html_e( 'Change File', 'skilltriks' ); ?></a>
+					<a href="javascript:;" class="stlms-open-media button" data-library_type="application/pdf, text/plain"
+						data-ext="<?php echo esc_attr( apply_filters( 'stlms_lesson_allowed_material_types', 'pdf,txt' ) ); ?>"
+					><?php esc_html_e( 'Change File', 'skilltriks' ); ?></a>
 					<span class="stlms-media-name"><a href="<?php echo esc_url( $fileurl ); ?>" target="_blank"><?php echo esc_html( basename( $fileurl ) ); ?></a></span>
 				<?php else : ?>
-					<a href="javascript:;" class="stlms-open-media button" data-library_type="application/pdf, text/plain" data-ext="<?php echo esc_attr( apply_filters( 'stlms_lesson_allowed_material_types', 'pdf,txt' ) ); ?>"><?php esc_html_e( 'Choose File', 'skilltriks' ); ?></a>
+					<a href="javascript:;" class="stlms-open-media button" data-library_type="application/pdf, text/plain"
+						data-ext="<?php echo esc_attr( apply_filters( 'stlms_lesson_allowed_material_types', 'pdf,txt' ) ); ?>"
+					><?php esc_html_e( 'Choose File', 'skilltriks' ); ?></a>
 					<span class="stlms-media-name"><?php esc_html_e( 'No File Chosen', 'skilltriks' ); ?></span>
 				<?php endif; ?>
-					<input type="hidden" value="<?php echo esc_attr( $media_id ); ?>" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[material][<?php echo (int) $key; ?>][media_id]">
+					<input type="hidden" value="<?php echo esc_attr( $media_id ); ?>"
+						name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[material][<?php echo (int) $key; ?>][media_id]">
 				</div>
 			</div>
 			<div class="stlms-media-choose<?php echo esc_attr( 'external' !== $method ? ' hidden' : '' ); ?>" data-media_type="file_url">
-				<label><?php esc_html_e( 'File URL', 'skilltriks' ); ?></label>
-				<input type="text" value="<?php echo isset( $material['external_url'] ) ? esc_url( $material['external_url'] ) : ''; ?>" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[material][<?php echo (int) $key; ?>][external_url]" placeholder="<?php esc_attr_e( 'Enter File URL', 'skilltriks' ); ?>">
+				<label for="stlms-course-material-url-<?php echo (int) $key; ?>"><?php esc_html_e( 'File URL', 'skilltriks' ); ?></label>
+				<input type="text"
+					id="stlms-course-material-url-<?php echo (int) $key; ?>"
+					value="<?php echo isset( $material['external_url'] ) ? esc_url( $material['external_url'] ) : ''; ?>"
+					name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[material][<?php echo (int) $key; ?>][external_url]"
+					placeholder="<?php esc_attr_e( 'Enter File URL', 'skilltriks' ); ?>">
 			</div>
 			<?php do_action( 'stlms_course_material_item', $material, $this ); ?>
 			<div class="stlms-media-choose">

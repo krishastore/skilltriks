@@ -14,7 +14,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<div class="stlms-materials-box brd-0">
 			<div class="stlms-materials-box__header">
 				<h3><?php esc_html_e( 'Materials', 'skilltriks' ); ?></h3>
-				<p><?php echo esc_html( sprintf( __( 'Max Size: %s   |   Format: .PDF, .TXT', 'skilltriks' ), esc_html( size_format( $max_upload_size ) ) ) ); // phpcs:ignore WordPress.WP.I18n.MissingTranslatorsComment ?></p>
+				<p>
+					<?php
+					echo esc_html(
+						sprintf(
+							__( 'Max Size: %s   |   Format: .PDF, .TXT', 'skilltriks' ), // phpcs:ignore WordPress.WP.I18n.MissingTranslatorsComment
+							esc_html( size_format( $max_upload_size ) )
+						)
+					);
+					?>
+				</p>
 			</div>
 		</div>
 		<div class="stlms-materials-box">

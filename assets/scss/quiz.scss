@@ -180,7 +180,8 @@ $color_1: #23282d;
 	row-gap: 15px;
 	.inline-edit-quiz-item {
 		width: 48%;
-		label {
+		label,
+		.inline-edit-quiz-cat {
 			display: flex;
 			align-items: center;
 			width: 100%;

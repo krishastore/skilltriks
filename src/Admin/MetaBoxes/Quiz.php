@@ -285,15 +285,15 @@ class Quiz extends \ST\Lms\Admin\MetaBoxes\QuestionBank {
 			<div class="inline-edit-col inline-edit-<?php echo esc_attr( $column_name ); ?>">
 				<div class="inline-edit-quiz">
 					<div class="inline-edit-quiz-item stlms-passing-marks">
-						<label>
+						<label for="stlms-quick-edit-passing-marks">
 							<span class="title"><?php esc_html_e( 'Passing Marks', 'skilltriks' ); ?></span>
-							<input type="text" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[settings][passing_marks]">
+							<input type="text" id="stlms-quick-edit-passing-marks" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[settings][passing_marks]">
 						</label>
 					</div>
 					<div class="inline-edit-quiz-item">
-						<label>
+						<label for="stlms-quick-edit-status">
 							<span class="title"><?php esc_html_e( 'Status', 'skilltriks' ); ?></span>
-							<select name="_status">
+							<select id="stlms-quick-edit-status" name="_status">
 								<option value="publish"><?php esc_html_e( 'Published', 'skilltriks' ); ?></option>
 								<option value="pending"><?php esc_html_e( 'Pending Review', 'skilltriks' ); ?></option>
 								<option value="draft"><?php esc_html_e( 'Draft', 'skilltriks' ); ?></option>
@@ -301,26 +301,26 @@ class Quiz extends \ST\Lms\Admin\MetaBoxes\QuestionBank {
 						</label>
 					</div>
 					<div class="inline-edit-quiz-item">
-						<label>
+						<div class="inline-edit-quiz-cat">
 							<?php
 								$taxonomy = \ST\Lms\STLMS_QUIZ_TAXONOMY_LEVEL_1;
 							?>
-							<span class="title"><?php esc_html_e( 'Category (Level 1)', 'skilltriks' ); ?></span>
+							<span class="title inline-edit-categories-label"><?php esc_html_e( 'Category (Level 1)', 'skilltriks' ); ?></span>
 							<ul class="cat-checklist <?php echo esc_attr( $taxonomy ); ?>-checklist">
 								<?php wp_terms_checklist( 0, array( 'taxonomy' => $taxonomy ) ); ?>
 							</ul>
-						</label>
+						</div>
 					</div>
 					<div class="inline-edit-quiz-item">
-						<label>
+						<div class="inline-edit-quiz-cat">
 							<?php
 								$taxonomy = \ST\Lms\STLMS_QUIZ_TAXONOMY_LEVEL_2;
 							?>
-							<span class="title"><?php esc_html_e( 'Category (Level 2)', 'skilltriks' ); ?></span>
+							<span class="title inline-edit-categories-label"><?php esc_html_e( 'Category (Level 2)', 'skilltriks' ); ?></span>
 							<ul class="cat-checklist <?php echo esc_attr( $taxonomy ); ?>-checklist">
 								<?php wp_terms_checklist( 0, array( 'taxonomy' => $taxonomy ) ); ?>
 							</ul>
-						</label>
+						</div>
 					</div>
 				</div>
 			</div>

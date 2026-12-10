@@ -324,7 +324,7 @@ window.wp = window.wp || {};
 							return;
 						}
 						var selection = wp_media_uploader.state().get('selection');
-						attachment = wp.media.attachment(selectedVal);
+						var attachment = wp.media.attachment(selectedVal);
 						attachment.fetch();
 						selection.add( attachment ? [ attachment ] : [] );
 					} );

@@ -175,6 +175,7 @@ window.wp = window.wp || {};
    		 	$('.stlms-import-action .button-primary').on('click', function() {
 				$('#bulk-import-modal').prev().find('.ui-dialog-titlebar-close').trigger('click');
 			});
+			let cancelId, fileId, importType;
 			$(document).on('click', '.stlms-bulk-import-cancel', function(e) {
 				$('#bulk-import-cancel-modal').dialog('open');
 				e.preventDefault();
@@ -322,7 +323,7 @@ window.wp = window.wp || {};
 						return;
 					}
 					var selection = wp_media_uploader.state().get('selection');
-					attachment = wp.media.attachment(selectedVal);
+					const attachment = wp.media.attachment(selectedVal);
 					attachment.fetch();
 					selection.add( attachment ? [ attachment ] : [] );
 				} );
@@ -374,7 +375,7 @@ window.wp = window.wp || {};
 						if ( '' === selectedVal ) {
 							return;
 						}
-						attachment = wp.media.attachment(selectedVal);
+						const attachment = wp.media.attachment(selectedVal);
 						attachment.fetch();
 						selection.add( attachment ? [ attachment ] : [] );
 					});

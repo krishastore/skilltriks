@@ -31,7 +31,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 							</svg>
 						</div>
 						<div class="stlms-quiz-qus-name">
-							<input type="text" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[curriculum][<?php echo (int) $key; ?>][section_name]" placeholder="<?php esc_attr_e( 'Create New Section Name', 'skilltriks' ); ?>" value="<?php echo isset( $curriculum['section_name'] ) ? esc_attr( $curriculum['section_name'] ) : ''; ?>">
+							<input type="text"
+								name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[curriculum][<?php echo (int) $key; ?>][section_name]"
+								placeholder="<?php esc_attr_e( 'Create New Section Name', 'skilltriks' ); ?>"
+								value="<?php echo isset( $curriculum['section_name'] ) ? esc_attr( $curriculum['section_name'] ) : ''; ?>">
 							<div class="stlms-quiz-qus-point">
 								<ul>
 									<li class="lesson-count">
@@ -57,7 +60,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 					</div>
 					<div class="stlms-quiz-qus-item__body">
 						<div class="stlms-curriculum-desc">
-							<textarea name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[curriculum][<?php echo (int) $key; ?>][section_desc]" placeholder="<?php esc_attr_e( 'Section description..', 'skilltriks' ); ?>"><?php echo isset( $curriculum['section_desc'] ) ? esc_textarea( $curriculum['section_desc'] ) : ''; ?></textarea>
+							<textarea name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[curriculum][<?php echo (int) $key; ?>][section_desc]"
+								placeholder="<?php esc_attr_e( 'Section description..', 'skilltriks' ); ?>"
+							><?php echo isset( $curriculum['section_desc'] ) ? esc_textarea( $curriculum['section_desc'] ) : ''; ?></textarea>
 						</div>
 						<?php do_action( 'stlms_course_curriculum_section_field', $key, $this ); ?>
 						<div class="stlms-curriculum-item-list">
@@ -113,8 +118,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 											</ul>
 										<?php endif; ?>
 									</div>
-									<input type="hidden" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[curriculum][<?php echo (int) $key; ?>][items][]" value="<?php echo (int) $item_id; ?>">
-									<input type="text" class="stlms-curriculum-item-name" placeholder="<?php esc_attr_e( 'Add A New Item', 'skilltriks' ); ?>" value="<?php echo ! empty( $item_title ) ? esc_attr( $item_title ) : ''; ?>"<?php echo '' !== $attached_id ? ' readonly' : ''; ?>>
+									<input type="hidden"
+										name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[curriculum][<?php echo (int) $key; ?>][items][]"
+										value="<?php echo (int) $item_id; ?>">
+									<input type="text" class="stlms-curriculum-item-name"
+										placeholder="<?php esc_attr_e( 'Add A New Item', 'skilltriks' ); ?>"
+										value="<?php echo ! empty( $item_title ) ? esc_attr( $item_title ) : ''; ?>"<?php echo '' !== $attached_id ? ' readonly' : ''; ?>>
 									<div class="stlms-curriculum-item-action<?php echo empty( $attached_id ) ? ' hidden' : ''; ?>">
 										<?php if ( ! empty( $item_id ) && \is_post_type_viewable( get_post_type( $item_id ) ) ) : ?>
 											<a href="<?php echo esc_url( get_the_permalink( $item_id ) ); ?>" class="curriculum-view-item" target="_blank">
@@ -124,7 +133,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 											</a>
 										<?php endif; ?>
 										<?php $suffix = 'lesson' === $item_type ? $item_type . 's' : $item_type . 'zes'; ?>
-										<?php if ( ( current_user_can( 'edit_others_' . $suffix ) && current_user_can( 'edit_published_' . $suffix ) ) || ( current_user_can( 'manage_options' ) ) ) : // phpcs:ignore WordPress.WP.Capabilities.Unknown ?> 
+										<?php
+										if (
+											( current_user_can( 'edit_others_' . $suffix ) && current_user_can( 'edit_published_' . $suffix ) ) // phpcs:ignore WordPress.WP.Capabilities.Unknown
+											|| ( current_user_can( 'manage_options' ) )
+										) :
+										?> 
 										<a href="<?php echo esc_url( get_edit_post_link( $item_id, null ) ); ?>" class="curriculum-edit-item" target="_blank">
 											<svg class="icon" width="12" height="12">
 												<use xlink:href="<?php echo esc_url( STLMS_ASSETS ); ?>/images/sprite.svg#file-edit"></use>

@@ -47,7 +47,9 @@ $active_class    = '';
 				<?php esc_html_e( 'Show Course Certificate', 'skilltriks' ); ?>
 			</label>
 			<div>
-				<label><input type="checkbox" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[signature][certificate]" value="1" <?php checked( $has_certificate, 1 ); ?>><?php esc_html_e( 'Yes', 'skilltriks' ); ?></label>
+				<label><input type="checkbox"
+					name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[signature][certificate]"
+					value="1" <?php checked( $has_certificate, 1 ); ?>><?php esc_html_e( 'Yes', 'skilltriks' ); ?></label>
 			</div>
 		</div>
 		<div class="stlms-media-choose">
@@ -59,10 +61,14 @@ $active_class    = '';
 			if ( $image_id ) :
 				$image_url = wp_get_attachment_url( $image_id );
 				?>
-				<a href="javascript:;" class="stlms-open-media button" data-library_type="image" data-ext="<?php echo esc_attr( apply_filters( 'stlms_lesson_allowed_video_types', 'png,jpeg,jpg' ) ); ?>"><?php esc_html_e( 'Change File', 'skilltriks' ); ?></a>
+				<a href="javascript:;" class="stlms-open-media button" data-library_type="image"
+					data-ext="<?php echo esc_attr( apply_filters( 'stlms_lesson_allowed_video_types', 'png,jpeg,jpg' ) ); ?>"
+				><?php esc_html_e( 'Change File', 'skilltriks' ); ?></a>
 				<span class="stlms-media-name"><a href="<?php echo esc_url( $image_url ); ?>" target="_blank"><?php echo esc_html( basename( $image_url ) ); ?></a></span>
 			<?php else : ?>
-				<a href="javascript:;" class="stlms-open-media button" data-library_type="image" data-ext="<?php echo esc_attr( apply_filters( 'stlms_lesson_allowed_video_types', 'png,jpeg,jpg' ) ); ?>"><?php esc_html_e( 'Choose File', 'skilltriks' ); ?></a>
+				<a href="javascript:;" class="stlms-open-media button" data-library_type="image"
+					data-ext="<?php echo esc_attr( apply_filters( 'stlms_lesson_allowed_video_types', 'png,jpeg,jpg' ) ); ?>"
+				><?php esc_html_e( 'Choose File', 'skilltriks' ); ?></a>
 				<span class="stlms-media-name"><?php esc_html_e( 'No File Chosen', 'skilltriks' ); ?></span>
 			<?php endif; ?>
 				<input type="hidden" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[signature][image_id]" value="<?php echo (int) $image_id; ?>">
@@ -81,7 +87,8 @@ $active_class    = '';
 			<label>
 				<?php esc_html_e( 'Add text as signature', 'skilltriks' ); ?>
 			</label>
-			<input type="text" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[signature][text]" placeholder="<?php esc_attr_e( 'Eg. John Doe', 'skilltriks' ); ?>" value="<?php echo esc_html( $signature_text ); ?>">
+			<input type="text" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[signature][text]"
+				placeholder="<?php esc_attr_e( 'Eg. John Doe', 'skilltriks' ); ?>" value="<?php echo esc_html( $signature_text ); ?>">
 		</div>
 	</div>
 </div>

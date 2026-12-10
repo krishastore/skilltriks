@@ -14,8 +14,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<div class="stlms-qus-bank-modal">
 		<div class="stlms-tab-container">
 			<div class="stlms-tabs-nav">
-				<button class="stlms-tab active" data-tab="assign-quiz-list" data-filter_type="<?php echo esc_attr( \ST\Lms\STLMS_LESSON_CPT ); ?>"><?php esc_html_e( 'Lesson', 'skilltriks' ); ?></button>
-				<button class="stlms-tab" data-tab="assign-quiz-list" data-filter_type="<?php echo esc_attr( \ST\Lms\STLMS_QUIZ_CPT ); ?>"><?php esc_html_e( 'Quiz', 'skilltriks' ); ?></button>
+				<button class="stlms-tab active" data-tab="assign-quiz-list"
+					data-filter_type="<?php echo esc_attr( \ST\Lms\STLMS_LESSON_CPT ); ?>"><?php esc_html_e( 'Lesson', 'skilltriks' ); ?></button>
+				<button class="stlms-tab" data-tab="assign-quiz-list"
+					data-filter_type="<?php echo esc_attr( \ST\Lms\STLMS_QUIZ_CPT ); ?>"><?php esc_html_e( 'Quiz', 'skilltriks' ); ?></button>
 			</div>
 
 			<div class="stlms-tab-content active" data-tab="assign-quiz-list">
@@ -38,7 +40,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 							?>
 						<li class="<?php echo $disabled_item ? 'disabled-choose-item' : ''; ?>">
 							<div class="stlms-setting-checkbox">
-								<input type="checkbox" class="stlms-choose-item" id="stlms-qus-<?php echo (int) $key; ?>" value="<?php echo (int) $item->ID; ?>"<?php checked( true, $disabled_item, true ); ?>>
+								<input type="checkbox" class="stlms-choose-item" id="stlms-qus-<?php echo (int) $key; ?>"
+									value="<?php echo (int) $item->ID; ?>"<?php checked( true, $disabled_item, true ); ?>>
 								<label for="stlms-qus-<?php echo (int) $key; ?>"><?php echo esc_html( $item->post_title ); ?></label>
 							</div>
 						</li>
@@ -56,7 +59,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<div class="stlms-qus-bank-add">
 			<button class="button button-primary stlms-add-item" disabled><?php esc_html_e( 'Add', 'skilltriks' ); ?></button>
 			<span
-				class="stlms-qus-selected"><?php echo esc_html( sprintf( __( '%d Selected', 'skilltriks' ), 0 ) ); // phpcs:ignore WordPress.WP.I18n.MissingTranslatorsComment ?></span>
+				class="stlms-qus-selected"><?php
+				echo esc_html( sprintf( __( '%d Selected', 'skilltriks' ), 0 ) ); // phpcs:ignore WordPress.WP.I18n.MissingTranslatorsComment
+				?></span>
 			<span class="spinner"></span>
 		</div>
 	</div>

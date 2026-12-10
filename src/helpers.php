@@ -56,7 +56,12 @@ function column_post_author( $post_id = 0 ) {
 	);
 
 	$author_link = esc_url_raw( add_query_arg( $args, 'edit.php' ) );
-	return sprintf( '<span class="post-author">%s<a href="%s">%s</a></span>', get_avatar( get_the_author_meta( 'ID' ), 32 ), esc_url( $author_link ), get_the_author() );
+	return sprintf(
+		'<span class="post-author">%s<a href="%s">%s</a></span>',
+		get_avatar( get_the_author_meta( 'ID' ), 32 ),
+		esc_url( $author_link ),
+		get_the_author()
+	);
 }
 
 /**
@@ -134,7 +139,12 @@ function stlms_evaluation_list( $quiz_id = 0 ) {
 		2 => array(
 			'label'  => __( 'Evaluate via results of the final quiz / last quiz', 'skilltriks' ),
 			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped, WordPress.WP.I18n.MissingTranslatorsComment
-			'notice' => $quiz_id ? sprintf( __( 'Passing Marks: %1$s - Edit <a href="%2$s" target="_blank">%3$s</a>', 'skilltriks' ), $passing_marks, esc_url( get_edit_post_link( $quiz_id, '' ) ), get_the_title( $quiz_id ) ) : __( 'No Quiz in this course!	', 'skilltriks' ),
+			'notice' => $quiz_id ? sprintf(
+				__( 'Passing Marks: %1$s - Edit <a href="%2$s" target="_blank">%3$s</a>', 'skilltriks' ),
+				$passing_marks,
+				esc_url( get_edit_post_link( $quiz_id, '' ) ),
+				get_the_title( $quiz_id )
+			) : __( 'No Quiz in this course!	', 'skilltriks' ),
 		),
 		3 => array(
 			'label' => __( 'Evaluate via passed quizzes', 'skilltriks' ),
@@ -194,7 +204,11 @@ function locate_template( $template ) {
 		$template = get_stylesheet_directory() . '/skilltriks/' . $layout . '/' . $template;
 	} elseif ( file_exists( get_template_directory() . '/skilltriks/' . $layout . '/' . $template ) ) {
 		$template = get_template_directory() . '/skilltriks/' . $layout . '/' . $template;
-	} elseif ( 'default' !== $layout && defined( 'STLMSTP_ADDONS_TEMPLATEPATH' ) && file_exists( STLMSTP_ADDONS_TEMPLATEPATH . '/' . $layout . '/' . $template ) ) {
+	} elseif (
+		'default' !== $layout
+		&& defined( 'STLMSTP_ADDONS_TEMPLATEPATH' )
+		&& file_exists( STLMSTP_ADDONS_TEMPLATEPATH . '/' . $layout . '/' . $template )
+	) {
 		$template = STLMSTP_ADDONS_TEMPLATEPATH . '/' . $layout . '/' . $template;
 	} elseif ( defined( 'STLMS_PRO_TEMPLATEPATH' ) && file_exists( STLMS_PRO_TEMPLATEPATH . '/' . $template ) ) {
 		$template = STLMS_PRO_TEMPLATEPATH . '/' . $template;
@@ -578,7 +592,8 @@ function fetch_import_data( $status = 0, $status_count = false ) {
 	$import_log = get_transient( 'stlms_import_data' );
 
 	if ( empty( $status ) ) {
-		$status = ! empty( $_REQUEST['status'] ) ? trim( sanitize_text_field( wp_unslash( $_REQUEST['status'] ) ) ) : ''; //phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$status = ! empty( $_REQUEST['status'] )
+			? trim( sanitize_text_field( wp_unslash( $_REQUEST['status'] ) ) ) : ''; //phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	}
 
 	if ( ! empty( $import_log ) ) {
@@ -819,7 +834,18 @@ function layout_typographies() {
 			'letter_spacing'  => array( '1px', '2px', '3px', '4px', '5px' ),
 			'text_decoration' => array( 'none', 'line-through', 'overline', 'underline' ),
 		),
-		'tag'        => array( 'heading_1', 'heading_2', 'heading_3', 'heading_4', 'heading_5', 'heading_6', 'paragraph', 'paragraph_large', 'paragraph_small', 'link' ),
+		'tag'        => array(
+			'heading_1',
+			'heading_2',
+			'heading_3',
+			'heading_4',
+			'heading_5',
+			'heading_6',
+			'paragraph',
+			'paragraph_large',
+			'paragraph_small',
+			'link'
+		),
 	);
 
 	return $layout;

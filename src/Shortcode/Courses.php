@@ -141,7 +141,9 @@ class Courses extends \ST\Lms\Shortcode\Register implements \ST\Lms\Interfaces\C
 	public function single_course_action_bar( $course_id ) {
 		global $stlms_course_data;
 		$curriculums     = isset( $stlms_course_data['curriculums'] ) ? $stlms_course_data['curriculums'] : array();
-		$curriculum_type = isset( $stlms_course_data['current_curriculum']['media']['media_type'] ) ? $stlms_course_data['current_curriculum']['media']['media_type'] : '';
+		$curriculum_type = isset( $stlms_course_data['current_curriculum']['media']['media_type'] )
+			? $stlms_course_data['current_curriculum']['media']['media_type']
+			: '';
 		$current_item    = isset( $stlms_course_data['current_curriculum']['item_id'] ) ? $stlms_course_data['current_curriculum']['item_id'] : 0;
 		load_template(
 			\ST\Lms\locate_template( 'action-bar.php' ),
@@ -197,7 +199,13 @@ class Courses extends \ST\Lms\Shortcode\Register implements \ST\Lms\Interfaces\C
 	 * Handle template redirect hook.
 	 */
 	public function template_redirect() {
-		if ( ( ! is_user_logged_in() ) && ( is_singular( \ST\Lms\STLMS_COURSE_CPT ) || is_page( array( 'stlms-my-learning', 'courses', 'stlms-notifications', 'stlms-user-profile', 'stlms-landing' ) ) ) ) {
+		if (
+			( ! is_user_logged_in() )
+			&& (
+				is_singular( \ST\Lms\STLMS_COURSE_CPT )
+				|| is_page( array( 'stlms-my-learning', 'courses', 'stlms-notifications', 'stlms-user-profile', 'stlms-landing' ) )
+			)
+		) {
 			wp_safe_redirect( \ST\Lms\get_page_url( 'login' ) );
 			exit;
 		}
@@ -560,7 +568,8 @@ class Courses extends \ST\Lms\Shortcode\Register implements \ST\Lms\Interfaces\C
 				max-height: 60px;
 			}
 			div.stlms-date{
-				position: absolute; right: 35mm; bottom: 40mm; width: 240px; text-align: center; font-family: inter !important; font-size: 20px; font-weight: bold; color: #012c58;
+				position: absolute; right: 35mm; bottom: 40mm; width: 240px; text-align: center;
+				font-family: inter !important; font-size: 20px; font-weight: bold; color: #012c58;
 			}
 			.pdf-image {
 				max-width: 260px; 
@@ -581,11 +590,15 @@ class Courses extends \ST\Lms\Shortcode\Register implements \ST\Lms\Interfaces\C
 		if ( ! empty( $signature['text'] ) ) {
 			$mpdf->WriteHTML( '<div class="stlms-text-sign">' . esc_html( $signature['text'] ) . '</div>' );
 		} elseif ( ! empty( $signature['image_id'] ) ) {
-			// phpcs:ignore PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
-			$mpdf->WriteHTML( '<div class="stlms-image-sign"><img class="sign-image" src="' . esc_url( wp_get_attachment_image_url( $signature['image_id'] ) ) . '" /></div>' );
+			$mpdf->WriteHTML(
+				// phpcs:ignore PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
+				'<div class="stlms-image-sign"><img class="sign-image" src="' . esc_url( wp_get_attachment_image_url( $signature['image_id'] ) ) . '" /></div>'
+			);
 		} elseif ( ! empty( $fallback_signature ) ) {
-			// phpcs:ignore PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
-			$mpdf->WriteHTML( '<div class="stlms-image-sign"><img class="sign-image" src="' . esc_url( wp_get_attachment_image_url( $fallback_signature ) ) . '" /></div>' );
+			$mpdf->WriteHTML(
+				// phpcs:ignore PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
+				'<div class="stlms-image-sign"><img class="sign-image" src="' . esc_url( wp_get_attachment_image_url( $fallback_signature ) ) . '" /></div>'
+			);
 		}
 		$mpdf->WriteHTML( '<div class="stlms-date">' . esc_html( $date ) . '</div>' );
 		$mpdf->SetY( 160 );

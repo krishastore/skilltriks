@@ -43,7 +43,8 @@ class SubscribeNotice {
 	/**
 	 * Brevo form endpoint the subscribe form posts to.
 	 */
-	const BREVO_FORM_ACTION = 'https://d44a4db5.sibforms.com/serve/MUIFADdEsCUjrSZqxajtphXru_MSVco6uSYbmqK1miGF_0t5dF7WaddPS4R-2udYbBEmvQ5dqgI_1w6p5iCx91mRXo9JQcCOazr5_CtWZBX70RygkWP5-ugDNhJ3RF2SzVlUdXbZpOZYvwyLSzSZ_EkAVL3zhV4zYuuDzcVRpEH8tNZbtQKBPoD1GDTgRnyxELQdMuEQbXUFtMdS0g==';
+	const BREVO_FORM_ACTION = 'https://d44a4db5.sibforms.com/serve/MUIFADdEsCUjrSZqxajtphXru_MSVco6uSYbmqK1miGF_0t5dF7WaddPS4R-2udYbBEmvQ5dqgI_1w6p5iCx91mRXo9JQ'
+		. 'cCOazr5_CtWZBX70RygkWP5-ugDNhJ3RF2SzVlUdXbZpOZYvwyLSzSZ_EkAVL3zhV4zYuuDzcVRpEH8tNZbtQKBPoD1GDTgRnyxELQdMuEQbXUFtMdS0g==';
 
 	/**
 	 * The main instance var.
@@ -238,7 +239,9 @@ class SubscribeNotice {
 							<label for="stlms_subscribe_firstname"><?php esc_html_e( 'First Name', 'skilltriks' ); ?></label>
 							<div class="stlms-subscribe-input">
 								<span class="dashicons dashicons-admin-users" aria-hidden="true"></span>
-								<input type="text" id="stlms_subscribe_firstname" name="FIRSTNAME" maxlength="200" autocomplete="given-name" placeholder="<?php esc_attr_e( 'John', 'skilltriks' ); ?>" value="<?php echo esc_attr( $default_name ); ?>" />
+								<input type="text" id="stlms_subscribe_firstname" name="FIRSTNAME" maxlength="200" autocomplete="given-name"
+									placeholder="<?php esc_attr_e( 'John', 'skilltriks' ); ?>"
+									value="<?php echo esc_attr( $default_name ); ?>" />
 							</div>
 						</div>
 
@@ -246,7 +249,9 @@ class SubscribeNotice {
 							<label for="stlms_subscribe_email"><?php esc_html_e( 'Email Address', 'skilltriks' ); ?></label>
 							<div class="stlms-subscribe-input stlms-subscribe-input--email">
 								<span class="dashicons dashicons-email-alt" aria-hidden="true"></span>
-								<input type="email" id="stlms_subscribe_email" name="EMAIL" autocomplete="email" placeholder="<?php esc_attr_e( 'you@company.com', 'skilltriks' ); ?>" value="<?php echo esc_attr( $default_email ); ?>" required />
+								<input type="email" id="stlms_subscribe_email" name="EMAIL" autocomplete="email"
+									placeholder="<?php esc_attr_e( 'you@company.com', 'skilltriks' ); ?>"
+									value="<?php echo esc_attr( $default_email ); ?>" required />
 							</div>
 						</div>
 					</div>
@@ -278,7 +283,12 @@ class SubscribeNotice {
 							<p class="stlms-subscribe-success-title"><?php esc_html_e( "You're All Set!", 'skilltriks' ); ?></p>
 							<span class="stlms-subscribe-pill"><?php esc_html_e( 'Subscription successful', 'skilltriks' ); ?></span>
 						</div>
-						<p class="stlms-subscribe-success-text"><?php esc_html_e( "You're now subscribed to SkillTriks updates. We'll keep you informed about new features, product improvements, and LMS best practices.", 'skilltriks' ); ?></p>
+						<p class="stlms-subscribe-success-text"><?php
+						esc_html_e(
+							"You're now subscribed to SkillTriks updates. We'll keep you informed about new features, product improvements, and LMS best practices.",
+							'skilltriks'
+						);
+						?></p>
 					</div>
 				</div>
 			</div>

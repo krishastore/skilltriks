@@ -28,7 +28,7 @@ window.wp = window.wp || {};
 			 * Snackbar notice.
 			 */
 			snackbarNotice: function (message) {
-				var _t = this;
+				const _t = this;
 				$('.stlms-snackbar-notice').find('p').html(message);
 				$('.stlms-snackbar-notice').toggleClass('open', 1000);
 				if ($('.stlms-snackbar-notice').hasClass('open')) {
@@ -42,7 +42,7 @@ window.wp = window.wp || {};
 			 * Initializes the inline editor.
 			 */
 			init: function () {
-				var _this = this;
+				const _this = this;
 				_this.dialogInit();
 				_this.addMedia();
 				_this.handleMaterials();
@@ -55,15 +55,15 @@ window.wp = window.wp || {};
 				// Inline quick edit.
 				$(document).on('click', '.post-type-stlms_lesson .button-link.editinline', function(e) {
 					e.preventDefault();
-					var  currentRow = $(this).parents('tr');
-					var editRow = currentRow.next('tr.hidden').next('tr.inline-edit-row');
+					const currentRow = $(this).parents('tr');
+					const editRow = currentRow.next('tr.hidden').next('tr.inline-edit-row');
 
 					$('.inline-edit-private', editRow).parents('div.inline-edit-group').remove();
-					var rightCustomBox = $('.inline-edit-col-right:not(.inline-edit-lesson):visible', editRow);
-					var selectedStatus = $('select', rightCustomBox).val();
-					var duration = $("td.duration.column-duration span.duration-val", currentRow).text();
-					var durationType = $("td.duration.column-duration span.duration-type", currentRow).text();
-					var selectedCourses = $("td.course.column-course a[data-course_id]", currentRow).map(function() {
+					const rightCustomBox = $('.inline-edit-col-right:not(.inline-edit-lesson):visible', editRow);
+					const selectedStatus = $('select', rightCustomBox).val();
+					const duration = $("td.duration.column-duration span.duration-val", currentRow).text();
+					const durationType = $("td.duration.column-duration span.duration-type", currentRow).text();
+					const selectedCourses = $("td.course.column-course a[data-course_id]", currentRow).map(function() {
 						return $(this).data('course_id');
 					}).get();
 					$(' > *', rightCustomBox).appendTo('.inline-edit-col-left:visible');
@@ -82,7 +82,7 @@ window.wp = window.wp || {};
 			 * Dialog box.
 			 */
 			dialogInit: function () {
-				var _this = this;
+				const _this = this;
 				$('#course_list_modal').dialog({
 					title: lessonObject.i18n.PopupTitle,
 					dialogClass: "wp-dialog stlms-modal",
@@ -113,7 +113,7 @@ window.wp = window.wp || {};
 				});
 
 				$(document).on('change', '.stlms-choose-course', function () {
-					var totalChecked = $("input:checkbox:checked", $(this).parents('ul'));
+					const totalChecked = $("input:checkbox:checked", $(this).parents('ul'));
 					$(this)
 					.parents('.stlms-qus-bank-modal')
 					.find('.stlms-add-course')
@@ -127,13 +127,13 @@ window.wp = window.wp || {};
 				});
 
 				$(document).on('click', '.stlms-add-course', function (e) {
-					var _btn = $(this);
-					var courseIds = $('.stlms-choose-course:checked')
+					const _btn = $(this);
+					const courseIds = $('.stlms-choose-course:checked')
 					.map(function () {
 						return $(this).val();
 					})
 					.get();
-					var postId = $('#post_ID').val();
+					const postId = $('#post_ID').val();
 
 					$('.stlms-choose-quiz:visible').attr('disabled', true);
 					_btn.parent('div')
@@ -166,8 +166,8 @@ window.wp = window.wp || {};
 				});
 
 				$(document).on('input', 'input.stlms-qus-bank-search', function () {
-					var searchBox = $(this);
-					var searchKeyword = searchBox.val();
+					const searchBox = $(this);
+					const searchKeyword = searchBox.val();
 					clearTimeout($.data(this, "timer"));
 					$(this).data( 'timer', setTimeout(function() {
 						searchBox
@@ -176,8 +176,8 @@ window.wp = window.wp || {};
 						.addClass("searching")
 						.find('.stlms-qus-list-scroll li')
 						.each(function(i, e) {
-							var text = jQuery(e).find('label').text().toLowerCase();
-							var matched = text.indexOf(searchKeyword.toLowerCase());
+							const text = jQuery(e).find('label').text().toLowerCase();
+							const matched = text.indexOf(searchKeyword.toLowerCase());
 							if ( matched >= 0 ) {
 								$(e).removeClass('hidden');
 								return;
@@ -234,10 +234,10 @@ window.wp = window.wp || {};
 			 * Add media.
 			 */
 			addMedia: function() {
-				var _this = this;
+				const _this = this;
 				// Change media type.
 				$(document).on('change', '.media-type-select input:radio', function() {
-					var mediaType = $(this).val();
+					const mediaType = $(this).val();
 					if ( 'text' === mediaType ) {
 						$('.stlms-video-type-box').addClass('hidden');
 						$('.lesson-media-editor').removeClass('hidden');
@@ -257,11 +257,11 @@ window.wp = window.wp || {};
 				// On upload button click.
 				$( 'body' ).on( 'click', '.stlms-open-media', function( e ) {
 					e.preventDefault();
-					var libraryType = $(this).attr('data-library_type');
-					var allowedExt = $(this).attr('data-ext');
-					var button = $( this );
+					const libraryType = $(this).attr('data-library_type');
+					const allowedExt = $(this).attr('data-ext');
+					const button = $( this );
 
-					var wp_media_uploader = wp.media( {
+					const wp_media_uploader = wp.media( {
 						state: 'customState',
 						states: [
 							new wp.media.controller.Library({
@@ -274,16 +274,16 @@ window.wp = window.wp || {};
 							})
 						]
 					} ).on( 'select', function() { // it also has "open" and "close" events
-						var attachment = {
+						let attachment = {
 							id: 0,
 							name: '',
 							url: ''
 						};
-						var buttonText = lessonObject.i18n.emptyMediaButtonTitle;
-						var mediaName  = lessonObject.i18n.nullMediaMessage;
+						let buttonText = lessonObject.i18n.emptyMediaButtonTitle;
+						let mediaName  = lessonObject.i18n.nullMediaMessage;
 						if ( wp_media_uploader.state().get( 'selection' ).length ) {
 							attachment = wp_media_uploader.state().get( 'selection' ).first().toJSON();
-							var attachmentUrl = attachment.url;
+							const attachmentUrl = attachment.url;
 							mediaName = '<a href="' + attachmentUrl + '" target="_blank">' + attachmentUrl.split('/').pop() + '</a>';
 							buttonText = lessonObject.i18n.MediaButtonTitle;
 					  	}
@@ -301,7 +301,7 @@ window.wp = window.wp || {};
 						.removeAttr('disabled');
 					} )
 					.once( 'uploader:ready', function() {
-						var uploader = wp_media_uploader.uploader.uploader.uploader;
+						const uploader = wp_media_uploader.uploader.uploader.uploader;
 						uploader.setOption(
 							'filters',
 							{
@@ -319,12 +319,12 @@ window.wp = window.wp || {};
 					} );
 
 					wp_media_uploader.on( 'open', function() {
-						var selectedVal = button.parent().find( 'input:hidden' ).val();
+						const selectedVal = button.parent().find( 'input:hidden' ).val();
 						if ( '' === selectedVal ) {
 							return;
 						}
-						var selection = wp_media_uploader.state().get('selection');
-						var attachment = wp.media.attachment(selectedVal);
+						const selection = wp_media_uploader.state().get('selection');
+						const attachment = wp.media.attachment(selectedVal);
 						attachment.fetch();
 						selection.add( attachment ? [ attachment ] : [] );
 					} );
@@ -349,17 +349,17 @@ window.wp = window.wp || {};
 			 * Handle materials.
 			 */
 			handleMaterials: function() {
-				var _this = this;
+				const _this = this;
 				$(document).on('click', '.stlms-materials-box__footer button', function(e) {
-					var tmpl = $('#materials_item_tmpl').html();
-					var parentElement = $(this).parents('.stlms-materials-box').find('.stlms-materials-box__body .stlms-materials-list');
+					const tmpl = $('#materials_item_tmpl').html();
+					const parentElement = $(this).parents('.stlms-materials-box').find('.stlms-materials-box__body .stlms-materials-list');
 					$(tmpl).appendTo(parentElement);
 					_this.inputRename();
 					e.preventDefault();
 				});
 				$(document).on('change', '.material-type select', function() {
-					var type = $(this).val();
-					var parentElement = $(this).parents('.stlms-materials-item');
+					const type = $(this).val();
+					const parentElement = $(this).parents('.stlms-materials-item');
 					if ( 'external' === type ) {
 						$('[data-media_type="choose_file"]', parentElement).addClass('hidden');
 						$('[data-media_type="file_url"]', parentElement).removeClass('hidden');
@@ -389,9 +389,9 @@ window.wp = window.wp || {};
 
 				// Save Material
 				$(document).on('click', '.stlms-save-material', function(e) {
-					var parentElement = $(this).parents('.stlms-materials-list-item');
-					var fileTitle = $('input.material-file-title', parentElement ).val();
-					var typeText = $('option:selected', $(parentElement).find('.material-type select') ).text();
+					const parentElement = $(this).parents('.stlms-materials-list-item');
+					const fileTitle = $('input.material-file-title', parentElement ).val();
+					const typeText = $('option:selected', $(parentElement).find('.material-type select') ).text();
 					parentElement
 					.find('li.assignment-type')
 					.text(typeText)

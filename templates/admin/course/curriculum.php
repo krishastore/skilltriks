@@ -31,7 +31,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 							</svg>
 						</div>
 						<div class="stlms-quiz-qus-name">
+							<label for="stlms-section-name-<?php echo (int) $key; ?>" class="screen-reader-text"><?php esc_html_e( 'Section Name', 'skilltriks' ); ?></label>
 							<input type="text"
+								id="stlms-section-name-<?php echo (int) $key; ?>"
 								name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[curriculum][<?php echo (int) $key; ?>][section_name]"
 								placeholder="<?php esc_attr_e( 'Create New Section Name', 'skilltriks' ); ?>"
 								value="<?php echo isset( $curriculum['section_name'] ) ? esc_attr( $curriculum['section_name'] ) : ''; ?>">
@@ -60,14 +62,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 					</div>
 					<div class="stlms-quiz-qus-item__body">
 						<div class="stlms-curriculum-desc">
-							<textarea name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[curriculum][<?php echo (int) $key; ?>][section_desc]"
+							<label for="stlms-section-desc-<?php echo (int) $key; ?>" class="screen-reader-text"><?php esc_html_e( 'Section Description', 'skilltriks' ); ?></label>
+							<textarea id="stlms-section-desc-<?php echo (int) $key; ?>"
+								name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[curriculum][<?php echo (int) $key; ?>][section_desc]"
 								placeholder="<?php esc_attr_e( 'Section description..', 'skilltriks' ); ?>"
 							><?php echo isset( $curriculum['section_desc'] ) ? esc_textarea( $curriculum['section_desc'] ) : ''; ?></textarea>
 						</div>
 						<?php do_action( 'stlms_course_curriculum_section_field', $key, $this ); ?>
 						<div class="stlms-curriculum-item-list">
 							<?php
-							foreach ( $items as $attached_id ) :
+							foreach ( $items as $item_index => $attached_id ) :
 								$item_id        = $attached_id;
 								$item_title     = $attached_id ? get_the_title( $attached_id ) : '';
 								$item_post_type = $attached_id ? get_post_type( $attached_id ) : '';
@@ -122,8 +126,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 										name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[curriculum][<?php echo (int) $key; ?>][items][]"
 										value="<?php echo (int) $item_id; ?>">
 									<input type="text" class="stlms-curriculum-item-name"
+										id="stlms-curriculum-item-name-<?php echo (int) $key; ?>-<?php echo (int) $item_index; ?>"
 										placeholder="<?php esc_attr_e( 'Add A New Item', 'skilltriks' ); ?>"
 										value="<?php echo ! empty( $item_title ) ? esc_attr( $item_title ) : ''; ?>"<?php echo '' !== $attached_id ? ' readonly' : ''; ?>>
+									<label for="stlms-curriculum-item-name-<?php echo (int) $key; ?>-<?php echo (int) $item_index; ?>" class="screen-reader-text"><?php esc_html_e( 'Curriculum Item Name', 'skilltriks' ); ?></label>
 									<div class="stlms-curriculum-item-action<?php echo empty( $attached_id ) ? ' hidden' : ''; ?>">
 										<?php if ( ! empty( $item_id ) && \is_post_type_viewable( get_post_type( $item_id ) ) ) : ?>
 											<a href="<?php echo esc_url( get_the_permalink( $item_id ) ); ?>" class="curriculum-view-item" target="_blank">
@@ -134,16 +140,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 										<?php endif; ?>
 										<?php $suffix = 'lesson' === $item_type ? $item_type . 's' : $item_type . 'zes'; ?>
 										<?php
-										if (
-											( current_user_can( 'edit_others_' . $suffix ) && current_user_can( 'edit_published_' . $suffix ) ) // phpcs:ignore WordPress.WP.Capabilities.Unknown
-											|| ( current_user_can( 'manage_options' ) )
-										) :
-										?> 
-										<a href="<?php echo esc_url( get_edit_post_link( $item_id, null ) ); ?>" class="curriculum-edit-item" target="_blank">
-											<svg class="icon" width="12" height="12">
-												<use xlink:href="<?php echo esc_url( STLMS_ASSETS ); ?>/images/sprite.svg#file-edit"></use>
-											</svg>
-										</a>
+										$can_edit_item = ( current_user_can( 'edit_others_' . $suffix ) && current_user_can( 'edit_published_' . $suffix ) ) // phpcs:ignore WordPress.WP.Capabilities.Unknown
+											|| current_user_can( 'manage_options' );
+										?>
+										<?php if ( $can_edit_item ) : ?>
+											<a href="<?php echo esc_url( get_edit_post_link( $item_id, null ) ); ?>" class="curriculum-edit-item" target="_blank">
+												<svg class="icon" width="12" height="12">
+													<use xlink:href="<?php echo esc_url( STLMS_ASSETS ); ?>/images/sprite.svg#file-edit"></use>
+												</svg>
+											</a>
 										<?php endif; ?>
 										<a href="javascript:;" class="curriculum-remove-item">
 											<svg class="icon" width="12" height="12">

@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 					<?php
 					$requirement       = $information['requirement'];
 					$requirement_count = count( $requirement );
-					foreach ( $requirement as $requirement ) :
+					foreach ( $requirement as $index => $requirement ) :
 						?>
 						<li>
 							<div class="stlms-cs-drag-field">
@@ -28,11 +28,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 										<use xlink:href="<?php echo esc_url( STLMS_ASSETS ); ?>/images/sprite.svg#drag"></use>
 									</svg>
 								</div>
+								<label for="stlms-course-info-requirement-<?php echo (int) $index; ?>" class="screen-reader-text"><?php esc_html_e( 'Course Requirement', 'skilltriks' ); ?></label>
 								<input
 									type="text"
+									id="stlms-course-info-requirement-<?php echo (int) $index; ?>"
 									value="<?php echo esc_attr( $requirement ); ?>"
 									name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[information][requirement][]"
-									placeholder="<?php echo esc_attr_e( 'Add details..', 'skilltriks' ); ?>"
+									placeholder="<?php esc_attr_e( 'Add details..', 'skilltriks' ); ?>"
 									class="stlms-cs-input">
 								<div class="stlms-cs-action<?php echo $requirement_count <= 1 ? ' hidden' : ''; ?>">
 									<a href="javascript:;">
@@ -57,7 +59,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 					<?php
 					$what_you_learn       = $information['what_you_learn'];
 					$what_you_learn_count = count( $what_you_learn );
-					foreach ( $what_you_learn as $value ) :
+					foreach ( $what_you_learn as $index => $value ) :
 						?>
 					<li>
 						<div class="stlms-cs-drag-field">
@@ -66,11 +68,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 									<use xlink:href="<?php echo esc_url( STLMS_ASSETS ); ?>/images/sprite.svg#drag"></use>
 								</svg>
 							</div>
+							<label for="stlms-course-info-what-you-learn-<?php echo (int) $index; ?>" class="screen-reader-text"><?php esc_html_e( 'What You\'ll Learn', 'skilltriks' ); ?></label>
 							<input
 								type="text"
+								id="stlms-course-info-what-you-learn-<?php echo (int) $index; ?>"
 								value="<?php echo esc_attr( $value ); ?>"
 								name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[information][what_you_learn][]"
-								placeholder="<?php echo esc_attr_e( 'Add details..', 'skilltriks' ); ?>"
+								placeholder="<?php esc_attr_e( 'Add details..', 'skilltriks' ); ?>"
 								class="stlms-cs-input">
 							<div class="stlms-cs-action<?php echo $what_you_learn_count <= 1 ? ' hidden' : ''; ?>">
 								<a href="javascript:;">
@@ -95,7 +99,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<?php
 				$skills_you_gain       = $information['skills_you_gain'];
 				$skills_you_gain_count = count( $skills_you_gain );
-				foreach ( $skills_you_gain as $value ) :
+				foreach ( $skills_you_gain as $index => $value ) :
 					?>
 					<li>
 						<div class="stlms-cs-drag-field">
@@ -104,11 +108,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 									<use xlink:href="<?php echo esc_url( STLMS_ASSETS ); ?>/images/sprite.svg#drag"></use>
 								</svg>
 							</div>
+							<label for="stlms-course-info-skills-you-gain-<?php echo (int) $index; ?>" class="screen-reader-text"><?php esc_html_e( 'Skills You\'ll Gain', 'skilltriks' ); ?></label>
 							<input
 								type="text"
+								id="stlms-course-info-skills-you-gain-<?php echo (int) $index; ?>"
 								value="<?php echo esc_attr( $value ); ?>"
 								name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[information][skills_you_gain][]"
-								placeholder="<?php echo esc_attr_e( 'Add details..', 'skilltriks' ); ?>"
+								placeholder="<?php esc_attr_e( 'Add details..', 'skilltriks' ); ?>"
 								class="stlms-cs-input">
 							<div class="stlms-cs-action<?php echo $skills_you_gain_count <= 1 ? ' hidden' : ''; ?>">
 								<a href="javascript:;">
@@ -133,7 +139,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<?php
 				$course_includes       = $information['course_includes'];
 				$course_includes_count = count( $course_includes );
-				foreach ( $course_includes as $value ) :
+				foreach ( $course_includes as $index => $value ) :
 					?>
 					<li>
 						<div class="stlms-cs-drag-field">
@@ -142,11 +148,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 									<use xlink:href="<?php echo esc_url( STLMS_ASSETS ); ?>/images/sprite.svg#drag"></use>
 								</svg>
 							</div>
+							<label for="stlms-course-info-course-includes-<?php echo (int) $index; ?>" class="screen-reader-text"><?php esc_html_e( 'This Course Includes', 'skilltriks' ); ?></label>
 							<input
 								type="text"
+								id="stlms-course-info-course-includes-<?php echo (int) $index; ?>"
 								value="<?php echo esc_attr( $value ); ?>"
 								name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[information][course_includes][]"
-								placeholder="<?php echo esc_attr_e( 'Add details..', 'skilltriks' ); ?>"
+								placeholder="<?php esc_attr_e( 'Add details..', 'skilltriks' ); ?>"
 								class="stlms-cs-input">
 							<div class="stlms-cs-action<?php echo $course_includes_count <= 1 ? ' hidden' : ''; ?>">
 								<a href="javascript:;">
@@ -178,11 +186,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 						<ul class="cs-drag-list cs-no-drag">
 							<li>
 								<div class="stlms-cs-drag-field">
+									<label for="stlms-course-info-faq-question-<?php echo (int) $key; ?>" class="screen-reader-text"><?php esc_html_e( 'FAQ Question', 'skilltriks' ); ?></label>
 									<input
 										type="text"
+										id="stlms-course-info-faq-question-<?php echo (int) $key; ?>"
 										value="<?php echo esc_attr( $value ); ?>"
 										name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[information][faq_question][]"
-										placeholder="<?php echo esc_attr_e( 'Question', 'skilltriks' ); ?>"
+										placeholder="<?php esc_attr_e( 'Question', 'skilltriks' ); ?>"
 										class="stlms-cs-input">
 									<div class="stlms-cs-action<?php echo $faq_question_count <= 1 ? ' hidden' : ''; ?>">
 										<a href="javascript:;">
@@ -195,7 +205,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 							</li>
 							<li>
 								<div class="stlms-cs-drag-field">
+									<label for="stlms-course-info-faq-answer-<?php echo (int) $key; ?>" class="screen-reader-text"><?php esc_html_e( 'FAQ Answer', 'skilltriks' ); ?></label>
 									<textarea
+										id="stlms-course-info-faq-answer-<?php echo (int) $key; ?>"
 										name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[information][faq_answer][]"
 										placeholder="<?php esc_attr_e( 'Answer', 'skilltriks' ); ?>"
 										class="stlms-cs-input"><?php echo isset( $faq_answer[ $key ] ) ? esc_textarea( $faq_answer[ $key ] ) : ''; ?></textarea>

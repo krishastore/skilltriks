@@ -20,11 +20,13 @@ $active_class    = '';
 			<div class="stlms-cs-drag-list">
 				<ul class="cs-drag-list">
 					<li>
+						<label for="stlms-course-author" class="screen-reader-text"><?php esc_html_e( 'Author', 'skilltriks' ); ?></label>
 						<?php
 							wp_dropdown_users(
 								array(
 									'capability'       => array( $post_type_object->cap->edit_posts ), // @phpstan-ignore variable.undefined
 									'name'             => 'post_author_override',
+									'id'               => 'stlms-course-author',
 									'selected'         => empty( $post->ID ) ? $user_ID : $post->post_author, // @phpstan-ignore-line
 									'include_selected' => true,
 									'show'             => 'display_name_with_login',
@@ -47,7 +49,8 @@ $active_class    = '';
 				<?php esc_html_e( 'Show Course Certificate', 'skilltriks' ); ?>
 			</label>
 			<div>
-				<label><input type="checkbox"
+				<label for="stlms-course-signature-certificate"><input type="checkbox"
+					id="stlms-course-signature-certificate"
 					name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[signature][certificate]"
 					value="1" <?php checked( $has_certificate, 1 ); ?>><?php esc_html_e( 'Yes', 'skilltriks' ); ?></label>
 			</div>
@@ -84,10 +87,10 @@ $active_class    = '';
 			<span><?php esc_html_e( 'OR', 'skilltriks' ); ?></span>
 		</div>
 		<div class="stlms-media-choose">
-			<label>
+			<label for="stlms-course-signature-text">
 				<?php esc_html_e( 'Add text as signature', 'skilltriks' ); ?>
 			</label>
-			<input type="text" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[signature][text]"
+			<input type="text" id="stlms-course-signature-text" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[signature][text]"
 				placeholder="<?php esc_attr_e( 'Eg. John Doe', 'skilltriks' ); ?>" value="<?php echo esc_html( $signature_text ); ?>">
 		</div>
 	</div>

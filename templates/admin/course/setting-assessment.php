@@ -18,8 +18,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<ul class="cs-drag-list">
 					<?php foreach ( ST\Lms\stlms_evaluation_list( $last_quiz ) as $key => $evaluation ) : ?>
 						<li>
-							<label><input
+							<label for="stlms-course-assessment-evaluation-<?php echo esc_attr( $key ); ?>"><input
 								type="radio"
+								id="stlms-course-assessment-evaluation-<?php echo esc_attr( $key ); ?>"
 								value="<?php echo esc_attr( $key ); ?>"
 								name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[assessment][evaluation]"
 								<?php checked( $key, $assessment['evaluation'] ); ?>
@@ -52,8 +53,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<div class="stlms-cs-drag-list">
 				<ul class="cs-drag-list">
 					<li>
+						<label for="stlms-course-assessment-passing-grade" class="screen-reader-text"><?php esc_html_e( 'Passing Grade', 'skilltriks' ); ?> (%)</label>
 						<input
 							type="number"
+							id="stlms-course-assessment-passing-grade"
 							value="<?php echo esc_attr( $assessment['passing_grade'] ); ?>"
 							name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[assessment][passing_grade]"
 							min="0"

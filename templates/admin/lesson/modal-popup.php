@@ -48,7 +48,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 		<div class="stlms-qus-bank-add">
 			<button class="button button-primary stlms-add-course" disabled><?php esc_html_e( 'Save', 'skilltriks' ); ?></button>
-			<span class="stlms-qus-selected"><?php echo esc_html( sprintf( __( '%d Selected', 'skilltriks' ), 0 ) ); // phpcs:ignore WordPress.WP.I18n.MissingTranslatorsComment ?></span>
+			<span class="stlms-qus-selected"
+				><?php echo esc_html( sprintf( __( '%d Selected', 'skilltriks' ), 0 ) ); // phpcs:ignore WordPress.WP.I18n.MissingTranslatorsComment ?></span>
 			<span class="spinner"></span>
 		</div>
 		<p class="stlms-notice"><?php esc_html_e( 'Note: It will be added in the last curriculum section.', 'skilltriks' ); ?></p>

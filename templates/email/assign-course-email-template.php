@@ -52,13 +52,19 @@ $date_format  = get_option( 'date_format' );
 										<tr>
 											<td style="padding-bottom: 16px;">
 												You’ve been assigned a new course:
-												<a href="<?php echo esc_url( $args['course_link'] ); ?>" style="color: #0F5AA7; text-decoration: none;"><?php echo esc_html( $args['course_name'] ); ?></a>, assigned
+												<a href="<?php echo esc_url( $args['course_link'] ); ?>"
+													style="color: #0F5AA7; text-decoration: none;"><?php echo esc_html( $args['course_name'] ); ?></a>, assigned
 												by <?php echo esc_html( $args['from_user'] ); ?>.
 											</td>
 										</tr>
 										<tr>
 											<td style="padding-bottom: 16px;">
-												<strong>Due Date:</strong> <?php echo ! empty( $args['due_date'] ) ? esc_html( wp_date( $date_format, strtotime( $args['due_date'] ) ) ) : esc_html_e( 'No due date set', 'skilltriks' ); ?>
+												<strong>Due Date:</strong>
+												<?php
+												echo ! empty( $args['due_date'] )
+													? esc_html( wp_date( $date_format, strtotime( $args['due_date'] ) ) )
+													: esc_html_e( 'No due date set', 'skilltriks' );
+												?>
 											</td>
 										</tr>
 										<tr>
@@ -71,7 +77,8 @@ $date_format  = get_option( 'date_format' );
 										<tr>
 											<td style="padding-top: 04px;">
 												<a href="<?php echo esc_url( $args['course_link'] ); ?>"
-													style="display: block; text-align: center; background-color: #0F5AA7; color: #ffffff; text-decoration: none; border-radius: 4px; width: 104px; height: 34px; font-size: 13px; line-height: 34px;">
+													style="display: block; text-align: center; background-color: #0F5AA7; color: #ffffff; text-decoration: none; border-radius: 4px; width: 104px;
+														height: 34px; font-size: 13px; line-height: 34px;">
 													Start Course
 												</a>
 											</td>

@@ -16,7 +16,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<li>
 			<div class="stlms-setting-label"><?php esc_html_e( 'Duration', 'skilltriks' ); ?></div>
 			<div class="stlms-setting-option">
-				<input name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[settings][duration]" type="number" class="stlms-setting-number-input" step="1" min="0" value="<?php echo (int) $settings['duration']; ?>">
+				<input name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[settings][duration]" type="number" class="stlms-setting-number-input" step="1" min="0"
+					value="<?php echo (int) $settings['duration']; ?>">
 				<select name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[settings][duration_type]">
 					<option value="minute"<?php selected( 'minute', $settings['duration_type'] ); ?>><?php esc_html_e( 'Minute(s)', 'skilltriks' ); ?></option>
 					<option value="hour"<?php selected( 'hour', $settings['duration_type'] ); ?>><?php esc_html_e( 'Hour(s)', 'skilltriks' ); ?></option>
@@ -28,14 +29,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<li>
 			<div class="stlms-setting-label"><?php esc_html_e( 'Passing Marks', 'skilltriks' ); ?></div>
 			<div class="stlms-setting-option">
-				<input name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[settings][passing_marks]" type="number" class="stlms-setting-number-input" step="1" min="1" value="<?php echo (int) $settings['passing_marks']; ?>">
+				<input name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[settings][passing_marks]" type="number" class="stlms-setting-number-input" step="1" min="1"
+					value="<?php echo (int) $settings['passing_marks']; ?>">
 			</div>
 		</li>
 		<li>
 			<div class="stlms-setting-label"><?php esc_html_e( 'Show Correct Answer', 'skilltriks' ); ?></div>
 			<div class="stlms-setting-option">
 				<div class="stlms-setting-checkbox">
-					<input name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[settings][show_correct_review]" type="checkbox" id="stlms-show-ans"<?php checked( 1, $settings['show_correct_review'] ); ?>>
+					<input name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[settings][show_correct_review]" type="checkbox"
+						id="stlms-show-ans"<?php checked( 1, $settings['show_correct_review'] ); ?>>
 					<label for="stlms-show-ans">
 						<?php
 							esc_html_e( 'Allow students to view the correct answer to the question in reviewing this quiz.', 'skilltriks' );

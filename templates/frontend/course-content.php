@@ -94,12 +94,15 @@ load_template(
 								<li class="<?php echo $current_item_id === $item_id ? esc_attr( 'active' ) : ''; ?>">
 									<label>
 										<?php if ( $section_id === $item_key && ( $current_item_id === $item_id ) ) : ?>
-											<input type="checkbox" name="<?php echo esc_attr( $curriculum_type ); ?>[]" class="stlms-check curriculum-progress-box" value="<?php echo esc_attr( $item_id ); ?>" disabled>
+											<input type="checkbox" name="<?php echo esc_attr( $curriculum_type ); ?>[]" class="stlms-check curriculum-progress-box"
+												value="<?php echo esc_attr( $item_id ); ?>" disabled>
 										<?php else : ?>
-											<input type="checkbox" name="<?php echo esc_attr( $curriculum_type ); ?>[]" value="<?php echo esc_attr( $item_id ); ?>" class="stlms-check curriculum-progress-box"<?php echo $inactive ? ' readonly' : ''; ?><?php checked( true, ! $inactive ); ?> disabled>
+											<input type="checkbox" name="<?php echo esc_attr( $curriculum_type ); ?>[]" value="<?php echo esc_attr( $item_id ); ?>"
+												class="stlms-check curriculum-progress-box"<?php echo $inactive ? ' readonly' : ''; ?><?php checked( true, ! $inactive ); ?> disabled>
 										<?php endif; ?>
 										<span class="stlms-lesson-class" data-key="<?php echo esc_html( wp_hash( $course_link ) ); ?>">
-											<span class="class-name"><span><?php echo esc_html( sprintf( '%s.%s.', $item_key, $key ) ); ?></span> <?php echo esc_html( get_the_title( $item_id ) ); ?></span>
+											<span class="class-name"><span><?php echo esc_html( sprintf( '%s.%s.', $item_key, $key ) ); ?></span>
+												<?php echo esc_html( get_the_title( $item_id ) ); ?></span>
 											<span class="class-type">
 												<svg class="icon" width="16" height="16">
 													<use xlink:href="<?php echo esc_url( STLMS_ASSETS ); ?>/images/sprite-front.svg#<?php echo esc_html( $media_type ); ?>">

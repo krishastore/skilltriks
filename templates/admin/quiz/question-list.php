@@ -38,10 +38,25 @@ foreach ( $questions as $question_id ) :
 					</svg>
 				</div>
 				<div class="stlms-quiz-qus-name">
-					<span><?php echo esc_html( $question_title ); ?></span><span class="stlms-quiz-qus-draft"><?php $is_draft ? esc_html_e( ' - Draft', 'skilltriks' ) : ''; ?></span>
-					<span class="stlms-quiz-qus-point"><?php echo esc_html( sprintf( _n( '%s Point', '%s Points', $point, 'skilltriks' ), number_format_i18n( $point ) ) ); // phpcs:ignore WordPress.WP.I18n.MissingTranslatorsComment ?></span>
+					<span><?php echo esc_html( $question_title ); ?></span><span
+						class="stlms-quiz-qus-draft"><?php $is_draft ? esc_html_e( ' - Draft', 'skilltriks' ) : ''; ?></span>
+					<span class="stlms-quiz-qus-point">
+						<?php
+						echo esc_html(
+							sprintf(
+								_n( '%s Point', '%s Points', $point, 'skilltriks' ), // phpcs:ignore WordPress.WP.I18n.MissingTranslatorsComment
+								number_format_i18n( $point )
+							)
+						);
+						?>
+					</span>
 				</div>
-				<?php if ( current_user_can( 'manage_options' ) || ( current_user_can( 'edit_published_questions' ) && current_user_can( 'edit_others_questions' ) ) ) : //phpcs:ignore WordPress.WP.Capabilities.Unknown ?>
+				<?php
+				if (
+					current_user_can( 'manage_options' )
+					|| ( current_user_can( 'edit_published_questions' ) && current_user_can( 'edit_others_questions' ) ) //phpcs:ignore WordPress.WP.Capabilities.Unknown
+				) :
+					?>
 				<div class="stlms-quiz-qus-toggle" data-accordion="true">
 					<svg class="icon" width="18" height="18">
 						<use xlink:href="<?php echo esc_url( STLMS_ASSETS ); ?>/images/sprite.svg#down-arrow"></use>
@@ -52,7 +67,8 @@ foreach ( $questions as $question_id ) :
 			<div class="stlms-quiz-qus-item__body">
 				<div class="stlms-answer-wrap">
 					<div class="stlms-quiz-name">
-						<input type="text" name="<?php echo esc_attr( $this->question_meta_key ); ?>[<?php echo (int) $question_id; ?>][post_title]" value="<?php echo esc_attr( $question_title ); ?>" placeholder="<?php esc_attr_e( 'Enter Your Question Name ', 'skilltriks' ); ?>">
+						<input type="text" name="<?php echo esc_attr( $this->question_meta_key ); ?>[<?php echo (int) $question_id; ?>][post_title]"
+							value="<?php echo esc_attr( $question_title ); ?>" placeholder="<?php esc_attr_e( 'Enter Your Question Name ', 'skilltriks' ); ?>">
 					</div>
 					<div class="stlms-answer-type">
 						<label for="answers_field">
@@ -93,11 +109,14 @@ foreach ( $questions as $question_id ) :
 																<use xlink:href="<?php echo esc_url( STLMS_ASSETS ); ?>/images/sprite.svg#drag"></use>
 															</svg>
 														</div>
-														<input type="text" class="stlms-option-value-input" value="<?php echo esc_attr( $answer ); ?>" name="<?php echo esc_attr( $this->question_meta_key ); ?>[<?php echo (int) $question_id; ?>][true_or_false][]" readonly>
+														<input type="text" class="stlms-option-value-input" value="<?php echo esc_attr( $answer ); ?>"
+															name="<?php echo esc_attr( $this->question_meta_key ); ?>[<?php echo (int) $question_id; ?>][true_or_false][]" readonly>
 													</div>
 												</li>
 												<li class="stlms-option-check-td">
-													<input type="radio" value="<?php echo esc_attr( $key ); ?>" name="<?php echo esc_attr( $this->question_meta_key ); ?>[<?php echo (int) $question_id; ?>][true_or_false_answers]"<?php checked( wp_hash( $answer ), $corret_answers ); ?>>
+													<input type="radio" value="<?php echo esc_attr( $key ); ?>"
+														name="<?php echo esc_attr( $this->question_meta_key ); ?>[<?php echo (int) $question_id; ?>][true_or_false_answers]"
+														<?php checked( wp_hash( $answer ), $corret_answers ); ?>>
 												</li>
 											</ul>
 										<?php endforeach; ?>
@@ -133,11 +152,14 @@ foreach ( $questions as $question_id ) :
 															</svg>
 														</div>
 														<div class="stlms-options-no"><?php echo esc_html( sprintf( '%s.', isset( $this->alphabets[ $key ] ) ? $this->alphabets[ $key ] : '' ) ); ?></div>
-														<input type="text" value="<?php echo esc_attr( $answer ); ?>" name="<?php echo esc_attr( $this->question_meta_key ); ?>[<?php echo (int) $question_id; ?>][multi_choice][]">
+														<input type="text" value="<?php echo esc_attr( $answer ); ?>"
+															name="<?php echo esc_attr( $this->question_meta_key ); ?>[<?php echo (int) $question_id; ?>][multi_choice][]">
 													</div>
 												</li>
 												<li class="stlms-option-check-td">
-													<input type="checkbox" value="<?php echo esc_attr( $key ); ?>" name="<?php echo esc_attr( $this->question_meta_key ); ?>[<?php echo (int) $question_id; ?>][multi_choice_answers][]"<?php echo in_array( wp_hash( $answer ), $corret_answers, true ) ? ' checked' : ''; ?>>
+													<input type="checkbox" value="<?php echo esc_attr( $key ); ?>"
+														name="<?php echo esc_attr( $this->question_meta_key ); ?>[<?php echo (int) $question_id; ?>][multi_choice_answers][]"
+														<?php echo in_array( wp_hash( $answer ), $corret_answers, true ) ? ' checked' : ''; ?>>
 												</li>
 												<li class="stlms-option-action">
 													<button type="button" class="stlms-remove-answer">
@@ -180,11 +202,14 @@ foreach ( $questions as $question_id ) :
 															</svg>
 														</div>
 														<div class="stlms-options-no"><?php echo esc_html( sprintf( '%s.', isset( $this->alphabets[ $key ] ) ? $this->alphabets[ $key ] : '' ) ); ?></div>
-														<input type="text" value="<?php echo esc_attr( $answer ); ?>" name="<?php echo esc_attr( $this->question_meta_key ); ?>[<?php echo (int) $question_id; ?>][single_choice][]">
+														<input type="text" value="<?php echo esc_attr( $answer ); ?>"
+															name="<?php echo esc_attr( $this->question_meta_key ); ?>[<?php echo (int) $question_id; ?>][single_choice][]">
 													</div>
 												</li>
 												<li class="stlms-option-check-td">
-													<input type="radio" value="<?php echo esc_attr( $key ); ?>" name="<?php echo esc_attr( $this->question_meta_key ); ?>[<?php echo (int) $question_id; ?>][single_choice_answers]"<?php checked( wp_hash( $answer ), $corret_answers ); ?>>
+													<input type="radio" value="<?php echo esc_attr( $key ); ?>"
+														name="<?php echo esc_attr( $this->question_meta_key ); ?>[<?php echo (int) $question_id; ?>][single_choice_answers]"
+														<?php checked( wp_hash( $answer ), $corret_answers ); ?>>
 												</li>
 												<li class="stlms-option-action">
 													<button type="button" class="stlms-remove-answer">
@@ -210,12 +235,14 @@ foreach ( $questions as $question_id ) :
 							<ul>
 								<li>
 									<label><?php esc_html_e( 'Mandatory', 'skilltriks' ); ?></label>
-									<input type="text" name="<?php echo esc_attr( $this->question_meta_key ); ?>[<?php echo (int) $question_id; ?>][mandatory_answers]" value="<?php echo esc_attr( $mandatory_answers ); ?>">
+									<input type="text" name="<?php echo esc_attr( $this->question_meta_key ); ?>[<?php echo (int) $question_id; ?>][mandatory_answers]"
+										value="<?php echo esc_attr( $mandatory_answers ); ?>">
 								</li>
 								<?php foreach ( $optional_answers as $optional_answer ) : ?>
 									<li>
 										<label><?php esc_html_e( 'Optional', 'skilltriks' ); ?></label>
-										<input type="text" name="<?php echo esc_attr( $this->question_meta_key ); ?>[<?php echo (int) $question_id; ?>][optional_answers][]" value="<?php echo esc_attr( $optional_answer ); ?>">
+										<input type="text" name="<?php echo esc_attr( $this->question_meta_key ); ?>[<?php echo (int) $question_id; ?>][optional_answers][]"
+											value="<?php echo esc_attr( $optional_answer ); ?>">
 									</li>
 								<?php endforeach; ?>
 							</ul>
@@ -239,7 +266,9 @@ foreach ( $questions as $question_id ) :
 							<label for="points_field">
 								<?php esc_html_e( 'Marks/Points: ', 'skilltriks' ); ?>
 							</label>
-							<input type="number" class="stlms-question-points" name="<?php echo esc_attr( $this->question_meta_key ); ?>[<?php echo (int) $question_id; ?>][settings][points]" value="<?php echo isset( $settings['points'] ) ? (int) $settings['points'] : 0; ?>" step="1" min="0">
+							<input type="number" class="stlms-question-points"
+								name="<?php echo esc_attr( $this->question_meta_key ); ?>[<?php echo (int) $question_id; ?>][settings][points]"
+								value="<?php echo isset( $settings['points'] ) ? (int) $settings['points'] : 0; ?>" step="1" min="0">
 						</div>
 						<div>
 							<label for="levels_field">
@@ -257,7 +286,8 @@ foreach ( $questions as $question_id ) :
 							</select>
 						</div>
 						<div>
-							<label><input type="checkbox" name="<?php echo esc_attr( $this->question_meta_key ); ?>[<?php echo (int) $question_id; ?>][settings][status]" value="1"<?php checked( $qstatus, 1 ); ?>><?php esc_html_e( 'Hide Question? ', 'skilltriks' ); ?> </label>
+							<label><input type="checkbox" name="<?php echo esc_attr( $this->question_meta_key ); ?>[<?php echo (int) $question_id; ?>][settings][status]"
+								value="1"<?php checked( $qstatus, 1 ); ?>><?php esc_html_e( 'Hide Question? ', 'skilltriks' ); ?> </label>
 						</div>
 					</div>
 					<div class="stlms-qus-setting-body">
@@ -273,11 +303,17 @@ foreach ( $questions as $question_id ) :
 										</use>
 									</svg>
 									<span class="stlms-tooltiptext">
-										<?php esc_html_e( 'The instructions for the user to select the right answer. The text will be shown when users click the \'Hint\' button.', 'skilltriks' ); ?>
+										<?php
+										esc_html_e(
+											'The instructions for the user to select the right answer. The text will be shown when users click the \'Hint\' button.',
+											'skilltriks'
+										);
+										?>
 									</span>
 								</div>
 							</label>
-							<textarea name="<?php echo esc_attr( $this->question_meta_key ); ?>[<?php echo (int) $question_id; ?>][settings][hint]"><?php echo isset( $hint ) ? esc_textarea( $hint ) : ''; ?></textarea>
+							<textarea name="<?php echo esc_attr( $this->question_meta_key ); ?>[<?php echo (int) $question_id; ?>][settings][hint]"
+								><?php echo isset( $hint ) ? esc_textarea( $hint ) : ''; ?></textarea>
 						</div>
 						<div class="stlms-hint-box">
 							<label for="explanation_field" style="color: #B20000;">
@@ -293,11 +329,13 @@ foreach ( $questions as $question_id ) :
 									</span>
 								</div>
 							</label>
-							<textarea name="<?php echo esc_attr( $this->question_meta_key ); ?>[<?php echo (int) $question_id; ?>][settings][explanation]"><?php echo isset( $explanation ) ? esc_textarea( $explanation ) : ''; ?></textarea>
+							<textarea name="<?php echo esc_attr( $this->question_meta_key ); ?>[<?php echo (int) $question_id; ?>][settings][explanation]"
+								><?php echo isset( $explanation ) ? esc_textarea( $explanation ) : ''; ?></textarea>
 						</div>
 
 						<div class="stlms-add-option">
-							<button type="button" class="button button-primary stlms-save-questions" data-post_id="<?php echo (int) $question_id; ?>"><?php esc_html_e( 'Save', 'skilltriks' ); ?></button>
+							<button type="button" class="button button-primary stlms-save-questions"
+								data-post_id="<?php echo (int) $question_id; ?>"><?php esc_html_e( 'Save', 'skilltriks' ); ?></button>
 							<button type="button" class="button stlms-cancel-edit"><?php esc_html_e( 'Cancel', 'skilltriks' ); ?></button>
 							<span class="spinner"></span>
 						</div>
@@ -306,7 +344,12 @@ foreach ( $questions as $question_id ) :
 				</div>
 			</div>
 			<div class="stlms-quiz-qus-item__footer">
-				<?php if ( ( current_user_can( 'edit_other_questions' ) && current_user_can( 'edit_published_questions' ) ) || ( current_user_can( 'manage_options' ) ) ) : // phpcs:ignore WordPress.WP.Capabilities.Unknown ?>
+				<?php
+				if (
+					( current_user_can( 'edit_other_questions' ) && current_user_can( 'edit_published_questions' ) ) // phpcs:ignore WordPress.WP.Capabilities.Unknown
+					|| ( current_user_can( 'manage_options' ) )
+				) :
+					?>
 				<a href="javascript:;" data-accordion="true">
 					<svg class="icon" width="12" height="12">
 						<use xlink:href="<?php echo esc_url( STLMS_ASSETS ); ?>/images/sprite.svg#edit"></use>

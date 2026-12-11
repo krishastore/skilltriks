@@ -50,7 +50,8 @@ $company_logo = isset( $options['company_logo'] ) ? $options['company_logo'] : 0
 										<tr>
 											<td style="padding-bottom: 16px;">
 												Good news! Your assigned learner <?php echo esc_html( $args['from_user'] ); ?> has completed the course
-												<a href="<?php echo esc_url( $args['course_link'] ); ?>" style="color: #0F5AA7; text-decoration: none;"><?php echo esc_html( $args['course_name'] ); ?></a>
+												<a href="<?php echo esc_url( $args['course_link'] ); ?>"
+													style="color: #0F5AA7; text-decoration: none;"><?php echo esc_html( $args['course_name'] ); ?></a>
 											</td>
 										</tr>
 										<tr>

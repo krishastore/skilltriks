@@ -28,7 +28,8 @@ list( $passing_grade, $grade_percentage, $completed_on ) = $completed_results;
 			<div class="stlms-quiz-view">
 				<div class="course-result-box">
 					<div class="stlms-quiz-complete">
-						<img src="<?php echo esc_url( STLMS_ASSETS ); ?>/images/certificate-<?php echo $grade_percentage >= $passing_grade ? 'pass' : 'fail'; ?>.svg" alt="<?php echo esc_attr__( 'Course passed certificate', 'skilltriks' ); ?>" width="110" height="138">
+						<img src="<?php echo esc_url( STLMS_ASSETS ); ?>/images/certificate-<?php echo $grade_percentage >= $passing_grade ? 'pass' : 'fail'; ?>.svg"
+							alt="<?php echo esc_attr__( 'Course passed certificate', 'skilltriks' ); ?>" width="110" height="138">
 						<?php if ( $grade_percentage >= $passing_grade ) : ?>
 						<h3><?php esc_html_e( 'Congratulations on completing your course!', 'skilltriks' ); ?> 🎉</h3>
 						<p>
@@ -67,7 +68,8 @@ list( $passing_grade, $grade_percentage, $completed_on ) = $completed_results;
 								?>
 							</span>
 								<?php if ( $has_certificate ) : ?>
-									<a href="javascript:;" id="download-certificate" data-course="<?php echo esc_attr( $course_id ); ?>"><?php esc_html_e( 'Get your Certificate', 'skilltriks' ); ?></a> <i class="stlms-loader"></i>
+									<a href="javascript:;" id="download-certificate"
+										data-course="<?php echo esc_attr( $course_id ); ?>"><?php esc_html_e( 'Get your Certificate', 'skilltriks' ); ?></a> <i class="stlms-loader"></i>
 									<?php
 								endif;
 							else :
@@ -98,7 +100,8 @@ list( $passing_grade, $grade_percentage, $completed_on ) = $completed_results;
 							</div>
 						</div>
 						<div class="cta">
-							<a href="<?php echo esc_url( \ST\Lms\get_page_url( 'courses' ) ); ?>" class="stlms-btn stlms-btn-flate"><?php esc_html_e( 'Find More Courses', 'skilltriks' ); ?></a>
+							<a href="<?php echo esc_url( \ST\Lms\get_page_url( 'courses' ) ); ?>"
+								class="stlms-btn stlms-btn-flate"><?php esc_html_e( 'Find More Courses', 'skilltriks' ); ?></a>
 						</div>
 					</div>
 				</div>
@@ -107,7 +110,15 @@ list( $passing_grade, $grade_percentage, $completed_on ) = $completed_results;
 	</div>
 </div>
 <?php
-$course_assigned_to_me = get_user_meta( get_current_user_id(), \ST\Lms\STLMS_COURSE_ASSIGN_TO_ME, true ) ? get_user_meta( get_current_user_id(), \ST\Lms\STLMS_COURSE_ASSIGN_TO_ME, true ) : array();
+$course_assigned_to_me = get_user_meta(
+	get_current_user_id(),
+	\ST\Lms\STLMS_COURSE_ASSIGN_TO_ME,
+	true
+) ? get_user_meta(
+	get_current_user_id(),
+	\ST\Lms\STLMS_COURSE_ASSIGN_TO_ME,
+	true
+) : array();
 $data                  = '';
 if ( ! empty( $course_assigned_to_me ) ) :
 	foreach ( $course_assigned_to_me as $key => $completion_date ) :
@@ -118,7 +129,8 @@ if ( ! empty( $course_assigned_to_me ) ) :
 
 	if ( ! empty( $data ) ) :
 		list( $course_id, $_user_id ) = explode( '_', $data, 2 );
-		\ST\Lms\Notification\CompleteCourseNotification::instance()->send_email_notification( get_current_user_id(), $_user_id, $course_id, $completion_date, $is_assigner = false, 7 );
+		\ST\Lms\Notification\CompleteCourseNotification::instance()
+			->send_email_notification( get_current_user_id(), $_user_id, $course_id, $completion_date, $is_assigner = false, 7 );
 	endif;
 endif;
 ?>

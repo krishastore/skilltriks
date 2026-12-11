@@ -29,12 +29,12 @@ $has_unread           = ! empty( $notifications['data'] ) ? ! empty( array_filte
 			<div class="stlms-course-view">
 				<div class="stlms-course-view__header">
 					<div class="stlms-filtered-item">
-						<?php esc_html_e( 'Notifications', 'skilltriks' ); ?>	
+						<?php esc_html_e( 'Notifications', 'skilltriks' ); ?>
 					</div>
 					<?php if ( ! empty( $notifications['data'] ) && $has_unread ) : ?>
 					<div class="stlms-sort-by">
 						<a href="javascript:void(0);" class="stlms-btn stlms-btn-light stlms-btn-block" id="mark-all-read">
-							<?php esc_html_e( 'Mark All As Read', 'skilltriks' ); ?>	
+							<?php esc_html_e( 'Mark All As Read', 'skilltriks' ); ?>
 						</a>
 					</div>
 					<?php endif; ?>
@@ -51,7 +51,9 @@ $has_unread           = ! empty( $notifications['data'] ) ? ! empty( array_filte
 									$course_name     = get_the_title( $notification['course_id'] );
 									$course_link     = get_permalink( $notification['course_id'] );
 									$date_format     = get_option( 'date_format' );
-									$due_date        = '0000-00-00' !== $notification['due_date'] ? wp_date( $date_format, strtotime( $notification['due_date'] ) ) : 'that has not been set';
+									$due_date        = '0000-00-00' !== $notification['due_date']
+										? wp_date( $date_format, strtotime( $notification['due_date'] ) )
+										: 'that has not been set';
 									$time_diff       = human_time_diff( strtotime( $notification['created_at'] ), (int) current_datetime()->format( 'U' ) );
 									$action_type     = (int) $notification['action_type'];
 									$message         = isset( $notification_message[ $action_type - 1 ] ) ? $notification_message[ $action_type - 1 ] : '';
@@ -86,7 +88,14 @@ $has_unread           = ! empty( $notifications['data'] ) ? ! empty( array_filte
 															)
 														);
 													} else {
-														echo wp_kses_post( wp_sprintf( '<strong>%1$s</strong> updated the content of the course <a href="%2$s">%3$s</a>.', esc_html( $from_name ), esc_url( $course_link ), esc_html( $course_name ) ) );
+														echo wp_kses_post(
+															wp_sprintf(
+																'<strong>%1$s</strong> updated the content of the course <a href="%2$s">%3$s</a>.',
+																esc_html( $from_name ),
+																esc_url( $course_link ),
+																esc_html( $course_name )
+															)
+														);
 													}
 													?>
 												</div>

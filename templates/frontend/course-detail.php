@@ -98,7 +98,8 @@ $curriculums_list = ! empty( $args['course_data']['curriculums'] ) ? $args['cour
 								<?php if ( has_post_thumbnail() ) : ?>
 									<?php the_post_thumbnail(); ?>
 								<?php else : ?>
-									<img fetchpriority="high" decoding="async" src="<?php echo esc_url( STLMS_ASSETS ); ?>/images/course-item-placeholder.png" alt="<?php the_title(); ?>" width="1200" height="1200">
+									<img fetchpriority="high" decoding="async" src="<?php echo esc_url( STLMS_ASSETS ); ?>/images/course-item-placeholder.png" alt="<?php the_title(); ?>"
+										width="1200" height="1200">
 								<?php endif; ?>
 								<?php if ( ! empty( $terms_name ) ) : ?>
 									<span class="tag"><?php echo esc_html( $terms_name ); ?></span>
@@ -269,12 +270,16 @@ $curriculums_list = ! empty( $args['course_data']['curriculums'] ) ? $args['cour
 								$course_link     = sprintf( '%s/%d/%s/%d/', untrailingslashit( $course_link ), $section_id, $curriculum_type, $item_id );
 								?>
 								<div class="cta">
-									<a href="<?php echo ! $is_enrol && is_user_logged_in() ? 'javascript:;' : esc_url( $course_link ); ?>" class="stlms-btn stlms-btn-block <?php echo esc_attr( $extra_class ); ?>" id="<?php echo ! $is_enrol && is_user_logged_in() ? 'enrol-now' : ''; ?>" data-course="<?php echo esc_attr( $course_id ); ?>"><?php echo esc_html( $button_text ); ?><i class="stlms-loader"></i></a>
+									<a href="<?php echo ! $is_enrol && is_user_logged_in() ? 'javascript:;' : esc_url( $course_link ); ?>"
+										class="stlms-btn stlms-btn-block <?php echo esc_attr( $extra_class ); ?>" id="<?php echo ! $is_enrol && is_user_logged_in() ? 'enrol-now' : ''; ?>"
+										data-course="<?php echo esc_attr( $course_id ); ?>"><?php echo esc_html( $button_text ); ?><i class="stlms-loader"></i></a>
 									<?php if ( $has_certificate && '100%' === $course_progress ) : ?>
-										<a href="javascript:;" id="download-certificate" data-course="<?php echo esc_attr( $course_id ); ?>" class="stlms-btn stlms-btn-block download-certificate"><?php esc_html_e( 'Download certificate', 'skilltriks' ); ?></a>
+										<a href="javascript:;" id="download-certificate" data-course="<?php echo esc_attr( $course_id ); ?>"
+											class="stlms-btn stlms-btn-block download-certificate"><?php esc_html_e( 'Download certificate', 'skilltriks' ); ?></a>
 									<?php endif; ?>
 									<?php if ( current_user_can( 'assign_course' ) || current_user_can( 'manage_options' ) ) : //phpcs:ignore WordPress.WP.Capabilities.Unknown ?>
-									<a href="javascript:void(0);" data-fancybox data-src="#assign-course" class="stlms-btn stlms-btn-outline stlms-btn-block"><?php esc_html_e( 'Assign Course', 'skilltriks' ); ?></a>
+									<a href="javascript:void(0);" data-fancybox data-src="#assign-course"
+										class="stlms-btn stlms-btn-outline stlms-btn-block"><?php esc_html_e( 'Assign Course', 'skilltriks' ); ?></a>
 									<?php endif; ?>
 								</div>
 							</div>
@@ -357,7 +362,8 @@ $curriculums_list = ! empty( $args['course_data']['curriculums'] ) ? $args['cour
 											<div class="stlms-accordion-header">
 												<div class="stlms-lesson-title">
 													<div class="stlms-lesson-name">
-														<div class="name"><?php echo (int) $item_key; ?>. <?php echo isset( $curriculums['section_name'] ) ? esc_html( $curriculums['section_name'] ) : ''; ?></div>
+														<div class="name"
+															><?php echo (int) $item_key; ?>. <?php echo isset( $curriculums['section_name'] ) ? esc_html( $curriculums['section_name'] ) : ''; ?></div>
 														<?php if ( ! empty( $duration_str ) ) : ?>
 															<div class="info">
 																<span><?php echo esc_html( $duration_str ); ?></span>
@@ -417,7 +423,8 @@ $curriculums_list = ! empty( $args['course_data']['curriculums'] ) ? $args['cour
 																			</use>
 																		</svg>
 																	</span>
-																	<span class="class-name"><span><?php echo esc_html( sprintf( '%s.%s.', $item_key, $key ) ); ?></span> <?php echo esc_html( get_the_title( $item_id ) ); ?></span>
+																	<span class="class-name"><span><?php echo esc_html( sprintf( '%s.%s.', $item_key, $key ) ); ?></span>
+																		<?php echo esc_html( get_the_title( $item_id ) ); ?></span>
 																	<span class="class-time-info">
 																		<span class="class-time">
 																		<?php
@@ -606,7 +613,8 @@ $curriculums_list = ! empty( $args['course_data']['curriculums'] ) ? $args['cour
 														<?php if ( has_post_thumbnail() ) : ?>
 															<?php the_post_thumbnail(); ?>
 														<?php else : ?>
-															<img fetchpriority="high" decoding="async" src="<?php echo esc_url( STLMS_ASSETS ); ?>/images/course-item-placeholder.png" alt="<?php the_title(); ?>" width="1200" height="1200">
+															<img fetchpriority="high" decoding="async" src="<?php echo esc_url( STLMS_ASSETS ); ?>/images/course-item-placeholder.png"
+																alt="<?php the_title(); ?>" width="1200" height="1200">
 														<?php endif; ?>
 													</a>
 												</div>
@@ -684,7 +692,9 @@ $curriculums_list = ! empty( $args['course_data']['curriculums'] ) ? $args['cour
 													</ul>
 												</div>
 												<div class="stlms-course-item__action">
-													<a href="<?php echo ! $is_enrol && is_user_logged_in() ? 'javascript:;' : esc_url( $course_link ); ?>" class="stlms-btn stlms-btn-block<?php echo esc_attr( $extra_class ); ?>" id="<?php echo ! $is_enrol && is_user_logged_in() ? 'enrol-now' : ''; ?>" data-course="<?php echo esc_html( $course_id ); ?>"><?php echo esc_html( $button_text ); ?><i class="stlms-loader"></i></a>
+													<a href="<?php echo ! $is_enrol && is_user_logged_in() ? 'javascript:;' : esc_url( $course_link ); ?>"
+														class="stlms-btn stlms-btn-block<?php echo esc_attr( $extra_class ); ?>" id="<?php echo ! $is_enrol && is_user_logged_in() ? 'enrol-now' : ''; ?>"
+														data-course="<?php echo esc_html( $course_id ); ?>"><?php echo esc_html( $button_text ); ?><i class="stlms-loader"></i></a>
 												</div>
 												</div>
 											</div>
@@ -709,7 +719,15 @@ $stlms_users    = get_users(
 		'exclude'      => get_current_user_id(),
 	)
 );
-$assigned_users = get_post_meta( $course_id, ST\LMS\META_KEY_COURSE_ASSIGNED, true ) ? get_post_meta( $course_id, ST\LMS\META_KEY_COURSE_ASSIGNED, true ) : array();
+$assigned_users = get_post_meta(
+	$course_id,
+	ST\LMS\META_KEY_COURSE_ASSIGNED,
+	true
+) ? get_post_meta(
+	$course_id,
+	ST\LMS\META_KEY_COURSE_ASSIGNED,
+	true
+) : array();
 ?>
 <div id="assign-course" class="stlms-dialog" data-course="<?php echo esc_attr( $course_id ); ?>" style="display: none;">
 	<form class="stlms-assign-course__box">
@@ -739,7 +757,8 @@ $assigned_users = get_post_meta( $course_id, ST\LMS\META_KEY_COURSE_ASSIGNED, tr
 						<?php esc_html_e( 'Choose Employee(s)', 'skilltriks' ); ?>
 						<select multiple data-placeholder="John Doe" class="stlms-select2-multi js-states form-control" id="employee-list">
 							<?php foreach ( $stlms_users as $users ) : ?>
-								<option value="<?php echo esc_attr( base64_encode( $users->ID ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode ?>" <?php echo in_array( (int) $users->ID, $assigned_users, true ) ? 'disabled' : ''; ?>><?php echo esc_html( $users->display_name ); ?></option>
+								<option value="<?php echo esc_attr( base64_encode( $users->ID ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode ?>"
+									<?php echo in_array( (int) $users->ID, $assigned_users, true ) ? 'disabled' : ''; ?>><?php echo esc_html( $users->display_name ); ?></option>
 							<?php endforeach; ?>
 						</select>
 					</label>

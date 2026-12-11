@@ -6,7 +6,8 @@
  */
 
 $options     = get_option( 'stlms_settings' );
-$user_role   = isset( $_GET['role'] ) ? sanitize_text_field( wp_unslash( $_GET['role'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+$user_role   = isset( $_GET['role'] ) ? sanitize_text_field( wp_unslash( $_GET['role'] ) ) // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	: '';
 $user_role   = preg_replace( '/-/', '_', $user_role );
 $role_exists = ! empty( $options['user_role'] ) ? array_key_exists( $user_role, $options['user_role'] ) : false;
 
@@ -21,7 +22,9 @@ if ( ! $role_exists ) {
 			<p class="search-box">
 				<input type="hidden" name="page" value="stlms_manage_roles">
 				<label class="screen-reader-text" for="search_email-search-input"><?php esc_html_e( 'Search:', 'skilltriks' ); ?></label>
-				<input type="search" id="search_email-search-input" name="s" value="<?php echo isset( $_GET['s'] ) ? esc_attr( sanitize_text_field( wp_unslash( $_GET['s'] ) ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification ?>" placeholder="<?php esc_attr_e( 'Search by role name', 'skilltriks' ); ?>">
+				<input type="search" id="search_email-search-input" name="s"
+					value="<?php echo isset( $_GET['s'] ) ? esc_attr( sanitize_text_field( wp_unslash( $_GET['s'] ) ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification ?>"
+					placeholder="<?php esc_attr_e( 'Search by role name', 'skilltriks' ); ?>">
 				<input type="submit" id="search-submit" class="button" value="<?php esc_attr_e( 'Search', 'skilltriks' ); ?>">
 			</p>
 			<?php $this->capability_list->display(); ?>

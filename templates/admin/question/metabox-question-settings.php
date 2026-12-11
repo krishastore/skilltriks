@@ -35,7 +35,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 			</select>
 		</div>
 		<div>
-			<label><input type="checkbox" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[settings][status]" value="1"<?php checked( $status, 1 ); ?>><?php esc_html_e( 'Hide Question? ', 'skilltriks' ); ?></label>
+			<label><input type="checkbox" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[settings][status]"
+				value="1"<?php checked( $status, 1 ); ?>><?php esc_html_e( 'Hide Question? ', 'skilltriks' ); ?></label>
 		</div>
 	</div>
 	<div class="stlms-qus-setting-body">
@@ -49,12 +50,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 						<use xlink:href="<?php echo esc_url( STLMS_ASSETS ); ?>/images/sprite.svg#help"></use>
 					</svg>
 					<span class="stlms-tooltiptext">
-						<?php esc_html_e( 'The instructions for the user to select the right answer. The text will be shown when users click the \'Hint\' button.', 'skilltriks' ); ?>
+						<?php
+						esc_html_e(
+							'The instructions for the user to select the right answer. The text will be shown when users click the \'Hint\' button.',
+							'skilltriks'
+						);
+						?>
 					</span>
 				</div>
 			</label>
 			<textarea
-				name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[settings][hint]"><?php echo isset( $settings['hint'] ) ? esc_textarea( $settings['hint'] ) : ''; ?></textarea>
+				name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[settings][hint]"
+				><?php echo isset( $settings['hint'] ) ? esc_textarea( $settings['hint'] ) : ''; ?></textarea>
 		</div>
 		<div class="stlms-hint-box">
 			<label for="explanation_field" style="color: #B20000;">
@@ -69,7 +76,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 				</div>
 			</label>
 			<textarea
-				name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[settings][explanation]"><?php echo isset( $settings['explanation'] ) ? esc_textarea( $settings['explanation'] ) : ''; ?></textarea>
+				name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[settings][explanation]"
+				><?php echo isset( $settings['explanation'] ) ? esc_textarea( $settings['explanation'] ) : ''; ?></textarea>
 		</div>
 	</div>
 	<?php do_action( 'stlms_question_setting_fields_after', $settings, $post_id, $this ); ?>

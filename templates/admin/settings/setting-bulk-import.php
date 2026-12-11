@@ -25,7 +25,8 @@ use ST\Lms\Helpers\ImportTable as Table;
 						<option value="3"><?php esc_html_e( 'Courses', 'skilltriks' ); ?></option>
 					</select>
 				</div>
-				<a href="javascript:;" class="stlms-open-media button button-primary" data-library_type="text/csv" data-ext="csv"><?php esc_html_e( 'Import', 'skilltriks' ); ?></a>
+				<a href="javascript:;" class="stlms-open-media button button-primary" data-library_type="text/csv"
+					data-ext="csv"><?php esc_html_e( 'Import', 'skilltriks' ); ?></a>
 			</div>
 		</div>
 	</div>
@@ -49,8 +50,8 @@ use ST\Lms\Helpers\ImportTable as Table;
 				<h3></h3>
 				<div class="import-file-name">
 					<div class="name"></div>
-					<span></span>				
-				</div>				
+					<span></span>
+				</div>
 			</div>
 			<div class="_right">
 				<a href="#"><?php esc_html_e( 'View Log', 'skilltriks' ); ?></a>
@@ -87,7 +88,7 @@ use ST\Lms\Helpers\ImportTable as Table;
 					<div>
 						<svg width="14" height="14">
 						<use xlink:href="<?php echo esc_url( STLMS_ASSETS ); ?>/images/sprite.svg#tick"></use>
-					</svg> <?php esc_html_e( 'Successful Import', 'skilltriks' ); ?> 
+					</svg> <?php esc_html_e( 'Successful Import', 'skilltriks' ); ?>
 					</div>
 					<span class="success-count"></span>
 				</li>
@@ -96,7 +97,7 @@ use ST\Lms\Helpers\ImportTable as Table;
 						<svg width="14" height="14">
 							<use xlink:href="<?php echo esc_url( STLMS_ASSETS ); ?>/images/sprite.svg#error"></use>
 						</svg>
-						<?php esc_html_e( 'Fail to Import', 'skilltriks' ); ?> 
+						<?php esc_html_e( 'Fail to Import', 'skilltriks' ); ?>
 					</div>
 					<span class="fail-count"></span>
 				</li>

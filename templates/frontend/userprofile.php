@@ -14,7 +14,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 if ( is_user_logged_in() ) :
 	$user_info      = get_userdata( get_current_user_id() );
 	$avatar_url     = get_user_meta( get_current_user_id(), 'avatar_url', true );
-	$topics         = get_user_meta( get_current_user_id(), '_stlms_user_topics', true ) ? get_user_meta( get_current_user_id(), '_stlms_user_topics', true ) : array();
+	$topics         = get_user_meta(
+		get_current_user_id(),
+		'_stlms_user_topics',
+		true
+	) ? get_user_meta(
+		get_current_user_id(),
+		'_stlms_user_topics',
+		true
+	) : array();
 	$default_avatar = esc_url( STLMS_ASSETS ) . '/images/profile-pic.png';
 	?>
 	<div class="stlms-wrap alignfull">
@@ -42,7 +50,8 @@ if ( is_user_logged_in() ) :
 														<div class="stlms-profile-form__col">
 															<div class="stlms-form-group">
 																<label class="stlms-form-label" for="first-name"><?php esc_html_e( 'First Name', 'skilltriks' ); ?></label>
-																<input class="stlms-form-control" type="text" id="first-name" value="<?php echo esc_html( $user_info->first_name ); ?>" placeholder="First Name">
+																<input class="stlms-form-control" type="text" id="first-name" value="<?php echo esc_html( $user_info->first_name ); ?>"
+																	placeholder="First Name">
 															</div>
 														</div>
 														<div class="stlms-profile-form__col">
@@ -104,7 +113,7 @@ if ( is_user_logged_in() ) :
 																	</button>
 																</div>
 															</div>
-														</div>	
+														</div>
 														<div class="pw-weak" style="display: none;">
 															<div class="stlms-form-group">
 																<label>
@@ -128,16 +137,22 @@ if ( is_user_logged_in() ) :
 												</div>
 												<div class="stlms-profile-picture">
 													<div class="stlms-profile-image">
-														<img id="preview" 
-															src="<?php echo $avatar_url ? esc_url( $avatar_url ) : esc_url( $default_avatar ); ?>" 
+														<img id="preview"
+															src="<?php echo $avatar_url ? esc_url( $avatar_url ) : esc_url( $default_avatar ); ?>"
 															alt="<?php esc_attr_e( 'Profile Photo', 'skilltriks' ); ?>" width="220" height="220">
 													</div>
 													<input type="file" id="fileInput" accept="image/png, image/jpeg, image/jpg" style="display:none">
 													<div class="stlms-profile-action">
 														<button type="button" class="stlms-btn" id="uploadBtn"><?php esc_html_e( 'Upload Photo', 'skilltriks' ); ?></button>
-														<button type="button" class="stlms-btn stlms-btn-light" style="display:<?php echo $avatar_url ? 'block' : 'none'; ?>" id="deleteBtn"><?php esc_html_e( 'Delete Photo', 'skilltriks' ); ?></button>
+														<button type="button" class="stlms-btn stlms-btn-light" style="display:<?php echo $avatar_url ? 'block' : 'none'; ?>"
+															id="deleteBtn"><?php esc_html_e( 'Delete Photo', 'skilltriks' ); ?></button>
 														<div class="stlms-profile-action__text">
-															<?php esc_html_e( 'Only JPG, JPEG, and PNG files are supported. Maximum file size: 2 MB. For best results, upload a square image of at least 250×250 pixels.', 'skilltriks' ); ?>
+															<?php
+															esc_html_e(
+																'Only JPG, JPEG, and PNG files are supported. Maximum file size: 2 MB. For best results, upload a square image of at least 250×250 pixels.',
+																'skilltriks'
+															);
+															?>
 														</div>
 													</div>
 												</div>
@@ -160,7 +175,8 @@ if ( is_user_logged_in() ) :
 																$course_page = \ST\Lms\get_page_url( 'courses' );
 																?>
 																<?php foreach ( $terms_list as $key => $course_term ) : ?>
-																<option value="<?php echo absint( $course_term['id'] ); ?>" <?php echo in_array( $course_term['id'], $topics, true ) ? 'selected' : ''; ?>><?php echo esc_html( $course_term['name'] ); ?></option>
+																<option value="<?php echo absint( $course_term['id'] ); ?>"
+																	<?php echo in_array( $course_term['id'], $topics, true ) ? 'selected' : ''; ?>><?php echo esc_html( $course_term['name'] ); ?></option>
 																<?php endforeach; ?>
 															</select>
 														</label>

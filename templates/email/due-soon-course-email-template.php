@@ -69,7 +69,8 @@ $date_format  = get_option( 'date_format' );
 										<tr>
 											<td style="padding-top: 04px;">
 												<a href="<?php echo esc_url( $args['course_link'] ); ?>"
-													style="display: block; text-align: center; background-color: #0F5AA7; color: #ffffff; text-decoration: none; border-radius: 4px; width: 128px; height: 34px; font-size: 13px; line-height: 34px;">
+													style="display: block; text-align: center; background-color: #0F5AA7; color: #ffffff; text-decoration: none; border-radius: 4px; width: 128px;
+														height: 34px; font-size: 13px; line-height: 34px;">
 													Continue Course
 												</a>
 											</td>

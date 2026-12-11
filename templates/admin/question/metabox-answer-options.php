@@ -51,11 +51,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 												<use xlink:href="<?php echo esc_url( STLMS_ASSETS ); ?>/images/sprite.svg#drag"></use>
 											</svg>
 										</div>
-										<input type="text" class="stlms-option-value-input" value="<?php echo esc_attr( $answer ); ?>" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[true_or_false][]" readonly>
+										<input type="text" class="stlms-option-value-input" value="<?php echo esc_attr( $answer ); ?>"
+											name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[true_or_false][]" readonly>
 									</div>
 								</li>
 								<li class="stlms-option-check-td">
-									<input type="radio" value="<?php echo esc_attr( $key ); ?>" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[true_or_false_answers]"<?php checked( wp_hash( $answer ), $corret_answers ); ?>>
+									<input type="radio" value="<?php echo esc_attr( $key ); ?>"
+										name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[true_or_false_answers]"<?php checked( wp_hash( $answer ), $corret_answers ); ?>>
 								</li>
 							</ul>
 						<?php endforeach; ?>
@@ -95,7 +97,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 									</div>
 								</li>
 								<li class="stlms-option-check-td">
-									<input type="checkbox" value="<?php echo esc_attr( $key ); ?>" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[multi_choice_answers][]"<?php echo in_array( wp_hash( $answer ), $corret_answers, true ) ? ' checked' : ''; ?>>
+									<input type="checkbox" value="<?php echo esc_attr( $key ); ?>"
+										name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[multi_choice_answers][]"
+										<?php echo in_array( wp_hash( $answer ), $corret_answers, true ) ? ' checked' : ''; ?>>
 								</li>
 								<li class="stlms-option-action">
 									<button type="button" class="stlms-remove-answer">
@@ -142,7 +146,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 									</div>
 								</li>
 								<li class="stlms-option-check-td">
-									<input type="radio" value="<?php echo esc_attr( $key ); ?>" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[single_choice_answers]"<?php checked( wp_hash( $answer ), $corret_answers ); ?>>
+									<input type="radio" value="<?php echo esc_attr( $key ); ?>"
+										name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[single_choice_answers]"<?php checked( wp_hash( $answer ), $corret_answers ); ?>>
 								</li>
 								<li class="stlms-option-action">
 									<button type="button" class="stlms-remove-answer">

@@ -106,7 +106,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 											<?php endif; ?>
 										</button>
 										<?php if ( '' === $attached_id ) : ?>
-											<ul class="stlms-curriculum-type">									
+											<ul class="stlms-curriculum-type">
 												<li class="active" data-type="lesson">
 													<svg class="icon" width="16" height="16">
 														<use xlink:href="<?php echo esc_url( STLMS_ASSETS ); ?>/images/sprite.svg#book-bookmark"></use>
@@ -178,7 +178,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 									<div class="button" id="trimmer">
 										<svg class="icon" width="18" height="12">
 											<use xlink:href="<?php echo esc_url( STLMS_ASSETS ); ?>/images/sprite.svg#Union"></use>
-										</svg>	
+										</svg>
 										<span><?php esc_html_e( 'Trim Video Lesson', 'skilltriks' ); ?></span>
 									</div>
 									<?php

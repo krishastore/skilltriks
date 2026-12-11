@@ -112,7 +112,8 @@ $meta_key_prefix = \ST\Lms\META_KEY_QUESTION_PREFIX;
 														<use xlink:href="<?php echo esc_url( STLMS_ASSETS ); ?>/images/sprite.svg#drag"></use>
 													</svg>
 												</div>
-												<input type="text" class="stlms-option-value-input" value="<?php echo esc_attr( $answer ); ?>" name="<?php echo esc_attr( $meta_key_prefix ); ?>[true_or_false][]" readonly>
+												<input type="text" class="stlms-option-value-input" value="<?php echo esc_attr( $answer ); ?>"
+													name="<?php echo esc_attr( $meta_key_prefix ); ?>[true_or_false][]" readonly>
 											</div>
 										</li>
 										<li class="stlms-option-check-td">

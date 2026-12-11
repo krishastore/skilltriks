@@ -43,9 +43,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 									<a href="javascript:;">
 										<svg class="icon" width="12" height="12">
 											<use xlink:href="<?php echo esc_url( STLMS_ASSETS ); ?>/images/sprite.svg#delete"></use>
-										</svg>											
+										</svg>
 									</a>
-								</div>	
+								</div>
 							</div>
 						</li>
 					<?php endforeach; ?>
@@ -86,9 +86,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 								<a href="javascript:;">
 									<svg class="icon" width="12" height="12">
 										<use xlink:href="<?php echo esc_url( STLMS_ASSETS ); ?>/images/sprite.svg#delete"></use>
-									</svg>											
+									</svg>
 								</a>
-							</div>	
+							</div>
 						</div>
 					</li>
 					<?php endforeach; ?>
@@ -129,9 +129,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 								<a href="javascript:;">
 									<svg class="icon" width="12" height="12">
 										<use xlink:href="<?php echo esc_url( STLMS_ASSETS ); ?>/images/sprite.svg#delete"></use>
-									</svg>											
+									</svg>
 								</a>
-							</div>	
+							</div>
 						</div>
 					</li>
 					<?php endforeach; ?>
@@ -172,9 +172,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 								<a href="javascript:;">
 									<svg class="icon" width="12" height="12">
 										<use xlink:href="<?php echo esc_url( STLMS_ASSETS ); ?>/images/sprite.svg#delete"></use>
-									</svg>											
+									</svg>
 								</a>
-							</div>	
+							</div>
 						</div>
 					</li>
 					<?php endforeach; ?>
@@ -213,9 +213,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 										<a href="javascript:;">
 											<svg class="icon" width="12" height="12">
 												<use xlink:href="<?php echo esc_url( STLMS_ASSETS ); ?>/images/sprite.svg#delete"></use>
-											</svg>											
+											</svg>
 										</a>
-									</div>	
+									</div>
 								</div>
 							</li>
 							<li>
@@ -231,10 +231,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 										class="stlms-cs-input"><?php echo isset( $faq_answer[ $key ] ) ? esc_textarea( $faq_answer[ $key ] ) : ''; ?></textarea>
 								</div>
 							</li>
-						</ul>	
+						</ul>
 					</li>
 					<?php endforeach; ?>
-				</ul>						
+				</ul>
 				<button class="button" data-add_more="true"><?php esc_html_e( 'Add More', 'skilltriks' ); ?></button>
 			</div>
 		</div>

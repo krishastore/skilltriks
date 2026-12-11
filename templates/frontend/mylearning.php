@@ -58,7 +58,15 @@ if ( ! empty( $category ) ) {
 }
 
 $enrol_courses         = get_user_meta( get_current_user_id(), \ST\Lms\STLMS_ENROL_COURSES, true );
-$course_assigned_to_me = get_user_meta( get_current_user_id(), \ST\Lms\STLMS_COURSE_ASSIGN_TO_ME, true ) ? get_user_meta( get_current_user_id(), \ST\Lms\STLMS_COURSE_ASSIGN_TO_ME, true ) : array();
+$course_assigned_to_me = get_user_meta(
+	get_current_user_id(),
+	\ST\Lms\STLMS_COURSE_ASSIGN_TO_ME,
+	true
+) ? get_user_meta(
+	get_current_user_id(),
+	\ST\Lms\STLMS_COURSE_ASSIGN_TO_ME,
+	true
+) : array();
 $due_soon              = get_option( 'stlms_settings' );
 $due_soon              = ! empty( $due_soon['due_soon'] ) ? $due_soon['due_soon'] : '';
 
@@ -92,7 +100,8 @@ $due_soon              = ! empty( $due_soon['due_soon'] ) ? $due_soon['due_soon'
 										<select class="stlms-form-control category">
 											<option value=""><?php esc_html_e( 'Choose', 'skilltriks' ); ?></option>
 											<?php foreach ( $terms_list as $key => $term_level ) : ?>
-												<option value="<?php echo esc_attr( $term_level['id'] ); ?>" <?php selected( reset( $category ), $term_level['id'] ); ?>><?php echo esc_html( $term_level['name'] ); ?></option>
+												<option value="<?php echo esc_attr( $term_level['id'] ); ?>"
+													<?php selected( reset( $category ), $term_level['id'] ); ?>><?php echo esc_html( $term_level['name'] ); ?></option>
 											<?php endforeach; ?>
 										</select>
 									</div>
@@ -135,7 +144,8 @@ $due_soon              = ! empty( $due_soon['due_soon'] ) ? $due_soon['due_soon'
 												if ( 'total_courses' !== $key ) :
 													$_key = str_replace( 'course_', '', $key );
 													?>
-													<option value="<?php echo esc_attr( $_key ); ?>" <?php selected( $progress, str_replace( 'course ', '', $_key ) ); ?>><?php echo esc_html( ucwords( str_replace( '_', ' ', $key ) ) ); ?></option>
+													<option value="<?php echo esc_attr( $_key ); ?>"
+														<?php selected( $progress, str_replace( 'course ', '', $_key ) ); ?>><?php echo esc_html( ucwords( str_replace( '_', ' ', $key ) ) ); ?></option>
 													<?php
 												endif;
 											endforeach;
@@ -269,11 +279,23 @@ $due_soon              = ! empty( $due_soon['due_soon'] ) ? $due_soon['due_soon'
 										$button_text = apply_filters( 'stlms_course_view_button_text', $button_text );
 										$course_link = apply_filters( 'stlms_course_view_button_link', $course_link );
 
-										$existing_users = get_post_meta( $course_id, \ST\Lms\META_KEY_COURSE_ASSIGNED, true ) ? get_post_meta( $course_id, \ST\Lms\META_KEY_COURSE_ASSIGNED, true ) : array();
+										$existing_users = get_post_meta(
+											$course_id,
+											\ST\Lms\META_KEY_COURSE_ASSIGNED,
+											true
+										) ? get_post_meta(
+											$course_id,
+											\ST\Lms\META_KEY_COURSE_ASSIGNED,
+											true
+										) : array();
 
 										if ( '100%' === $course_progress ) {
 											$assessment        = get_post_meta( $course_id, \ST\Lms\META_KEY_COURSE_ASSESSMENT, true );
-											$completed_results = \ST\Lms\calculate_assessment_result( $assessment, get_post_meta( $course_id, \ST\Lms\META_KEY_COURSE_CURRICULUM, true ), $course_id );
+											$completed_results = \ST\Lms\calculate_assessment_result(
+												$assessment,
+												get_post_meta( $course_id, \ST\Lms\META_KEY_COURSE_CURRICULUM, true ),
+												$course_id
+											);
 											list( $passing_grade, $grade_percentage, $completed_on ) = $completed_results;
 										}
 										?>
@@ -306,12 +328,12 @@ $due_soon              = ! empty( $due_soon['due_soon'] ) ? $due_soon['due_soon'
 																$today_timestamp     = (int) current_datetime()->format( 'U' );
 																$formatted_timestamp = strtotime( $formatted_date );
 															?>
-															<?php if ( $today_timestamp >= $due_date && $today_timestamp <= $formatted_timestamp ) : ?>	
+															<?php if ( $today_timestamp >= $due_date && $today_timestamp <= $formatted_timestamp ) : ?>
 																<span class="due-soon-tag">
 																	<?php esc_html_e( 'Due Soon', 'skilltriks' ); ?>
 																</span>
 															<?php endif; ?>
-															<?php if ( $today_timestamp > $formatted_timestamp ) : ?>	
+															<?php if ( $today_timestamp > $formatted_timestamp ) : ?>
 																<span class="due-tag">
 																	<?php esc_html_e( 'Due', 'skilltriks' ); ?>
 																</span>
@@ -325,7 +347,8 @@ $due_soon              = ! empty( $due_soon['due_soon'] ) ? $due_soon['due_soon'
 														<?php if ( has_post_thumbnail() ) : ?>
 															<?php the_post_thumbnail(); ?>
 														<?php else : ?>
-															<img fetchpriority="high" decoding="async" src="<?php echo esc_url( STLMS_ASSETS ); ?>/images/course-item-placeholder.png" alt="<?php the_title(); ?>">
+															<img fetchpriority="high" decoding="async" src="<?php echo esc_url( STLMS_ASSETS ); ?>/images/course-item-placeholder.png"
+																alt="<?php the_title(); ?>">
 														<?php endif; ?>
 													</a>
 												</div>
@@ -415,9 +438,11 @@ $due_soon              = ! empty( $due_soon['due_soon'] ) ? $due_soon['due_soon'
 														</div>
 													</div>
 													<div class="stlms-course-item__action">
-														<a href="<?php echo esc_url( $course_link ); ?>" class="stlms-btn stlms-btn-block<?php echo esc_attr( $extra_class ); ?>" ><?php echo esc_html( $button_text ); ?></a>
+														<a href="<?php echo esc_url( $course_link ); ?>" class="stlms-btn stlms-btn-block<?php echo esc_attr( $extra_class ); ?>"
+															><?php echo esc_html( $button_text ); ?></a>
 														<?php if ( $has_certificate && '100%' === $course_progress && $grade_percentage >= $passing_grade ) : ?>
-															<a href="javascript:;" id="download-certificate" data-course="<?php echo esc_attr( (string) $course_id ); ?>" class="stlms-btn stlms-btn-block download-certificate"><?php esc_html_e( 'Download certificate', 'skilltriks' ); ?></a>
+															<a href="javascript:;" id="download-certificate" data-course="<?php echo esc_attr( (string) $course_id ); ?>"
+																class="stlms-btn stlms-btn-block download-certificate"><?php esc_html_e( 'Download certificate', 'skilltriks' ); ?></a>
 														<?php endif; ?>
 													</div>
 												</div>
@@ -430,9 +455,12 @@ $due_soon              = ! empty( $due_soon['due_soon'] ) ? $due_soon['due_soon'
 							</ul>
 						</div>
 					<?php elseif ( ! empty( $search_keyword ) ) : ?>
-						<div class="stlms-text-xl stlms-p-16 stlms-bg-gray stlms-text-center stlms-text-primary-dark"><?php esc_html_e( 'Sorry, but nothing matched your search terms. Please try again with some different keywords.', 'skilltriks' ); ?> <a href="<?php echo esc_url( \ST\Lms\get_page_url( 'my_learning' ) ); ?>"><?php esc_html_e( 'Back to my learning', 'skilltriks' ); ?>.</a></div>
+						<div class="stlms-text-xl stlms-p-16 stlms-bg-gray stlms-text-center stlms-text-primary-dark"
+							><?php esc_html_e( 'Sorry, but nothing matched your search terms. Please try again with some different keywords.', 'skilltriks' ); ?> <a
+							href="<?php echo esc_url( \ST\Lms\get_page_url( 'my_learning' ) ); ?>"><?php esc_html_e( 'Back to my learning', 'skilltriks' ); ?>.</a></div>
 					<?php else : ?>
-						<div class="stlms-text-xl stlms-p-16 stlms-bg-gray stlms-text-center stlms-text-primary-dark"><?php esc_html_e( 'No courses were found.', 'skilltriks' ); ?></div>
+						<div class="stlms-text-xl stlms-p-16 stlms-bg-gray stlms-text-center stlms-text-primary-dark"
+							><?php esc_html_e( 'No courses were found.', 'skilltriks' ); ?></div>
 					<?php endif; ?>
 				</div>
 				<?php if ( isset( $args['pagination'] ) && 'yes' === $args['pagination'] ) : ?>

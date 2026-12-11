@@ -61,7 +61,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 							?>
 						<li>
 							<div class="stlms-setting-checkbox">
-								<input type="checkbox" class="stlms-choose-quiz" id="stlms-qus-<?php echo (int) $key; ?>" value="<?php echo (int) $quiz->ID; ?>" <?php echo esc_attr( in_array( $quiz->ID, $quiz_ids, true ) ? 'checked' : '' ); ?>>
+								<input type="checkbox" class="stlms-choose-quiz" id="stlms-qus-<?php echo (int) $key; ?>" value="<?php echo (int) $quiz->ID; ?>"
+									<?php echo esc_attr( in_array( $quiz->ID, $quiz_ids, true ) ? 'checked' : '' ); ?>>
 								<label for="stlms-qus-<?php echo (int) $key; ?>"><?php echo esc_html( $quiz->post_title ); ?></label>
 							</div>
 						</li>
@@ -80,7 +81,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<button class="button button-primary stlms-add-quiz"
 				disabled><?php esc_html_e( 'Save', 'skilltriks' ); ?></button>
 			<span
-				class="stlms-qus-selected"><?php echo esc_html( sprintf( __( '%d Selected', 'skilltriks' ), 0 ) ); // phpcs:ignore WordPress.WP.I18n.MissingTranslatorsComment ?></span>
+				class="stlms-qus-selected"
+				><?php echo esc_html( sprintf( __( '%d Selected', 'skilltriks' ), 0 ) ); // phpcs:ignore WordPress.WP.I18n.MissingTranslatorsComment ?></span>
 			<span class="spinner"></span>
 		</div>
 	</div>

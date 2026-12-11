@@ -40,7 +40,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 							<use xlink:href="<?php echo esc_url( STLMS_ASSETS ); ?>/images/sprite-front.svg#search"></use>
 						</svg>
 					</span>
-					<input type="text" name="_s" class="stlms-form-control" placeholder="<?php esc_attr_e( 'Search', 'skilltriks' ); ?>" value="<?php echo esc_attr( $search_keyword ); ?>">
+					<input type="text" name="_s" class="stlms-form-control" placeholder="<?php esc_attr_e( 'Search', 'skilltriks' ); ?>"
+						value="<?php echo esc_attr( $search_keyword ); ?>">
 				</div>
 			</form>
 		</div>

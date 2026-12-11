@@ -51,7 +51,8 @@ $company_logo = isset( $options['company_logo'] ) ? $options['company_logo'] : 0
 										<tr>
 											<td style="padding-bottom: 16px;">
 												Today is the final day to complete your course
-												<a href="<?php echo esc_url( $args['course_link'] ); ?>" style="color: #0F5AA7; text-decoration: none;"><?php echo esc_html( $args['course_name'] ); ?></a>
+												<a href="<?php echo esc_url( $args['course_link'] ); ?>"
+													style="color: #0F5AA7; text-decoration: none;"><?php echo esc_html( $args['course_name'] ); ?></a>
 											</td>
 										</tr>
 										<tr>
@@ -65,7 +66,8 @@ $company_logo = isset( $options['company_logo'] ) ? $options['company_logo'] : 0
 										<tr>
 											<td style="padding-top: 04px;">
 												<a href="<?php echo esc_url( $args['course_link'] ); ?>"
-													tyle="display: block; text-align: center; background-color: #0F5AA7; color: #ffffff; text-decoration: none; border-radius: 4px; width: 128px; height: 34px; font-size: 13px; line-height: 34px;">
+													tyle="display: block; text-align: center; background-color: #0F5AA7; color: #ffffff; text-decoration: none; border-radius: 4px; width: 128px;
+														height: 34px; font-size: 13px; line-height: 34px;">
 													Continue Course
 												</a>
 											</td>

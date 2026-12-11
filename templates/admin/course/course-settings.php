@@ -53,5 +53,5 @@ $setting_tags = apply_filters(
 			}
 			?>
 		<?php endif; ?>
-	</div>	
+	</div>
 </div>

@@ -92,10 +92,21 @@ $total_questions = count( $questions );
 						$question_type  = get_post_meta( $question, \ST\Lms\META_KEY_QUESTION_TYPE, true );
 						$questions_list = \ST\Lms\get_question_by_type( $question, $question_type );
 						?>
-				<div id="step-<?php echo esc_attr( (string) $question_index ); ?>" class="tab-pane" role="tabpanel" aria-labelledby="step-<?php echo esc_attr( (string) $question_index ); ?>">
+				<div id="step-<?php echo esc_attr( (string) $question_index ); ?>" class="tab-pane" role="tabpanel"
+					aria-labelledby="step-<?php echo esc_attr( (string) $question_index ); ?>">
 					<div class="stlms-quiz-view-content">
 						<div class="stlms-quiz-question">
-							<div class="qus-no"><?php echo esc_html( sprintf( __( 'Question %1$s/%2$s', 'skilltriks' ), $current_index + 1, $total_questions ) ); // phpcs:ignore WordPress.WP.I18n.MissingTranslatorsComment ?></div>
+							<div class="qus-no">
+								<?php
+								echo esc_html(
+									sprintf(
+										__( 'Question %1$s/%2$s', 'skilltriks' ), // phpcs:ignore WordPress.WP.I18n.MissingTranslatorsComment
+										$current_index + 1,
+										$total_questions
+									)
+								);
+								?>
+							</div>
 							<h3><?php echo esc_html( get_the_title( $question ) ); ?></h3>
 							<?php
 							if ( ! empty( $questions_list[ $question_type ] ) && is_array( $questions_list[ $question_type ] ) ) :
@@ -108,9 +119,11 @@ $total_questions = count( $questions );
 											<li>
 												<label>
 													<?php if ( in_array( $question_type, array( 'true_or_false', 'single_choice' ), true ) ) : ?>
-														<input type="radio" name="stlms_answers[<?php echo esc_attr( (string) $question ); ?>]" class="stlms-check" value="<?php echo esc_attr( wp_hash( trim( $answer ) ) ); ?>">
+														<input type="radio" name="stlms_answers[<?php echo esc_attr( (string) $question ); ?>]" class="stlms-check"
+															value="<?php echo esc_attr( wp_hash( trim( $answer ) ) ); ?>">
 													<?php else : ?>
-														<input type="checkbox" name="stlms_answers[<?php echo esc_attr( (string) $question ); ?>][]" class="stlms-check"  value="<?php echo esc_attr( wp_hash( trim( $answer ) ) ); ?>">
+														<input type="checkbox" name="stlms_answers[<?php echo esc_attr( (string) $question ); ?>][]" class="stlms-check"
+															value="<?php echo esc_attr( wp_hash( trim( $answer ) ) ); ?>">
 													<?php endif; ?>
 													<?php echo esc_html( trim( $answer ) ); ?>
 												</label>
@@ -122,7 +135,8 @@ $total_questions = count( $questions );
 								<div class="stlms-quiz-input-ans">
 									<div class="stlms-form-group">
 										<label class="stlms-form-label"><?php esc_html_e( 'Your Answer', 'skilltriks' ); ?></label>
-										<input type="text" name="stlms_written_answer[<?php echo esc_attr( (string) $question ); ?>]" class="stlms-form-control" placeholder="<?php esc_attr_e( 'Enter Your thoughts here...', 'skilltriks' ); ?>">
+										<input type="text" name="stlms_written_answer[<?php echo esc_attr( (string) $question ); ?>]" class="stlms-form-control"
+											placeholder="<?php esc_attr_e( 'Enter Your thoughts here...', 'skilltriks' ); ?>">
 									</div>
 								</div>
 							<?php endif; ?>
@@ -131,7 +145,8 @@ $total_questions = count( $questions );
 				</div>
 				<?php endforeach; ?>
 				<?php endif; ?>
-				<div id="step-<?php echo esc_attr( (string) ( $question_index + 1 ) ); ?>" class="tab-pane" role="tabpanel" aria-labelledby="step-<?php echo esc_attr( (string) ( $question_index + 1 ) ); ?>">
+				<div id="step-<?php echo esc_attr( (string) ( $question_index + 1 ) ); ?>" class="tab-pane" role="tabpanel"
+					aria-labelledby="step-<?php echo esc_attr( (string) ( $question_index + 1 ) ); ?>">
 					<div class="stlms-quiz-complete">
 						<div class="quiz-passed-text" style="display: none;">
 							<img src="<?php echo esc_url( STLMS_ASSETS ); ?>/images/success-check.svg" alt="passed check" width="150" height="150">
@@ -168,7 +183,8 @@ $total_questions = count( $questions );
 		<div class="stlms-quiz-timer">
 			<svg class="icon-cross" width="16" height="16">
 				<use xlink:href="<?php echo esc_url( STLMS_ASSETS ); ?>/images/sprite-front.svg#stopwatch"></use>
-			</svg> <span class="stlms-quiz-countdown" id="stlms_quiz_countdown" data-total_questions="<?php echo esc_attr( (string) $total_questions ); ?>" data-timestamp="<?php echo esc_attr( (string) $total_duration ); ?>"></span>
+			</svg> <span class="stlms-quiz-countdown" id="stlms_quiz_countdown" data-total_questions="<?php echo esc_attr( (string) $total_questions ); ?>"
+				data-timestamp="<?php echo esc_attr( (string) $total_duration ); ?>"></span>
 		</div>
 	</div>
 	<div class="right">

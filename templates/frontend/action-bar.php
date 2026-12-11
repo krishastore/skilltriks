@@ -48,7 +48,8 @@ $result_page_url = sprintf( '%s/%s/%d/', untrailingslashit( home_url() ), $cours
 	</div>
 	<div class="stlms-lesson-view__pagination">
 		<?php if ( $prev_key >= 0 && isset( $curriculums_keys[ $prev_key ] ) ) : ?>
-			<a href="<?php echo esc_url( \ST\Lms\get_curriculum_link( $curriculums_keys[ $prev_key ] ) ); ?>" class="stlms-btn stlms-btn-icon stlms-btn-flate stlms-prev-btn">
+			<a href="<?php echo esc_url( \ST\Lms\get_curriculum_link( $curriculums_keys[ $prev_key ] ) ); ?>"
+				class="stlms-btn stlms-btn-icon stlms-btn-flate stlms-prev-btn">
 				<svg class="icon" width="16" height="16">
 					<use xlink:href="<?php echo esc_url( STLMS_ASSETS ); ?>/images/sprite-front.svg#arrow-left"></use>
 				</svg>
@@ -56,14 +57,16 @@ $result_page_url = sprintf( '%s/%s/%d/', untrailingslashit( home_url() ), $cours
 			</a>
 		<?php endif; ?>
 		<?php if ( $next_key >= 1 && isset( $curriculums_keys[ $next_key ] ) ) : ?>
-			<a href="<?php echo esc_url( \ST\Lms\get_curriculum_link( $curriculums_keys[ $next_key ] ) ); ?>" class="stlms-btn stlms-btn-icon stlms-btn-flate stlms-next-btn <?php echo $is_quiz ? 'hidden' : ''; ?>">
+			<a href="<?php echo esc_url( \ST\Lms\get_curriculum_link( $curriculums_keys[ $next_key ] ) ); ?>"
+				class="stlms-btn stlms-btn-icon stlms-btn-flate stlms-next-btn <?php echo $is_quiz ? 'hidden' : ''; ?>">
 				<?php esc_html_e( 'Next', 'skilltriks' ); ?>
 				<svg class="icon" width="16" height="16">
 					<use xlink:href="<?php echo esc_url( STLMS_ASSETS ); ?>/images/sprite-front.svg#arrow-right"></use>
 				</svg>
 			</a>
 		<?php else : ?>
-			<a href="<?php echo esc_url( $result_page_url ); ?>" class="stlms-btn stlms-btn-icon stlms-btn-flate stlms-next-btn<?php echo 'video' === $curriculum_type || $is_quiz ? ' hidden' : ''; ?>">
+			<a href="<?php echo esc_url( $result_page_url ); ?>"
+				class="stlms-btn stlms-btn-icon stlms-btn-flate stlms-next-btn<?php echo 'video' === $curriculum_type || $is_quiz ? ' hidden' : ''; ?>">
 				<?php esc_html_e( 'Next', 'skilltriks' ); ?>
 				<svg class="icon" width="16" height="16">
 					<use xlink:href="<?php echo esc_url( STLMS_ASSETS ); ?>/images/sprite-front.svg#arrow-right"></use>
@@ -71,7 +74,16 @@ $result_page_url = sprintf( '%s/%s/%d/', untrailingslashit( home_url() ), $cours
 			</a>
 		<?php endif; ?>
 		<?php if ( class_exists( \LFI\Stlms\LicenseIntegration::class ) ) : ?>
-			<?php if ( \LFI\Stlms\LicenseIntegration::instance()->is_pro() && ! $is_quiz && 'video' === $curriculum_type && ! empty( $media['video_id'] ) && ! empty( $media['ai_chatbot'] ) && 1 === $media['ai_chatbot'] ) : ?>
+			<?php
+			if (
+				\LFI\Stlms\LicenseIntegration::instance()->is_pro()
+				&& ! $is_quiz
+				&& 'video' === $curriculum_type
+				&& ! empty( $media['video_id'] )
+				&& ! empty( $media['ai_chatbot'] )
+				&& 1 === $media['ai_chatbot']
+			) :
+				?>
 				<button class="stlms-ai-chat">
 					<svg class="icon" width="20" height="20">
 						<use xlink:href="<?php echo esc_url( STLMS_ASSETS ); ?>/images/sprite-front.svg#ai-chat"></use>
@@ -131,7 +143,8 @@ $result_page_url = sprintf( '%s/%s/%d/', untrailingslashit( home_url() ), $cours
 		</div>
 		<div class="stlms-ai-chat__footer">
 			<form class="stlms-ai-chat-form">
-				<textarea class="stlms-ai-chat-input" placeholder="<?php esc_attr_e( 'Max 150 characters. letters, numbers, and question punctuation only', 'skilltriks' ); ?>"></textarea>
+				<textarea class="stlms-ai-chat-input"
+					placeholder="<?php esc_attr_e( 'Max 150 characters. letters, numbers, and question punctuation only', 'skilltriks' ); ?>"></textarea>
 				<button type="submit" class="stlms-ai-chat-send-btn">
 					<svg class="icon" width="16" height="16">
 						<use xlink:href="<?php echo esc_url( STLMS_ASSETS ); ?>/images/sprite-front.svg#send-msg"></use>

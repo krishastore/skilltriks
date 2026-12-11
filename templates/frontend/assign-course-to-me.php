@@ -11,7 +11,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$course_assigned_to_me = get_user_meta( get_current_user_id(), \ST\Lms\STLMS_COURSE_ASSIGN_TO_ME, true ) ? get_user_meta( get_current_user_id(), \ST\Lms\STLMS_COURSE_ASSIGN_TO_ME, true ) : array();
+$course_assigned_to_me = get_user_meta(
+	get_current_user_id(),
+	\ST\Lms\STLMS_COURSE_ASSIGN_TO_ME,
+	true
+) ? get_user_meta(
+	get_current_user_id(),
+	\ST\Lms\STLMS_COURSE_ASSIGN_TO_ME,
+	true
+) : array();
 $due_soon              = get_option( 'stlms_settings' );
 $due_soon              = ! empty( $due_soon['due_soon'] ) ? $due_soon['due_soon'] : '';
 $stlms_users           = array();
@@ -48,11 +56,12 @@ $stlms_users = array_unique( $stlms_users );
 								<div class="stlms-form-group">
 									<label class="stlms-select-search" for="id_label_nosearch">
 										<?php esc_html_e( 'By Progress', 'skilltriks' ); ?>
-										<select data-placeholder="Choose" class="stlms-select2 js-states stlms-form-control" data-minimum-results-for-search="Infinity" id="id_label_nosearch">
+										<select data-placeholder="Choose" class="stlms-select2 js-states stlms-form-control" data-minimum-results-for-search="Infinity"
+											id="id_label_nosearch">
 											<option value=""><?php esc_html_e( 'Choose', 'skilltriks' ); ?></option>
 											<option value="not-started"><?php esc_html_e( 'Not Started', 'skilltriks' ); ?></option>
 											<option value="in-progress"><?php esc_html_e( 'In Progress', 'skilltriks' ); ?></option>
-											<option value="completed"><?php esc_html_e( 'Completed', 'skilltriks' ); ?></option>	
+											<option value="completed"><?php esc_html_e( 'Completed', 'skilltriks' ); ?></option>
 										</select>
 									</label>
 								</div>
@@ -204,12 +213,12 @@ $stlms_users = array_unique( $stlms_users );
 													$today_timestamp     = (int) current_datetime()->format( 'U' );
 													$formatted_timestamp = strtotime( $formatted_date );
 												?>
-												<?php if ( $today_timestamp >= $due_date && $today_timestamp <= $formatted_timestamp ) : ?>	
+												<?php if ( $today_timestamp >= $due_date && $today_timestamp <= $formatted_timestamp ) : ?>
 													<span class="due-soon-tag">
 														<?php esc_html_e( 'Due Soon', 'skilltriks' ); ?>
 													</span>
 												<?php endif; ?>
-												<?php if ( $today_timestamp > $formatted_timestamp ) : ?>	
+												<?php if ( $today_timestamp > $formatted_timestamp ) : ?>
 													<span class="due-tag">
 														<?php esc_html_e( 'Due', 'skilltriks' ); ?>
 													</span>
@@ -227,7 +236,9 @@ $stlms_users = array_unique( $stlms_users );
 											</div>
 										</div>
 									</td>
-									<td><a href="<?php echo ! $is_enrol && is_user_logged_in() ? 'javascript:;' : esc_url( $course_link ); ?>" class="stlms-btn stlms-btn-light" id="<?php echo ! $is_enrol && is_user_logged_in() ? 'enrol-now' : ''; ?>" data-course="<?php echo esc_html( $course_id ); ?>"><?php echo esc_html( $button_text ); ?><i class="stlms-loader"></i></a></td>
+									<td><a href="<?php echo ! $is_enrol && is_user_logged_in() ? 'javascript:;' : esc_url( $course_link ); ?>" class="stlms-btn stlms-btn-light"
+										id="<?php echo ! $is_enrol && is_user_logged_in() ? 'enrol-now' : ''; ?>"
+										data-course="<?php echo esc_html( $course_id ); ?>"><?php echo esc_html( $button_text ); ?><i class="stlms-loader"></i></a></td>
 								</tr>
 										<?php
 									endif;

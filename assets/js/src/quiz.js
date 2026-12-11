@@ -31,7 +31,7 @@ window.wp = window.wp || {};
 			 * Snackbar notice.
 			 */
 			snackbarNotice : function( message ) {
-				var _t = this;
+				const _t = this;
 				$( '.stlms-snackbar-notice' ).find('p').html(message);
 				$( '.stlms-snackbar-notice' ).toggleClass( 'open', 1000 );
 				if ( $( '.stlms-snackbar-notice' ).hasClass( 'open' ) ) {
@@ -45,16 +45,16 @@ window.wp = window.wp || {};
 			 * Initializes the inline editor.
 			 */
 			init: function () {
-				var _this = this;
+				const _this = this;
 				_this.dialogInit();
 				_this.livePreview();
 				_this.initSortable(_this);
 
 				// Show / Hide answers.
 				$( document ).on( 'change', '.stlms-answer-type select', function() {
-					var type = $( this ).val();
-					var questionGroup = $(this).parents('li');
-					var questionBox = $( '.' + type, questionGroup );
+					const type = $( this ).val();
+					const questionGroup = $(this).parents('li');
+					const questionBox = $( '.' + type, questionGroup );
 					if ( 'true_or_false' === type ) {
 						$( '.stlms-answer-wrap .stlms-add-option', questionGroup ).addClass( 'hidden' );
 					} else {
@@ -67,11 +67,11 @@ window.wp = window.wp || {};
 				// Inline quick edit.
 				$(document).on("click", ".button-link.editinline", function (e) {
 					e.preventDefault();
-					var  currentRow = $(this).parents('tr');
-					var editRow = currentRow.next('tr.hidden').next('tr.inline-edit-row');
+					const currentRow = $(this).parents('tr');
+					const editRow = currentRow.next('tr.hidden').next('tr.inline-edit-row');
 					$(".inline-edit-private", editRow).parents("div.inline-edit-group").remove();
-					var rightCustomBox = $(".inline-edit-col-right:not(.inline-edit-quiz):visible", editRow);
-					var passingMarks = $("td.passing_marks.column-passing_marks", currentRow).text();
+					const rightCustomBox = $(".inline-edit-col-right:not(.inline-edit-quiz):visible", editRow);
+					const passingMarks = $("td.passing_marks.column-passing_marks", currentRow).text();
 					rightCustomBox.remove();
 					$(".inline-edit-quiz-item.stlms-passing-marks:visible input", editRow ).val(passingMarks);
 					$( '.stlms-answer-type select' ).change();
@@ -103,10 +103,10 @@ window.wp = window.wp || {};
 
 				$(document).on('click', '.stlms-save-questions', function(e) {
 					e.preventDefault();
-					var saveButton = $(this);
-					var postId = saveButton.attr('data-post_id') || 0;
-					var parentGroup = saveButton.parents('.stlms-quiz-qus-item__body');
-					var formData = $('input:visible, select:visible, textarea:visible', parentGroup ).serializeArray();
+					const saveButton = $(this);
+					const postId = saveButton.attr('data-post_id') || 0;
+					const parentGroup = saveButton.parents('.stlms-quiz-qus-item__body');
+					let formData = $('input:visible, select:visible, textarea:visible', parentGroup ).serializeArray();
 					formData = formData.filter(function(obj) {
 						obj.name = obj.name.replace(/[0-9]/g, '').replace( '[]', '');
 						return obj;
@@ -221,7 +221,7 @@ window.wp = window.wp || {};
 					$('#questions_bank').dialog('open');
 				});
 				$(document).on('change', '.stlms-choose-existing', function() {
-					var totalChecked = $('.stlms-choose-existing:checked');
+					const totalChecked = $('.stlms-choose-existing:checked');
 					$(this)
 					.parents('.stlms-qus-bank-modal')
 					.find('.stlms-add-question')
@@ -234,12 +234,12 @@ window.wp = window.wp || {};
 					} );
 				});
 				$(document).on('click', '.stlms-add-question, .create-your-own', function(e) {
-					var _btn = $(this);
-					var qIds = $('.stlms-choose-existing:checked:not(:disabled)').map(function() {
+					const _btn = $(this);
+					const qIds = $('.stlms-choose-existing:checked:not(:disabled)').map(function() {
 						return $(this).val();
 					}).get();
 					
-					var actionType = _btn.hasClass('create-your-own') ? 'create_new' : 'update_existing';
+					const actionType = _btn.hasClass('create-your-own') ? 'create_new' : 'update_existing';
 					if ( 'update_existing' === actionType && qIds.length === 0 ) {
 						$('#questions_bank').dialog('close');
 						return;
@@ -285,8 +285,8 @@ window.wp = window.wp || {};
 					e.preventDefault();
 				});
 				$(document).on('input', 'input.stlms-qus-bank-search', function () {
-					var searchBox = $(this);
-					var searchKeyword = searchBox.val();
+					const searchBox = $(this);
+					const searchKeyword = searchBox.val();
 					clearTimeout($.data(this, "timer"));
 					$(this).data( 'timer', setTimeout(function() {
 						searchBox
@@ -295,8 +295,8 @@ window.wp = window.wp || {};
 						.addClass("searching")
 						.find('.stlms-qus-list-scroll li')
 						.each(function(i, e) {
-							var text = jQuery(e).find('label').text().toLowerCase();
-							var matched = text.indexOf(searchKeyword.toLowerCase());
+							const text = jQuery(e).find('label').text().toLowerCase();
+							const matched = text.indexOf(searchKeyword.toLowerCase());
 							if ( matched >= 0 ) {
 								$(e).removeClass('hidden');
 								return;
@@ -324,7 +324,7 @@ window.wp = window.wp || {};
 			 */
 			livePreview: function() {
 				$( document ).on('input', '.stlms-quiz-name input:text', function(e) {
-					var updatedVal = $(this).val();
+					const updatedVal = $(this).val();
 					$(this)
 					.parents('li')
 					.find('.stlms-quiz-qus-name span:not(.stlms-quiz-qus-point)')
@@ -333,8 +333,8 @@ window.wp = window.wp || {};
 				} );
 
 				$( document ).on('input', '.stlms-question-points', function(e) {
-					var updatedVal = $(this).val();
-					var previewElement = $(this)
+					const updatedVal = $(this).val();
+					const previewElement = $(this)
 					.parents('li')
 					.find('.stlms-quiz-qus-name span.stlms-quiz-qus-point');
 					
@@ -357,7 +357,7 @@ window.wp = window.wp || {};
              * Init sortable.
              */
 			initSortable: function(obj) {
-				var _this = obj;
+				const _this = obj;
 				$( '.stlms-quiz-qus-list.stlms-sortable-answers', document ).sortable( {
 					appendTo: 'parent',
 					axis: 'y',
@@ -374,9 +374,9 @@ window.wp = window.wp || {};
              */
 			duplicateProject: function(e) {
 				e.preventDefault();
-				var cloneButton = $(this);
-				var newItem = cloneButton.parents('li').clone(true);
-				var postId = newItem.find('input.stlms-qid').val();
+				const cloneButton = $(this);
+				const newItem = cloneButton.parents('li').clone(true);
+				const postId = newItem.find('input.stlms-qid').val();
 				
 				cloneButton.addClass('in-queue');
 				$.post(

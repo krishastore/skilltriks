@@ -20,7 +20,7 @@ const swiper = new Swiper(".stlms-similar-course-slider", {
     },
 });
 
-var swiper2 = new Swiper(".currentSwiper", {
+const swiper2 = new Swiper(".currentSwiper", {
   slidesPerView: "auto",
   spaceBetween: 24,
   navigation: {
@@ -29,7 +29,7 @@ var swiper2 = new Swiper(".currentSwiper", {
   },
 });
 
-var swiper3 = new Swiper(".upcoming-learning-slider", {
+const swiper3 = new Swiper(".upcoming-learning-slider", {
   slidesPerView: "auto",
   spaceBetween: 24,
   navigation: {
@@ -38,7 +38,7 @@ var swiper3 = new Swiper(".upcoming-learning-slider", {
   },
 });
 
-var swiper4 = new Swiper(".trendSwiper", {
+const swiper4 = new Swiper(".trendSwiper", {
     slidesPerView: 4,
     spaceBetween: 32,
     navigation: {
@@ -64,7 +64,7 @@ var swiper4 = new Swiper(".trendSwiper", {
     }
 });
 
-var swiper5 = new Swiper(".topSwiper", {
+const swiper5 = new Swiper(".topSwiper", {
     slidesPerView: 3,
     spaceBetween: 32,
     navigation: {

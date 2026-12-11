@@ -12,12 +12,12 @@ const player = new Plyr(".lesson-video", {
 	blankVideo: StlmsObject.blankVideo
 });
 player.on('ended', function() {
-	var nextPageLink = jQuery('.stlms-next-btn').attr('href');
+	const nextPageLink = jQuery('.stlms-next-btn').attr('href');
 	window.location.href = nextPageLink;
 	return false;
 });
 
-var key;
+let key;
 jQuery(window).on("load", function () {
     const activeLesson = jQuery(".stlms-lesson-list li.active");
     if (activeLesson.length) {

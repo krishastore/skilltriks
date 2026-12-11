@@ -48,19 +48,19 @@ jQuery(function ($) {
 
     // Set New Password
     $(document).on('click', '.stlms-form-group .wp-generate-pw', function() {
-        var $wrap   = $(this).closest('.stlms-form-group').find('.stlms-password-field.wp-pwd');
-        var $input  = $wrap.find('.stlms-form-control');
-        var $toggle = $wrap.find('.wp-hide-pw');
-        var $eyeOn  = $toggle.find('.eye-on');
-        var $eyeOff = $toggle.find('.eye-off');
-        var $text   = $toggle.find('.text');
+        const $wrap   = $(this).closest('.stlms-form-group').find('.stlms-password-field.wp-pwd');
+        const $input  = $wrap.find('.stlms-form-control');
+        const $toggle = $wrap.find('.wp-hide-pw');
+        const $eyeOn  = $toggle.find('.eye-on');
+        const $eyeOff = $toggle.find('.eye-off');
+        const $text   = $toggle.find('.text');
 
         $wrap.show();
         $(this).attr('aria-expanded', 'true');
         $input.prop('disabled', false);
 
         // Get password from data-pw or generate a fallback
-        var newPass = $input.data('pw') || '';
+        const newPass = $input.data('pw') || '';
         $input.val(newPass).trigger('keyup');
         $input.attr('type', 'text');
         $eyeOn.hide();
@@ -74,8 +74,8 @@ jQuery(function ($) {
 
     // Cancel button
     $(document).on('click', '.stlms-form-group .wp-cancel-pw', function(){
-        var $wrap  = $(this).closest('.stlms-password-field.wp-pwd');
-        var $input = $wrap.find('.stlms-form-control');
+        const $wrap  = $(this).closest('.stlms-password-field.wp-pwd');
+        const $input = $wrap.find('.stlms-form-control');
 
         $input.val('').prop('disabled', true).attr('type','text');
         $wrap.hide();
@@ -88,10 +88,10 @@ jQuery(function ($) {
 
     // Show/Hide toggle
     $(document).on('click', '.stlms-form-group .wp-hide-pw', function(){
-        var $input  = $(this).closest('.stlms-password-field.wp-pwd').find('.stlms-form-control');
-        var $eyeOn  = $(this).find('.eye-on');
-        var $eyeOff = $(this).find('.eye-off');
-        var $text   = $(this).find('.text');
+        const $input  = $(this).closest('.stlms-password-field.wp-pwd').find('.stlms-form-control');
+        const $eyeOn  = $(this).find('.eye-on');
+        const $eyeOff = $(this).find('.eye-off');
+        const $text   = $(this).find('.text');
 
         if ($input.attr('type') === 'password') {
             $input.attr('type', 'text');
@@ -110,15 +110,16 @@ jQuery(function ($) {
 
     // Password strength meter
     $(document).on('keyup paste', '.stlms-form-group .stlms-form-control#pass1', function(){
-        var $input    = $(this);
-        var pass      = $input.val();
-        var $result   = $('#pass-strength-result');
-        var $pwWeak   = $('.pw-weak');
-        var $submit   = $('.save-profile');
+        const $input    = $(this);
+        const pass      = $input.val();
+        const $result   = $('#pass-strength-result');
+        const $pwWeak   = $('.pw-weak');
+        const $submit   = $('.save-profile');
 
+        let strength;
         if (typeof wp !== 'undefined' && wp.passwordStrength) {
-            var strength = wp.passwordStrength.meter(pass, wp.passwordStrength.userInputDisallowedList(), pass);
-            var msg = '', cls = '';
+            strength = wp.passwordStrength.meter(pass, wp.passwordStrength.userInputDisallowedList(), pass);
+            let msg = '', cls = '';
 
             switch(strength){
                 case 1: msg='Very Weak'; cls='short'; break;

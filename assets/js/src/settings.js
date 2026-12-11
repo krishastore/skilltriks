@@ -107,8 +107,8 @@ window.wp = window.wp || {};
 				e.preventDefault();
 
         		// Get the item data
-				var _this = $(this);
-				var itemData = {
+				const _this = $(this);
+				const itemData = {
 					import_status: _this.data('status'),
 					import_type: _this.data('import'),
 					file_name:  _this.data('file'),
@@ -121,9 +121,9 @@ window.wp = window.wp || {};
 				};
 
 				// Populate the modal with the item data
-				var modal = $('#bulk-import-modal');
-				var column = 0;
-				var importMsg = {
+				const modal = $('#bulk-import-modal');
+				let column = 0;
+				const importMsg = {
 					"1" : settingObject.i18n.ImportQuestionMsgText, 
 					"2" : settingObject.i18n.ImportLessonMsgText,
 					"3" : settingObject.i18n.ImportCourseMsgText 
@@ -216,16 +216,16 @@ window.wp = window.wp || {};
 		 * Add media.
 		 */
 		addMedia: function() {
-			var _this = this;
+			const _this = this;
 			// On upload button click.
 			$( 'body' ).on( 'click', '.stlms-open-media', function( e ) {
 				e.preventDefault();
-				var libraryType = $(this).attr('data-library_type');
-				var allowedExt = $(this).attr('data-ext');
-				var button = $( this );
-				var importType = $('#filter-import-type').val();
+				const libraryType = $(this).attr('data-library_type');
+				const allowedExt = $(this).attr('data-ext');
+				const button = $( this );
+				const importType = $('#filter-import-type').val();
 
-				var wp_media_uploader = wp.media( {
+				const wp_media_uploader = wp.media( {
 					state: 'customState',
 					states: [
 						new wp.media.controller.Library({
@@ -239,16 +239,16 @@ window.wp = window.wp || {};
 						})
 					]
 				} ).on( 'select', function() { // it also has "open" and "close" events
-					var attachment = {
+					let attachment = {
 						id: 0,
 						name: '',
 						url: ''
 					};
-					var buttonText = settingObject.i18n.emptyMediaButtonTitle;
-					var mediaName  = settingObject.i18n.nullMediaMessage;
+					let buttonText = settingObject.i18n.emptyMediaButtonTitle;
+					let mediaName  = settingObject.i18n.nullMediaMessage;
 					if ( wp_media_uploader.state().get( 'selection' ).length ) {
 						attachment = wp_media_uploader.state().get( 'selection' ).first().toJSON();
-						var attachmentUrl = attachment.url;
+						const attachmentUrl = attachment.url;
 						mediaName = '<a href="' + attachmentUrl + '" target="_blank">' + attachmentUrl.split('/').pop() + '</a>';
 						buttonText = settingObject.i18n.MediaButtonTitle;
 					}
@@ -275,7 +275,7 @@ window.wp = window.wp || {};
 						wp_media_uploader.close();
 
 					}else{
-						var statusError = new wp.media.view.UploaderStatusError({
+						const statusError = new wp.media.view.UploaderStatusError({
 							message: settingObject.i18n.errorMediaMessage
 						});
 						
@@ -291,7 +291,7 @@ window.wp = window.wp || {};
 					.removeAttr('disabled');
 				} )
 				.once( 'uploader:ready', function() {
-					var uploader = wp_media_uploader.uploader.uploader.uploader;
+					const uploader = wp_media_uploader.uploader.uploader.uploader;
 					uploader.setOption(
 						'filters',
 						{
@@ -309,7 +309,7 @@ window.wp = window.wp || {};
 
 				wp_media_uploader.on( 'open', function() {
 
-					var importCSV = {
+					const importCSV = {
 						"1" : settingObject.QuestionCsvPath, 
 						"2" : settingObject.LessonCsvPath,
 						"3" : settingObject.CourseCsvPath 
@@ -318,11 +318,11 @@ window.wp = window.wp || {};
                 
                     $(document).find('.media-modal-content .media-frame .media-frame-toolbar .media-toolbar-primary').append(`<a href='${importCSV[importType]}'>${settingObject.i18n.DemoFileTitle}</a>`);
 
-					var selectedVal = button.parent().find( 'input:hidden' ).val();
+					const selectedVal = button.parent().find( 'input:hidden' ).val();
 					if ( '' === selectedVal ) {
 						return;
 					}
-					var selection = wp_media_uploader.state().get('selection');
+					const selection = wp_media_uploader.state().get('selection');
 					const attachment = wp.media.attachment(selectedVal);
 					attachment.fetch();
 					selection.add( attachment ? [ attachment ] : [] );
@@ -335,11 +335,11 @@ window.wp = window.wp || {};
 			jQuery(document).ready(function($) {
 				$('.upload_image_button').on('click', function(e) {
 					e.preventDefault();
-					var button = $(this);
-					var image = $(this).data('target');
-					var width = '#company_logo' === image ? '240px' : '220px';
-					var height = '#company_logo' === image ? '100px' : '80px';
-					var custom_uploader = wp.media({
+					const button = $(this);
+					const image = $(this).data('target');
+					const width = '#company_logo' === image ? '240px' : '220px';
+					const height = '#company_logo' === image ? '100px' : '80px';
+					const custom_uploader = wp.media({
 						library: {
 							type: 'image' // Restrict to images only.
 						},
@@ -348,7 +348,7 @@ window.wp = window.wp || {};
 			
 					// When an image is selected, run a callback.
 					custom_uploader.on('select', function() {
-						var attachment = custom_uploader.state().get('selection').first().toJSON();
+						const attachment = custom_uploader.state().get('selection').first().toJSON();
 						
 						$(button.data('target')).val(attachment.url);
 						button.siblings('img').remove();
@@ -367,11 +367,11 @@ window.wp = window.wp || {};
 					} );
 
 					custom_uploader.on('open', function() {
-						var selection = custom_uploader.state().get('selection');
+						const selection = custom_uploader.state().get('selection');
 
 						selection.props.set('mime', 'image/jpeg,image/png,image/jpg'); // Restrict to JPEG and PNG only.
 
-						var selectedVal = button.parent().find( 'input:hidden' ).val();
+						const selectedVal = button.parent().find( 'input:hidden' ).val();
 						if ( '' === selectedVal ) {
 							return;
 						}

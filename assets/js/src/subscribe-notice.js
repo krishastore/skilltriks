@@ -7,17 +7,17 @@
 			return;
 		}
 
-		var $notice = $('#stlms-subscribe-notice');
+		const $notice = $('#stlms-subscribe-notice');
 
 		if (!$notice.length) {
 			return;
 		}
 
-		var $form = $('#stlms-subscribe-form');
-		var $emailInput = $('#stlms_subscribe_email');
-		var $message = $('#stlms-subscribe-message');
-		var $submitBtn = $('#stlms-subscribe-submit-btn');
-		var $spinner = $form.find('.spinner');
+		const $form = $('#stlms-subscribe-form');
+		const $emailInput = $('#stlms_subscribe_email');
+		const $message = $('#stlms-subscribe-message');
+		const $submitBtn = $('#stlms-subscribe-submit-btn');
+		const $spinner = $form.find('.spinner');
 
 		function resetSubmitButton() {
 			$submitBtn.prop('disabled', false);
@@ -57,7 +57,7 @@
 		$form.on('submit', function (e) {
 			e.preventDefault();
 
-			var emailVal = $.trim($emailInput.val());
+			const emailVal = $.trim($emailInput.val());
 
 			if (!emailVal || !emailVal.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
 				showMessage('error', stlmsSubscribeObject.i18n.invalidEmail);
@@ -110,14 +110,14 @@
 						return;
 					}
 
-					var errorMsg = response && response.data && response.data.message
+					const errorMsg = response && response.data && response.data.message
 						? response.data.message
 						: stlmsSubscribeObject.i18n.serverError;
 					showMessage('error', errorMsg);
 					resetSubmitButton();
 				},
 				error: function (jqXHR) {
-					var errorMsg = jqXHR && jqXHR.responseJSON && jqXHR.responseJSON.data && jqXHR.responseJSON.data.message
+					const errorMsg = jqXHR && jqXHR.responseJSON && jqXHR.responseJSON.data && jqXHR.responseJSON.data.message
 						? jqXHR.responseJSON.data.message
 						: stlmsSubscribeObject.i18n.serverError;
 					showMessage('error', errorMsg);

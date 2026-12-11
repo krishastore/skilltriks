@@ -34,7 +34,7 @@ window.wp = window.wp || {};
 			 * Snackbar notice.
 			 */
 			snackbarNotice: function (message) {
-				var _t = this;
+				const _t = this;
 				$(".stlms-snackbar-notice").find("p").html(message);
 				$(".stlms-snackbar-notice").toggleClass("open", 1000);
 				if ($(".stlms-snackbar-notice").hasClass("open")) {
@@ -46,7 +46,7 @@ window.wp = window.wp || {};
 			inlineEditQuestion: function () {
 				// we create a copy of the WP inline edit post function
 				if ("undefined" !== typeof inlineEditPost) {
-					var $wp_inline_edit = inlineEditPost.edit;
+					const $wp_inline_edit = inlineEditPost.edit;
 
 					// and then we overwrite the function with our own code
 					inlineEditPost.edit = function (id) {
@@ -58,18 +58,18 @@ window.wp = window.wp || {};
 						// now we take care of our business
 
 						// get the post ID
-						var $post_id = 0;
+						let $post_id = 0;
 						if (typeof id == "object") {
 							$post_id = Number.parseInt(this.getId(id));
 						}
 
 						if ($post_id > 0) {
 							// define the edit row
-							var $edit_row = $("#edit-" + $post_id);
-							var $post_row = $("#post-" + $post_id);
+							const $edit_row = $("#edit-" + $post_id);
+							const $post_row = $("#post-" + $post_id);
 
 							// get the data
-							var $levels = $(".column-levels", $post_row).text();
+							const $levels = $(".column-levels", $post_row).text();
 							// populate the data
 							$(".inline-edit-levels select", $edit_row).val(
 								$levels?.toLowerCase(),
@@ -77,12 +77,12 @@ window.wp = window.wp || {};
 						}
 					};
 					$(document).on("click", ".show_answer a", function () {
-						var t = inlineEditPost,
+						const t = inlineEditPost,
 							q = questionBank;
-						var $this = $(this).parents("tr");
-						var id = t.getId($this);
-						var editData = $(this).data("inline_edit");
-						var type = editData?.type;
+						const $this = $(this).parents("tr");
+						const id = t.getId($this);
+						const editData = $(this).data("inline_edit");
+						const type = editData?.type;
 						q.hideAnswers();
 						window._inlineEditQuestion = {
 							postId: id,
@@ -91,8 +91,8 @@ window.wp = window.wp || {};
 						$(this).attr("aria-expanded", "true");
 
 						// Add the new edit row with an extra blank row underneath to maintain zebra striping.
-						var editRow = $("#inline-edit").clone(true);
-						var showAnswerHtml = $("#show_answer").html();
+						const editRow = $("#inline-edit").clone(true);
+						const showAnswerHtml = $("#show_answer").html();
 						editRow.html(showAnswerHtml);
 
 						$("td", editRow).attr(
@@ -128,13 +128,13 @@ window.wp = window.wp || {};
 						);
 
 						if (editData[type]) {
-							var optionList = $(
+							const optionList = $(
 								".stlms-options-table__body .stlms-options-table__list-wrap",
 								$("#" + type),
 							);
 							optionList.empty();
 							$.each(editData[type], function (n, i) {
-								var optionListTpl = $(
+								let optionListTpl = $(
 									"#" + type + "_option",
 								).html();
 								optionListTpl = optionListTpl.replace(
@@ -157,7 +157,7 @@ window.wp = window.wp || {};
 							});
 							$("#" + type).removeClass("hidden");
 						} else if ("fill_blank" === type) {
-							var mandatoryTpl = $(
+							let mandatoryTpl = $(
 								"#fill_blank_mandatory",
 							).html();
 							mandatoryTpl = mandatoryTpl.replace(
@@ -167,7 +167,7 @@ window.wp = window.wp || {};
 							$("ul", "#" + type).empty();
 							$("ul", "#" + type).append(mandatoryTpl);
 							$.each(editData?.optional, function (i, optional) {
-								var optionalTpl = $(
+								let optionalTpl = $(
 									"#fill_blank_optional",
 								).html();
 								optionalTpl = optionalTpl.replace(
@@ -203,14 +203,14 @@ window.wp = window.wp || {};
 			 * Initializes the inline editor.
 			 */
 			init: function () {
-				var _this = this;
+				const _this = this;
 				_this.inlineEditQuestion();
 				_this.initSortable(_this);
 				_this.dialogInit();
 
 				// Show / Hide answers.
 				$(document).on("change", "#stlms_answer_type", function () {
-					var type = $(this).val();
+					const type = $(this).val();
 					if ("true_or_false" === type) {
 						$(
 							".stlms-add-option, .stlms-show-ans-action .stlms-add-answer",
@@ -235,10 +235,10 @@ window.wp = window.wp || {};
 						$(".inline-edit-private")
 							.parents("div.inline-edit-group")
 							.remove();
-						var rightCustomBox = jQuery(
+						const rightCustomBox = jQuery(
 							".inline-edit-col-right:not(.inline-edit-levels):visible",
 						);
-						var selectedStatus = jQuery(
+						const selectedStatus = jQuery(
 							"select",
 							rightCustomBox,
 						).val();
@@ -300,7 +300,7 @@ window.wp = window.wp || {};
 			 * Init sortable.
 			 */
 			initSortable: function (obj) {
-				var _this = obj;
+				const _this = obj;
 				$(".stlms-sortable-answers", document)
 					.sortable({
 						appendTo: "parent",
@@ -331,7 +331,7 @@ window.wp = window.wp || {};
 			 */
 			removeAnswer: function (e) {
 				e.preventDefault();
-				var parentElement = $(this).parents(
+				const parentElement = $(this).parents(
 					".stlms-options-table__list-wrap",
 				);
 				$(this).parents("ul.stlms-options-table__list").remove();
@@ -353,7 +353,7 @@ window.wp = window.wp || {};
 				$(
 					".stlms-sortable-answers .stlms-options-table__list-wrap .stlms-options-table__list:visible",
 				).each(function (index, item) {
-					var AnsId = questionObject.alphabets[index];
+					const AnsId = questionObject.alphabets[index];
 					$(item)
 						.find(".stlms-options-no")
 						.text(AnsId + ".");
@@ -365,14 +365,14 @@ window.wp = window.wp || {};
 			 * Add new answer.
 			 */
 			addNewAnswer: function () {
-				var parentElement = $(this).parents(
+				const parentElement = $(this).parents(
 					".stlms-answer-wrap, .stlms-show-ans-wrap",
 				);
-				var lastItem = $(
+				const lastItem = $(
 					"ul.stlms-options-table__list:visible:last, .stlms-add-accepted-answers li:visible:last",
 					parentElement,
 				);
-				var newItem = lastItem.clone();
+				const newItem = lastItem.clone();
 				newItem.find("input").val("").removeAttr("value");
 				newItem
 					.find("input:checkbox, input:radio")
@@ -390,11 +390,10 @@ window.wp = window.wp || {};
 			 * Save inline edit answers.
 			 */
 			saveInlineEdit: function () {
-				var _this = $(this);
-				var params,
-					fields,
-					page = $(".post_status_page").val() || "";
-				var id = window._inlineEditQuestion.postId;
+				const _this = $(this);
+				let params, fields;
+				const page = $(".post_status_page").val() || "";
+				const id = window._inlineEditQuestion.postId;
 
 				$("table.widefat .spinner").addClass("is-active");
 				_this.attr("disabled", true);
@@ -418,7 +417,7 @@ window.wp = window.wp || {};
 					ajaxurl,
 					params,
 					function (r) {
-						var $errorNotice = $(
+						const $errorNotice = $(
 								"#edit-" +
 									id +
 									" .inline-edit-save .notice-error",
@@ -514,7 +513,7 @@ window.wp = window.wp || {};
 				);
 
 				$(document).on("change", ".stlms-choose-quiz", function () {
-					var totalChecked = $(
+					const totalChecked = $(
 						"input:checkbox:checked",
 						$(this).parents("ul"),
 					);
@@ -531,13 +530,13 @@ window.wp = window.wp || {};
 				});
 
 				$(document).on("click", ".stlms-add-quiz", function (e) {
-					var _btn = $(this);
-					var qIds = $(".stlms-choose-quiz:checked")
+					const _btn = $(this);
+					const qIds = $(".stlms-choose-quiz:checked")
 						.map(function () {
 							return $(this).val();
 						})
 						.get();
-					var postId = $("#post_ID").val();
+					const postId = $("#post_ID").val();
 
 					$(".stlms-choose-quiz:visible").attr("disabled", true);
 					_btn.parent("div")
@@ -573,8 +572,8 @@ window.wp = window.wp || {};
 				});
 				
 				$(document).on('input', 'input.stlms-qus-bank-search', function () {
-					var searchBox = $(this);
-					var searchKeyword = searchBox.val();
+					const searchBox = $(this);
+					const searchKeyword = searchBox.val();
 					clearTimeout($.data(this, "timer"));
 					$(this).data( 'timer', setTimeout(function() {
 						searchBox
@@ -583,8 +582,8 @@ window.wp = window.wp || {};
 						.addClass("searching")
 						.find('.stlms-qus-list-scroll li')
 						.each(function(i, e) {
-							var text = jQuery(e).find('label').text().toLowerCase();
-							var matched = text.indexOf(searchKeyword.toLowerCase());
+							const text = jQuery(e).find('label').text().toLowerCase();
+							const matched = text.indexOf(searchKeyword.toLowerCase());
 							if ( matched >= 0 ) {
 								$(e).removeClass('hidden');
 								return;
@@ -607,7 +606,7 @@ window.wp = window.wp || {};
 				});
 
                 $(document).on('click', 'button[data-tab="assign-quiz-list"]', function() {
-                    var currentTab = $(this);
+                    const currentTab = $(this);
                     currentTab
                     .parents('.stlms-qus-bank-modal')
                     .addClass("searching");

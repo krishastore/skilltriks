@@ -2,15 +2,15 @@
 import smartWizard from 'smartwizard';
 
 jQuery(function ($) {
-	var showQuizResult = false;
-	var wizardId = "#smartwizard";
+	let showQuizResult = false;
+	const wizardId = "#smartwizard";
 	$(".stlms-prev-wizard").on("click", function () {
 		// Navigate previous
 		$(wizardId).smartWizard("prev");
 		return true;
 	});
 	$(document).on( 'click', '.stlms-continue-course', function () {
-		var nextPageLink = $('.stlms-next-btn').attr('href');
+		const nextPageLink = $('.stlms-next-btn').attr('href');
 		window.location.href = nextPageLink;
 		return false;
 	});
@@ -38,14 +38,14 @@ jQuery(function ($) {
 			$('.stlms-lesson-view__footer:visible button').attr('disabled', true);
 			$(wizardId).smartWizard('loader', 'show');
 	
-			var inputField = $('.tab-content:visible').find('input:radio:checked, input:checkbox:checked, input:text');
+			const inputField = $('.tab-content:visible').find('input:radio:checked, input:checkbox:checked, input:text');
 			inputField
 			.parents('.stlms-quiz-option-list, .stlms-quiz-input-ans')
 			.css({opacity: 0.5, 'pointer-events': 'none' })
 
-			var quizTime       = $('#stlms_quiz_countdown').data('timestamp');
-			var totalQuestions = $('#stlms_quiz_countdown').data('total_questions');
-			var countDownTimer = 0;
+			const quizTime       = $('#stlms_quiz_countdown').data('timestamp');
+			const totalQuestions = $('#stlms_quiz_countdown').data('total_questions');
+			let countDownTimer = 0;
 			if ( window?.minutes_MSstlms_quiz_countdown ) {
 				countDownTimer += window?.minutes_MSstlms_quiz_countdown * 60;
 			}
@@ -53,7 +53,7 @@ jQuery(function ($) {
 				countDownTimer += window?.seconds_MSstlms_quiz_countdown;
 			}
 
-			var postData = inputField.serialize();
+			let postData = inputField.serialize();
 			postData += '&action=stlms_save_quiz_data&nonce=' + StlmsObject.securityNonce + '&quiz_id=' + StlmsObject.quizId + '&course_id=' + StlmsObject.courseId;
 			postData += '&quiz_timestamp=' + quizTime + '&timer_timestamp=' + countDownTimer + '&total_questions=' + totalQuestions;
 
@@ -63,7 +63,7 @@ jQuery(function ($) {
 				function(response) {
 					$(wizardId).smartWizard('loader', 'hide');
 					if ( response.status ) {
-						var lastTab = $('.tab-content .tab-pane:last');
+						const lastTab = $('.tab-content .tab-pane:last');
 						lastTab
 						.find('.stlms-quiz-result-item #grade')
 						.html(response.correctAnswers)
@@ -118,7 +118,7 @@ jQuery(function ($) {
 
 	$(document).on('change', '.stlms-quiz-option-list input:radio, .stlms-quiz-option-list input:checkbox', function() {
 		if ( $(this).is(':checkbox') ) {
-			var checked = $(this)
+			const checked = $(this)
 			.parents('ul')
 			.find('input:checkbox')
 			.filter(':checked');
@@ -131,19 +131,19 @@ jQuery(function ($) {
 	});
 
 	$(document).on('input', 'input[name^="stlms_written_answer"]', function(){
-		var val = $(this).val();
+		const val = $(this).val();
 		$('.stlms-check-answer').attr('disabled', function(){
 			return '' !== val.trim() ? false : true;
 		});
 	});
 
 	$(document).on('click', '.stlms-lesson-view__footer .stlms-check-answer', function(e){
-		var quickCheckBtn = $(this);
+		const quickCheckBtn = $(this);
 		$(wizardId).smartWizard('loader', 'show');
 		$(this).attr('disabled', true);
 
-		var inputField = $('.stlms-quiz-view-content:visible').find('input:radio:checked, input:checkbox:checked, input:text');
-		var postData = inputField.serialize();
+		const inputField = $('.stlms-quiz-view-content:visible').find('input:radio:checked, input:checkbox:checked, input:text');
+		let postData = inputField.serialize();
 		postData += '&action=stlms_check_answer&nonce=' + StlmsObject.securityNonce;
 		$.post(
 			StlmsObject.ajaxurl,

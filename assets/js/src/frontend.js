@@ -3,7 +3,7 @@ jQuery(function ($) {
   // Password Toggle
   $(".stlms-password-toggle").on("click", function () {
     $(this).toggleClass("active");
-    var input = $($(this).attr("toggle"));
+    const input = $($(this).attr("toggle"));
     if (input.attr("type") == "password") {
       input.attr("type", "text");
     } else {
@@ -13,14 +13,14 @@ jQuery(function ($) {
 
   // Accordion
   $(".stlms-accordion .stlms-accordion-item").each(function (i, el) {
-    var isExpanded = $(el).data("expanded") === true;
+    const isExpanded = $(el).data("expanded") === true;
     if (isExpanded) {
       $(el).find(".stlms-accordion-collapse").slideDown();
       $(el).find(".stlms-accordion-header:not(.no-accordion)").addClass("active");
     }
   });
   $(".stlms-accordion .stlms-accordion-header:not(.no-accordion)").click(function () {
-    var currentAccordionItem = $(this).parents(".stlms-accordion-item");
+    const currentAccordionItem = $(this).parents(".stlms-accordion-item");
     if ($(this).hasClass("active")) {
       currentAccordionItem.data("expanded", false);
       currentAccordionItem.find(".stlms-accordion-collapse").slideUp();
@@ -83,7 +83,7 @@ $(".stlms-ai-chat__overlay, .stlms-ai-chat-close").on("click", function () {
 
   // Login form ajax.
   $(document).on('submit', '.stlms-login__body form', function() {
-    var _this =  $(this);
+    const _this =  $(this);
     _this
     .find('.stlms-error-message')
     .addClass('hidden')
@@ -115,19 +115,19 @@ $(".stlms-ai-chat__overlay, .stlms-ai-chat-close").on("click", function () {
   });
   
   // Filter items.
-  var sendFilterItemRequest = function() {
-  	var data = $('form.stlms-filter-form').serializeArray();
-		var url = new URL(window.location.href);
+  const sendFilterItemRequest = function() {
+  	const data = $('form.stlms-filter-form').serializeArray();
+		let url = new URL(window.location.href);
 		if ( data.length > 0 ) {
-			var getCatVal = [];
-			var getlevelVal = [];
+			const getCatVal = [];
+			const getlevelVal = [];
 			url.searchParams.delete('category');
 			url.searchParams.delete('levels');
 			url.searchParams.delete('progress');
-            var updateUrl = StlmsObject.currentUrl;
-			var url = new URL(updateUrl);
+            const updateUrl = StlmsObject.currentUrl;
+			url = new URL(updateUrl);
 			$.each(data, function(index, item){
-				var inputName = item.name.replace('[]', '');
+				const inputName = item.name.replace('[]', '');
 				if ( 'order_by' === inputName || '_s' === inputName || 'progress' === inputName ) {
 					if ( '' !== item.value ) {
 						url.searchParams.set(inputName, item.value);
@@ -166,7 +166,7 @@ $(".stlms-ai-chat__overlay, .stlms-ai-chat-close").on("click", function () {
     sendFilterItemRequest();
   });
   $(document).on('change', '.stlms-filter-list input:checkbox#stlms_category_all, .stlms-filter-list input:checkbox#stlms_level_all', function() {
-	var isChecked = $(this).is(':checked');
+	const isChecked = $(this).is(':checked');
 	$(this)
 	.parents('ul')
 	.find('input:checkbox')
@@ -196,7 +196,7 @@ $(".stlms-ai-chat__overlay, .stlms-ai-chat-close").on("click", function () {
   });
 
   $(document).on('click', '.stlms-reset-btn', function() {
-    var url = new URL(window.location.href);
+    const url = new URL(window.location.href);
     url.searchParams.delete('category');
     url.searchParams.delete('progress');
     url.searchParams.delete('_s');
@@ -236,13 +236,13 @@ jQuery(function($) {
 
 jQuery(window).on('load', function() {
   
-	var activeElement = jQuery('.stlms-lesson-accordion .stlms-lesson-list li.active');
+	const activeElement = jQuery('.stlms-lesson-accordion .stlms-lesson-list li.active');
 
-	var activeHeight = activeElement.innerHeight();
+	const activeHeight = activeElement.innerHeight();
 	if (activeElement.length) {
-		var container = jQuery('.stlms-lesson-accordion');
-		var elementTop = activeElement.offset().top - activeHeight - 40 ;
-		var elementTop2 = activeElement.position().top - 80;
+		const container = jQuery('.stlms-lesson-accordion');
+		const elementTop = activeElement.offset().top - activeHeight - 40 ;
+		const elementTop2 = activeElement.position().top - 80;
 		setTimeout(() => {
 			container.animate({
 				scrollTop: screen.width <= 1419 ? elementTop2 : elementTop
@@ -255,7 +255,7 @@ jQuery(window).on('load', function() {
   /*==============================================================*/
   jQuery(".goto-section").on("click", function (e) {
     e.preventDefault();
-    var target = jQuery(this).data("id") || jQuery(this).attr("id");
+    const target = jQuery(this).data("id") || jQuery(this).attr("id");
     jQuery("html, body")
       .stop()
       .animate(
@@ -274,7 +274,7 @@ jQuery(window).on('load', function() {
   jQuery(document).on('click', '#download-certificate', function(e) {
 		e.preventDefault();
     jQuery(this).next('.stlms-loader').addClass('is-active');
-		var courseId = jQuery(this).data('course'); // Retrieve the course ID from a data attribute
+		const courseId = jQuery(this).data('course'); // Retrieve the course ID from a data attribute
 
 		jQuery.ajax({
 			url: StlmsObject.ajaxurl,
@@ -290,8 +290,8 @@ jQuery(window).on('load', function() {
 			success: function(response) {
         jQuery('#download-certificate').next('.stlms-loader').removeClass('is-active');
 				// Create a URL for the blob and trigger a download
-				var url = window.URL.createObjectURL(response);
-				var a = document.createElement('a');
+				const url = window.URL.createObjectURL(response);
+				const a = document.createElement('a');
 				a.href = url;
 				a.download = StlmsObject.fileName + courseId;
 				document.body.appendChild(a);
@@ -310,9 +310,9 @@ jQuery(window).on('load', function() {
 
   jQuery(document).on('click', '#enrol-now', function(e) {
 		e.preventDefault();
-    var loader = jQuery(this).find('.stlms-loader');
+    const loader = jQuery(this).find('.stlms-loader');
     loader.addClass('is-active');
-		var courseId = jQuery(this).data('course'); // Retrieve the course ID from a data attribute
+		const courseId = jQuery(this).data('course'); // Retrieve the course ID from a data attribute
 
 		jQuery.ajax({
 			url: StlmsObject.ajaxurl,
@@ -377,9 +377,9 @@ jQuery(window).on('load', function() {
 jQuery(document).on('click', '.stlms-notification-icon, #mark-all-read', function(e) {
     e.preventDefault();
 
-    var iconButton = jQuery(this);
-    var dataId = iconButton.data('id');
-    var type = iconButton.attr('id') === 'mark-all-read' ? 'all' : 'single';
+    const iconButton = jQuery(this);
+    const dataId = iconButton.data('id');
+    const type = iconButton.attr('id') === 'mark-all-read' ? 'all' : 'single';
 
     jQuery.ajax({
         url: StlmsObject.ajaxurl,
@@ -404,8 +404,8 @@ jQuery(document).on('click', '.stlms-notification-icon, #mark-all-read', functio
 });
 
 jQuery(function($) {
-    var filterTopCourses = function(categoryId) {
-        var url = new URL(window.location.href);
+    const filterTopCourses = function(categoryId) {
+        const url = new URL(window.location.href);
 
         url.searchParams.delete('top_course_category');
         
@@ -419,7 +419,7 @@ jQuery(function($) {
             url: url.toString(),
             type: 'GET',
             success: function(response) {
-                var newContent = $(response).find('.topSwiper .swiper-wrapper').html();
+                const newContent = $(response).find('.topSwiper .swiper-wrapper').html();
                 $('.topSwiper .swiper-wrapper').html(newContent);
             }
         });
@@ -433,7 +433,7 @@ jQuery(function($) {
     });
     
     $(document).on('change', '.stlms-category-nav-wrap input[type="checkbox"]:not(#all)', function() {
-        var categoryId = $(this).attr('id');
+        const categoryId = $(this).attr('id');
         
         if ($(this).is(':checked')) {
             $('.stlms-category-nav-wrap input[type="checkbox"]').not(this).prop('checked', false);
@@ -444,9 +444,9 @@ jQuery(function($) {
         }
     });
     
-    var loadFiltersFromURL = function() {
-        var url = new URL(window.location.href);
-        var category = url.searchParams.get('top_course_category');
+    const loadFiltersFromURL = function() {
+        const url = new URL(window.location.href);
+        const category = url.searchParams.get('top_course_category');
         
         if (category) {
             $('#all').prop('checked', false);

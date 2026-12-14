@@ -16,14 +16,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<label for="points_field">
 				<?php esc_html_e( 'Marks/Points: ', 'skilltriks' ); ?>
 			</label>
-			<input type="number" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[settings][points]"
+			<input type="number" id="points_field" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[settings][points]"
 				value="<?php echo isset( $settings['points'] ) ? (int) $settings['points'] : 1; ?>" step="1" min="0">
 		</div>
 		<div>
 			<label for="levels_field">
 				<?php esc_html_e( 'Difficulty Level', 'skilltriks' ); ?>
 			</label>
-			<select name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[settings][levels]">
+			<select id="levels_field" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[settings][levels]">
 				<?php
 				foreach ( \ST\Lms\question_levels() as $key => $level ) {
 					?>
@@ -60,6 +60,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				</div>
 			</label>
 			<textarea
+				id="hint_field"
 				name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[settings][hint]"
 				><?php echo isset( $settings['hint'] ) ? esc_textarea( $settings['hint'] ) : ''; ?></textarea>
 		</div>
@@ -76,6 +77,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				</div>
 			</label>
 			<textarea
+				id="explanation_field"
 				name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[settings][explanation]"
 				><?php echo isset( $settings['explanation'] ) ? esc_textarea( $settings['explanation'] ) : ''; ?></textarea>
 		</div>

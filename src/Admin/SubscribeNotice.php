@@ -257,7 +257,8 @@ class SubscribeNotice {
 					</div>
 
 					<?php // Brevo honeypot: bots fill it, Brevo drops those submissions. ?>
-					<input type="text" name="email_address_check" value="" class="stlms-subscribe-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+					<label for="stlms_subscribe_email_check" class="stlms-subscribe-hp" aria-hidden="true"><?php esc_html_e( 'Leave this field empty', 'skilltriks' ); ?></label>
+					<input type="text" id="stlms_subscribe_email_check" name="email_address_check" value="" class="stlms-subscribe-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
 					<p id="stlms-subscribe-message" class="stlms-subscribe-message" style="display:none;" role="alert" aria-live="polite"></p>
 

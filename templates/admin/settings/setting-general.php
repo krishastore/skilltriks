@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 <h2><?php echo esc_html( 'Settings' ); ?></h2>
 <form action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" method="post">
-	<input type = 'hidden' name = 'action' value = 'stlms_setting' / >
+	<input type="hidden" name="action" value="stlms_setting" />
 	<?php
 	wp_nonce_field( 'stlms_setting', 'stlms-setting-nonce' );
 	do_settings_sections( $this->option_group ); // @phpstan-ignore variable.undefined

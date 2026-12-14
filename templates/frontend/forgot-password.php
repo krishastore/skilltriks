@@ -116,7 +116,7 @@ if ( isset( $_POST['username'] ) && ! $is_reset_mode ) {
 						<?php if ( $is_reset_mode ) : ?>
 							<div class="stlms-form-group">
 								<label class="stlms-form-label"><?php esc_html_e( 'New Password', 'skilltriks' ); ?></label>
-								<input type="text" name="new_password" class="stlms-form-control" Placeholder='**********' required>
+								<input type="text" name="new_password" class="stlms-form-control" Placeholder="**********" required>
 							</div>
 							<input type="hidden" name="login" value="<?php echo esc_attr( sanitize_user( wp_unslash( $_GET['login'] ) ) ); ?>">
 							<input type="hidden" name="key" value="<?php echo esc_attr( sanitize_text_field( wp_unslash( $_GET['key'] ) ) ); ?>">

@@ -77,7 +77,7 @@ printf(
 							<span class="screen-reader-text">Show more details</span>
 						</button>
 					</td>
-					<td class="type column-type" data-colname="Assign-course"><input name="users_can[]" type="checkbox" id="users_can_assign_course" value='assign_course'
+					<td class="type column-type" data-colname="Assign-course"><input name="users_can[]" type="checkbox" id="users_can_assign_course" value="assign_course"
 						<?php echo ! empty( $role_caps ) && array_key_exists( 'assign_course', $role_caps ) ? esc_attr( 'checked' ) : ''; ?>></td>
 				</tr>
 			</tbody>

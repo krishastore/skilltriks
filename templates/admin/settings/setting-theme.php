@@ -100,7 +100,7 @@ $theme_name = isset( $this->options['theme'] ) ? $this->options['theme'] : '';
 	</ul>
 </div>
 
-<div class="preview-theme-modal wp-dialog stlms-modal bulk-import-modal" id='bulk-import-modal'>
+<div class="preview-theme-modal wp-dialog stlms-modal bulk-import-modal" id="bulk-import-modal">
 	<img src="<?php echo esc_url( STLMS_ASSETS . '/images/theme-preview.png' ); // phpcs:ignore PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage ?>"
 		alt="theme-2-preview" width="666" height="432">
 </div>

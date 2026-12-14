@@ -81,7 +81,8 @@ $ingestion_data = get_transient( 'stlms_video_ingestion_in_progress' );
 	</div>
 	<div class="stlms-media-choose">
 		<label for="stlms_embed_video_url"><?php esc_html_e( 'Add Embed Video URL', 'skilltriks' ); ?></label>
-		<input type="text" id="stlms_embed_video_url" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[media][embed_video_url]" placeholder="<?php esc_attr_e( 'Link', 'skilltriks' ); ?>"
+		<input type="text" id="stlms_embed_video_url" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[media][embed_video_url]"
+			placeholder="<?php esc_attr_e( 'Link', 'skilltriks' ); ?>"
 			value="<?php echo esc_url( $video_url ); ?>">
 	</div>
 </div>
@@ -109,7 +110,8 @@ $ingestion_data = get_transient( 'stlms_video_ingestion_in_progress' );
 	</div>
 	<div class="stlms-media-choose">
 		<label for="stlms_file_url"><?php esc_html_e( 'Add File URL', 'skilltriks' ); ?></label>
-		<input type="text" id="stlms_file_url" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[media][file_url]" placeholder="<?php esc_attr_e( 'File URL', 'skilltriks' ); ?>"
+		<input type="text" id="stlms_file_url" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[media][file_url]"
+			placeholder="<?php esc_attr_e( 'File URL', 'skilltriks' ); ?>"
 			value="<?php echo esc_url( $file_url ); ?>">
 	</div>
 </div>

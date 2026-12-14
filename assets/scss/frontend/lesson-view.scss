@@ -166,7 +166,6 @@
     }
   }
   &__body {
-    // height: calc(100% - 62px);
     height: 100%;
     overflow: auto;
   }
@@ -184,14 +183,6 @@
         visibility: hidden;
       }
     }
-    // .stlms-lesson-video-box {
-    //   padding-bottom: 56.25%;
-    //   &.stlms-pdf-view {
-    //     @include breakpoint(max, $sm) {
-    //       padding-bottom: 140.25%;
-    //     }
-    //   }
-    // }
   }
 }
 
@@ -200,24 +191,12 @@
   position: relative;
   width: 100%;
   height: 100%;
-  // padding-bottom: 44.25%;
   @include transition(all 0.3s ease-in-out);
-  // @include breakpoint(max, $lg) {
-  //   padding-bottom: 56.25%;
-  // }
   > * {
-    // position: absolute;
-    // top: 0;
-    // left: 0;
     width: 100%;
     height: 100%;
     display: block;
   }
-  // &.stlms-pdf-view {
-  //   @include breakpoint(max, $sm) {
-  //     padding-bottom: 140.25%;
-  //   }
-  // }
 }
 
 .stlms-lesson-sidebar {

@@ -115,8 +115,8 @@ if ( isset( $_POST['username'] ) && ! $is_reset_mode ) {
 						<?php wp_nonce_field( \ST\Lms\STLMS_LOGIN_NONCE, '_stlms_nonce' ); ?>
 						<?php if ( $is_reset_mode ) : ?>
 							<div class="stlms-form-group">
-								<label class="stlms-form-label"><?php esc_html_e( 'New Password', 'skilltriks' ); ?></label>
-								<input type="text" name="new_password" class="stlms-form-control" Placeholder="**********" required>
+								<label for="stlms-new-password" class="stlms-form-label"><?php esc_html_e( 'New Password', 'skilltriks' ); ?></label>
+								<input type="text" id="stlms-new-password" name="new_password" class="stlms-form-control" Placeholder="**********" required>
 							</div>
 							<input type="hidden" name="login" value="<?php echo esc_attr( sanitize_user( wp_unslash( $_GET['login'] ) ) ); ?>">
 							<input type="hidden" name="key" value="<?php echo esc_attr( sanitize_text_field( wp_unslash( $_GET['key'] ) ) ); ?>">
@@ -128,8 +128,9 @@ if ( isset( $_POST['username'] ) && ! $is_reset_mode ) {
 							</div>
 						<?php else : ?>
 							<div class="stlms-form-group">
-								<label class="stlms-form-label"><?php esc_html_e( 'Username or Email Address', 'skilltriks' ); ?></label>
-								<input type="text" name="username" class="stlms-form-control" placeholder="<?php esc_attr_e( 'Username or Email Address', 'skilltriks' ); ?>" required>
+								<label for="stlms-forgot-username" class="stlms-form-label"><?php esc_html_e( 'Username or Email Address', 'skilltriks' ); ?></label>
+								<input type="text" id="stlms-forgot-username" name="username" class="stlms-form-control"
+									placeholder="<?php esc_attr_e( 'Username or Email Address', 'skilltriks' ); ?>" required>
 							</div>
 							<div class="stlms-form-footer">
 								<button type="submit" class="stlms-btn stlms-btn-block">

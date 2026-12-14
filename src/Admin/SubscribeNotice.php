@@ -234,7 +234,8 @@ class SubscribeNotice {
 				<p class="stlms-subscribe-description">
 				<?php
 				esc_html_e(
-					'Enter your email address to receive important SkillTriks product updates, new feature announcements, release notifications, and practical LMS tips. Your email helps us keep you informed about what\'s new.',
+					'Enter your email address to receive important SkillTriks product updates, new feature announcements, ' .
+					'release notifications, and practical LMS tips. Your email helps us keep you informed about what\'s new.',
 					'skilltriks'
 				);
 				?>

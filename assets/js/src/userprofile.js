@@ -160,14 +160,14 @@ jQuery(function ($) {
     $('.save-profile').on('click', function(e){
         e.preventDefault();
 
-        let firstName = $('#first-name').val();
-        let lastName = $('#last-name').val();
-        let password = $('#pass1').val();
-        let fileInput = $('#fileInput').length ? $('#fileInput')[0].files[0] : false;
-        let selectTopics = $('#select-topics').val();
+        const firstName = $('#first-name').val();
+        const lastName = $('#last-name').val();
+        const password = $('#pass1').val();
+        const fileInput = $('#fileInput').length ? $('#fileInput')[0].files[0] : false;
+        const selectTopics = $('#select-topics').val();
 
         function updateUserProfile(avatarUrl){
-            let userData = {
+            const userData = {
                 first_name: firstName,
                 last_name: lastName
             };
@@ -205,7 +205,7 @@ jQuery(function ($) {
         }
 
         if(fileInput){
-            let formData = new FormData();
+            const formData = new FormData();
             formData.append('file', fileInput);
 
             $.ajax({
@@ -218,7 +218,7 @@ jQuery(function ($) {
                     xhr.setRequestHeader('X-WP-Nonce', StlmsRestObj.nonce);
                 },
                 success: function(mediaResponse){
-                    let avatarUrl = mediaResponse.source_url;
+                    const avatarUrl = mediaResponse.source_url;
                     updateUserProfile(avatarUrl);
                 },
                 error: function(err){

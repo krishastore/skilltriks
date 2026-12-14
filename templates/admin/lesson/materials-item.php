@@ -42,14 +42,14 @@ foreach ( $materials as $key => $material ) :
 		</ul>
 		<div class="stlms-materials-item hidden">
 			<div class="stlms-media-choose">
-				<label><?php esc_html_e( 'File Title', 'skilltriks' ); ?></label>
-				<input type="text" class="material-file-title" value="<?php echo isset( $material['title'] ) ? esc_attr( $material['title'] ) : ''; ?>"
+				<label for="stlms-material-title-<?php echo (int) $key; ?>"><?php esc_html_e( 'File Title', 'skilltriks' ); ?></label>
+				<input type="text" id="stlms-material-title-<?php echo (int) $key; ?>" class="material-file-title" value="<?php echo isset( $material['title'] ) ? esc_attr( $material['title'] ) : ''; ?>"
 					name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[material][<?php echo (int) $key; ?>][title]"
 					placeholder="<?php esc_attr_e( 'Enter File Title', 'skilltriks' ); ?>">
 			</div>
 			<div class="stlms-media-choose material-type">
-				<label><?php esc_html_e( 'Method', 'skilltriks' ); ?></label>
-				<select name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[material][<?php echo (int) $key; ?>][method]">
+				<label for="stlms-material-method-<?php echo (int) $key; ?>"><?php esc_html_e( 'Method', 'skilltriks' ); ?></label>
+				<select id="stlms-material-method-<?php echo (int) $key; ?>" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[material][<?php echo (int) $key; ?>][method]">
 					<option value="upload"<?php selected( 'upload', $method ); ?>><?php esc_html_e( 'Upload', 'skilltriks' ); ?></option>
 					<option value="external"<?php selected( 'external', $method ); ?>><?php esc_html_e( 'External', 'skilltriks' ); ?></option>
 				</select>
@@ -74,8 +74,8 @@ foreach ( $materials as $key => $material ) :
 				</div>
 			</div>
 			<div class="stlms-media-choose<?php echo esc_attr( 'external' !== $method ? ' hidden' : '' ); ?>" data-media_type="file_url">
-				<label><?php esc_html_e( 'File URL', 'skilltriks' ); ?></label>
-				<input type="text" value="<?php echo isset( $material['external_url'] ) ? esc_url( $material['external_url'] ) : ''; ?>"
+				<label for="stlms-material-url-<?php echo (int) $key; ?>"><?php esc_html_e( 'File URL', 'skilltriks' ); ?></label>
+				<input type="text" id="stlms-material-url-<?php echo (int) $key; ?>" value="<?php echo isset( $material['external_url'] ) ? esc_url( $material['external_url'] ) : ''; ?>"
 					name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[material][<?php echo (int) $key; ?>][external_url]"
 					placeholder="<?php esc_attr_e( 'Enter File URL', 'skilltriks' ); ?>">
 			</div>

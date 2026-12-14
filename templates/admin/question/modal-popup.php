@@ -19,7 +19,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 			</div>
 
 			<div class="stlms-tab-content active" data-tab="assign-quiz-list">
+				<label for="stlms-assign-quiz-search" class="screen-reader-text"><?php esc_html_e( 'Search quiz', 'skilltriks' ); ?></label>
 				<input type="text"
+					id="stlms-assign-quiz-search"
 					placeholder="<?php esc_attr_e( 'Type here to search for the quiz', 'skilltriks' ); ?>"
 					class="stlms-qus-bank-search">
 				<div class="stlms-qus-list" id="stlms_quiz_list">

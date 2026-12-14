@@ -391,7 +391,7 @@ window.wp = window.wp || {};
 			 */
 			saveInlineEdit: function () {
 				const _this = $(this);
-				let params, fields;
+				let params;
 				const page = $(".post_status_page").val() || "";
 				const id = window._inlineEditQuestion.postId;
 
@@ -407,7 +407,7 @@ window.wp = window.wp || {};
 					stlms_nonce: questionObject.nonce
 				};
 
-				fields = $("#edit-" + id)
+				const fields = $("#edit-" + id)
 					.find(":input")
 					.serialize();
 				params = fields + "&" + $.param(params);

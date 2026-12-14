@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <?php wp_nonce_field( STLMS_BASEFILE, 'stlms_nonce', false ); ?>
 <div class="stlms-answer-wrap">
 	<div class="stlms-answer-type">
-		<label for="answers_field">
+		<label for="stlms_answer_type">
 			<?php esc_html_e( 'Select Answer Type', 'skilltriks' ); ?>
 		</label>
 		<select name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[type]" id="stlms_answer_type">
@@ -51,12 +51,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 												<use xlink:href="<?php echo esc_url( STLMS_ASSETS ); ?>/images/sprite.svg#drag"></use>
 											</svg>
 										</div>
-										<input type="text" class="stlms-option-value-input" value="<?php echo esc_attr( $answer ); ?>"
+										<label for="stlms-true-or-false-option-<?php echo (int) $key; ?>" class="screen-reader-text"><?php echo esc_html( $answer ); ?></label>
+										<input type="text" id="stlms-true-or-false-option-<?php echo (int) $key; ?>" class="stlms-option-value-input" value="<?php echo esc_attr( $answer ); ?>"
 											name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[true_or_false][]" readonly>
 									</div>
 								</li>
 								<li class="stlms-option-check-td">
-									<input type="radio" value="<?php echo esc_attr( $key ); ?>"
+									<label for="stlms-true-or-false-correct-<?php echo (int) $key; ?>" class="screen-reader-text"><?php esc_html_e( 'Correct Option', 'skilltriks' ); ?></label>
+									<input type="radio" id="stlms-true-or-false-correct-<?php echo (int) $key; ?>" value="<?php echo esc_attr( $key ); ?>"
 										name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[true_or_false_answers]"<?php checked( wp_hash( $answer ), $corret_answers ); ?>>
 								</li>
 							</ul>
@@ -93,11 +95,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 											</svg>
 										</div>
 										<div class="stlms-options-no"><?php echo esc_html( sprintf( '%s.', isset( $this->alphabets[ $key ] ) ? $this->alphabets[ $key ] : '' ) ); ?></div>
-										<input type="text" value="<?php echo esc_attr( $answer ); ?>" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[multi_choice][]">
+										<label for="stlms-multi-choice-option-<?php echo (int) $key; ?>" class="screen-reader-text"><?php esc_html_e( 'Option', 'skilltriks' ); ?></label>
+										<input type="text" id="stlms-multi-choice-option-<?php echo (int) $key; ?>" value="<?php echo esc_attr( $answer ); ?>" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[multi_choice][]">
 									</div>
 								</li>
 								<li class="stlms-option-check-td">
-									<input type="checkbox" value="<?php echo esc_attr( $key ); ?>"
+									<label for="stlms-multi-choice-correct-<?php echo (int) $key; ?>" class="screen-reader-text"><?php esc_html_e( 'Correct Option', 'skilltriks' ); ?></label>
+									<input type="checkbox" id="stlms-multi-choice-correct-<?php echo (int) $key; ?>" value="<?php echo esc_attr( $key ); ?>"
 										name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[multi_choice_answers][]"
 										<?php echo in_array( wp_hash( $answer ), $corret_answers, true ) ? ' checked' : ''; ?>>
 								</li>
@@ -142,11 +146,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 											</svg>
 										</div>
 										<div class="stlms-options-no"><?php echo esc_html( sprintf( '%s.', isset( $this->alphabets[ $key ] ) ? $this->alphabets[ $key ] : '' ) ); ?></div>
-										<input type="text" value="<?php echo esc_attr( $answer ); ?>" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[single_choice][]">
+										<label for="stlms-single-choice-option-<?php echo (int) $key; ?>" class="screen-reader-text"><?php esc_html_e( 'Option', 'skilltriks' ); ?></label>
+										<input type="text" id="stlms-single-choice-option-<?php echo (int) $key; ?>" value="<?php echo esc_attr( $answer ); ?>" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[single_choice][]">
 									</div>
 								</li>
 								<li class="stlms-option-check-td">
-									<input type="radio" value="<?php echo esc_attr( $key ); ?>"
+									<label for="stlms-single-choice-correct-<?php echo (int) $key; ?>" class="screen-reader-text"><?php esc_html_e( 'Correct Option', 'skilltriks' ); ?></label>
+									<input type="radio" id="stlms-single-choice-correct-<?php echo (int) $key; ?>" value="<?php echo esc_attr( $key ); ?>"
 										name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[single_choice_answers]"<?php checked( wp_hash( $answer ), $corret_answers ); ?>>
 								</li>
 								<li class="stlms-option-action">
@@ -172,13 +178,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<h3><?php esc_html_e( 'Add Accepted Answers', 'skilltriks' ); ?></h3>
 			<ul>
 				<li>
-					<label><?php esc_html_e( 'Mandatory', 'skilltriks' ); ?></label>
-					<input type="text" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[mandatory_answers]" value="<?php echo esc_attr( $mandatory_answers ); ?>">
+					<label for="stlms-mandatory-answer"><?php esc_html_e( 'Mandatory', 'skilltriks' ); ?></label>
+					<input type="text" id="stlms-mandatory-answer" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[mandatory_answers]" value="<?php echo esc_attr( $mandatory_answers ); ?>">
 				</li>
-				<?php foreach ( $optional_answers as $optional_answer ) : ?>
+				<?php foreach ( $optional_answers as $optional_key => $optional_answer ) : ?>
 					<li>
-						<label><?php esc_html_e( 'Optional', 'skilltriks' ); ?></label>
-						<input type="text" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[optional_answers][]" value="<?php echo esc_attr( $optional_answer ); ?>">
+						<label for="stlms-optional-answer-<?php echo (int) $optional_key; ?>"><?php esc_html_e( 'Optional', 'skilltriks' ); ?></label>
+						<input type="text" id="stlms-optional-answer-<?php echo (int) $optional_key; ?>" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[optional_answers][]" value="<?php echo esc_attr( $optional_answer ); ?>">
 					</li>
 				<?php endforeach; ?>
 			</ul>

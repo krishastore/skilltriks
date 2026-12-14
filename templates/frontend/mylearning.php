@@ -96,8 +96,8 @@ $due_soon              = ! empty( $due_soon['due_soon'] ) ? $due_soon['due_soon'
 							<div class="stlms-accordion-collapse">
 								<div class="stlms-pt-20">
 									<div class="stlms-form-group">
-										<label class="stlms-form-label"><?php esc_html_e( 'By Categories', 'skilltriks' ); ?></label>
-										<select class="stlms-form-control category">
+										<label class="stlms-form-label" for="stlms-mylearning-category"><?php esc_html_e( 'By Categories', 'skilltriks' ); ?></label>
+										<select class="stlms-form-control category" id="stlms-mylearning-category">
 											<option value=""><?php esc_html_e( 'Choose', 'skilltriks' ); ?></option>
 											<?php foreach ( $terms_list as $key => $term_level ) : ?>
 												<option value="<?php echo esc_attr( $term_level['id'] ); ?>"
@@ -136,8 +136,8 @@ $due_soon              = ! empty( $due_soon['due_soon'] ) ? $due_soon['due_soon'
 									);
 									?>
 									<div class="stlms-form-group">
-										<label class="stlms-form-label"><?php esc_html_e( 'By Progress', 'skilltriks' ); ?></label>
-										<select class="stlms-form-control progress">
+										<label class="stlms-form-label" for="stlms-mylearning-progress"><?php esc_html_e( 'By Progress', 'skilltriks' ); ?></label>
+										<select class="stlms-form-control progress" id="stlms-mylearning-progress">
 											<option value=""><?php esc_html_e( 'Choose', 'skilltriks' ); ?></option>
 											<?php
 											foreach ( $statistics as $key => $value ) :
@@ -181,7 +181,8 @@ $due_soon              = ! empty( $due_soon['due_soon'] ) ? $due_soon['due_soon'
 					</div>
 					<div class="stlms-sort-by">
 						<form onsubmit="return false;">
-							<select>
+							<label for="stlms-mylearning-sort-by" class="screen-reader-text"><?php esc_html_e( 'Sort By', 'skilltriks' ); ?></label>
+							<select id="stlms-mylearning-sort-by">
 								<option value=""><?php esc_html_e( 'Sort By', 'skilltriks' ); ?></option>
 								<option value="asc"<?php selected( $_orderby, 'asc' ); ?>><?php esc_html_e( 'Alphabetically (A To Z)', 'skilltriks' ); ?></option>
 								<option value="desc"<?php selected( $_orderby, 'desc' ); ?>><?php esc_html_e( 'Alphabetically (Z To A)', 'skilltriks' ); ?></option>

@@ -44,18 +44,18 @@ printf(
 							<span class="screen-reader-text">Show more details</span>
 						</button>
 					</td>
-					<td class="type column-type" data-colname="Course"><input name="users_can[]" type="checkbox" id="users_can_<?php echo esc_html( $cap . '_courses' ); ?>"
+					<td class="type column-type" data-colname="Course"><label for="users_can_<?php echo esc_attr( $cap . '_courses' ); ?>"><span class="screen-reader-text"><?php echo esc_html( $content['label'] . ' - ' . __( 'Course', 'skilltriks' ) ); ?></span><input name="users_can[]" type="checkbox" id="users_can_<?php echo esc_attr( $cap . '_courses' ); ?>"
 						value='<?php echo esc_html( $cap . '_courses' ); ?>'
-						<?php echo ! empty( $role_caps ) && array_key_exists( $cap . '_courses', $role_caps ) ? esc_attr( 'checked' ) : ''; ?>></td>
-					<td class="type column-type" data-colname="Lesson"><input name="users_can[]" type="checkbox" id="users_can_<?php echo esc_html( $cap . '_lessons' ); ?>"
+						<?php echo ! empty( $role_caps ) && array_key_exists( $cap . '_courses', $role_caps ) ? esc_attr( 'checked' ) : ''; ?>></label></td>
+					<td class="type column-type" data-colname="Lesson"><label for="users_can_<?php echo esc_attr( $cap . '_lessons' ); ?>"><span class="screen-reader-text"><?php echo esc_html( $content['label'] . ' - ' . __( 'Lesson', 'skilltriks' ) ); ?></span><input name="users_can[]" type="checkbox" id="users_can_<?php echo esc_attr( $cap . '_lessons' ); ?>"
 						value='<?php echo esc_html( $cap . '_lessons' ); ?>'
-						<?php echo ! empty( $role_caps ) && array_key_exists( $cap . '_lessons', $role_caps ) ? esc_attr( 'checked' ) : ''; ?>></td>
-					<td class="type column-type" data-colname="Question"><input name="users_can[]" type="checkbox"
-						id="users_can_<?php echo esc_html( $cap . '_questions' ); ?>" value='<?php echo esc_html( $cap . '_questions' ); ?>'
-						<?php echo ! empty( $role_caps ) && array_key_exists( $cap . '_questions', $role_caps ) ? esc_attr( 'checked' ) : ''; ?>></td>
-					<td class="type column-type" data-colname="Quiz"><input name="users_can[]" type="checkbox" id="users_can_<?php echo esc_html( $cap . '_quizzes' ); ?>"
+						<?php echo ! empty( $role_caps ) && array_key_exists( $cap . '_lessons', $role_caps ) ? esc_attr( 'checked' ) : ''; ?>></label></td>
+					<td class="type column-type" data-colname="Question"><label for="users_can_<?php echo esc_attr( $cap . '_questions' ); ?>"><span class="screen-reader-text"><?php echo esc_html( $content['label'] . ' - ' . __( 'Question', 'skilltriks' ) ); ?></span><input name="users_can[]" type="checkbox"
+						id="users_can_<?php echo esc_attr( $cap . '_questions' ); ?>" value='<?php echo esc_html( $cap . '_questions' ); ?>'
+						<?php echo ! empty( $role_caps ) && array_key_exists( $cap . '_questions', $role_caps ) ? esc_attr( 'checked' ) : ''; ?>></label></td>
+					<td class="type column-type" data-colname="Quiz"><label for="users_can_<?php echo esc_attr( $cap . '_quizzes' ); ?>"><span class="screen-reader-text"><?php echo esc_html( $content['label'] . ' - ' . __( 'Quiz', 'skilltriks' ) ); ?></span><input name="users_can[]" type="checkbox" id="users_can_<?php echo esc_attr( $cap . '_quizzes' ); ?>"
 						value='<?php echo esc_html( $cap . '_quizzes' ); ?>'
-						<?php echo ! empty( $role_caps ) && array_key_exists( $cap . '_quizzes', $role_caps ) ? esc_attr( 'checked' ) : ''; ?>></td>
+						<?php echo ! empty( $role_caps ) && array_key_exists( $cap . '_quizzes', $role_caps ) ? esc_attr( 'checked' ) : ''; ?>></label></td>
 				</tr>
 				<?php endforeach; ?>
 			</tbody>
@@ -77,8 +77,8 @@ printf(
 							<span class="screen-reader-text">Show more details</span>
 						</button>
 					</td>
-					<td class="type column-type" data-colname="Assign-course"><input name="users_can[]" type="checkbox" id="users_can_assign_course" value='assign_course'
-						<?php echo ! empty( $role_caps ) && array_key_exists( 'assign_course', $role_caps ) ? esc_attr( 'checked' ) : ''; ?>></td>
+					<td class="type column-type" data-colname="Assign-course"><label for="users_can_assign_course"><span class="screen-reader-text"><?php esc_html_e( 'Assign Course', 'skilltriks' ); ?></span><input name="users_can[]" type="checkbox" id="users_can_assign_course" value="assign_course"
+						<?php echo ! empty( $role_caps ) && array_key_exists( 'assign_course', $role_caps ) ? esc_attr( 'checked' ) : ''; ?>></label></td>
 				</tr>
 			</tbody>
 		</table>

@@ -231,7 +231,15 @@ class SubscribeNotice {
 			<div class="stlms-subscribe-form-view">
 				<span class="stlms-subscribe-pill"><?php esc_html_e( 'Recommended', 'skilltriks' ); ?></span>
 				<p id="stlms-subscribe-title" class="stlms-subscribe-title"><?php esc_html_e( 'Stay Connected with SkillTriks LMS!', 'skilltriks' ); ?></p>
-				<p class="stlms-subscribe-description"><?php esc_html_e( 'Enter your email address to receive important SkillTriks product updates, new feature announcements, release notifications, and practical LMS tips. Your email helps us keep you informed about what\'s new.', 'skilltriks' ); ?></p>
+				<p class="stlms-subscribe-description">
+				<?php
+				esc_html_e(
+					'Enter your email address to receive important SkillTriks product updates, new feature announcements, ' .
+					'release notifications, and practical LMS tips. Your email helps us keep you informed about what\'s new.',
+					'skilltriks'
+				);
+				?>
+				</p>
 
 				<form id="stlms-subscribe-form" class="stlms-subscribe-form" method="post" action="<?php echo esc_url( self::BREVO_FORM_ACTION ); ?>" novalidate>
 					<div class="stlms-subscribe-fields">
@@ -257,8 +265,10 @@ class SubscribeNotice {
 					</div>
 
 					<?php // Brevo honeypot: bots fill it, Brevo drops those submissions. ?>
-					<label for="stlms_subscribe_email_check" class="stlms-subscribe-hp" aria-hidden="true"><?php esc_html_e( 'Leave this field empty', 'skilltriks' ); ?></label>
-					<input type="text" id="stlms_subscribe_email_check" name="email_address_check" value="" class="stlms-subscribe-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+					<label for="stlms_subscribe_email_check" class="stlms-subscribe-hp"
+						aria-hidden="true"><?php esc_html_e( 'Leave this field empty', 'skilltriks' ); ?></label>
+					<input type="text" id="stlms_subscribe_email_check" name="email_address_check" value=""
+						class="stlms-subscribe-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
 					<p id="stlms-subscribe-message" class="stlms-subscribe-message" style="display:none;" role="alert" aria-live="polite"></p>
 

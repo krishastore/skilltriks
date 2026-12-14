@@ -74,7 +74,7 @@ if ( 1 === $error_code ) {
 								<button type="submit" class="stlms-btn stlms-btn-block"><?php esc_html_e( 'Sign In', 'skilltriks' ); ?><span class="stlms-loader"></span></button>
 								<?php if ( $auth_url ) : ?>
 								<span class="or-txt">OR</span>
-									<a class='stlms-btn google-sign-in-btn' href="<?php echo esc_url( $auth_url ); ?>">
+									<a class="stlms-btn google-sign-in-btn" href="<?php echo esc_url( $auth_url ); ?>">
 										<svg width="16" height="17" viewBox="0 0 16 17" fill="none" xmlns="http://www.w3.org/2000/svg">
 											<path d="M3.54594 10.1694L2.989 12.2485L0.953406 12.2916C0.345063 11.1633 0 9.87229 0 8.50041C0 7.17382 0.322625 5.92282 0.8945
 												4.82129H0.894937L2.70719 5.15354L3.50106 6.95491C3.33491 7.43932 3.24434 7.95932 3.24434 8.50041C3.24441 9.08766 3.35078 9.65032 3.54594

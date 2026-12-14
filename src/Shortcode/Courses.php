@@ -572,11 +572,11 @@ class Courses extends \ST\Lms\Shortcode\Register implements \ST\Lms\Interfaces\C
 				font-family: inter !important; font-size: 20px; font-weight: bold; color: #012c58;
 			}
 			.pdf-image {
-				max-width: 260px; 
+				max-width: 260px;
 				max-height: 100px;
-			} 
-			p.stlms-pdf-logo { 
-				text-align: center; 
+			}
+			p.stlms-pdf-logo {
+				text-align: center;
 			}
 		}';
 		$mpdf->WriteHTML( $print_media_style, \Mpdf\HTMLParserMode::HEADER_CSS );

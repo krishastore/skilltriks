@@ -85,19 +85,9 @@
     }
   }
 }
-// @include breakpoint( max , 767){
-// 	padding: 10px 25px;
-// }
-// @include breakpoint( min , 1366){
-// 	padding: 15px 35px;
-// }
 
 @mixin breakpoint-between($lower, $upper) {
   @media (min-width: ($lower + px)) and (max-width: ($upper + px)) {
     @content;
   }
 }
-
-// @include breakpoint-between( 1025 , 1140){
-// 	width: 524px
-// }

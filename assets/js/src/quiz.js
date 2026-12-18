@@ -54,7 +54,7 @@ window.wp = window.wp || {};
 				$( document ).on( 'change', '.stlms-answer-type select', function() {
 					const type = $( this ).val();
 					const questionGroup = $(this).parents('li');
-					const questionBox = $( '.' + type, questionGroup );
+					const questionBox = $( `.${type}`, questionGroup );
 					if ( 'true_or_false' === type ) {
 						$( '.stlms-answer-wrap .stlms-add-option', questionGroup ).addClass( 'hidden' );
 					} else {
@@ -194,7 +194,7 @@ window.wp = window.wp || {};
 					},
 					open: function (event, ui) {
 						$('#stlms_qus_list').load(
-							quizModules.contentLoadUrl + ' #stlms_qus_list > *',
+							`${quizModules.contentLoadUrl} #stlms_qus_list > *`,
 							{
 								fetch_question: 1,
 								questionIds: function() {
@@ -307,7 +307,7 @@ window.wp = window.wp || {};
 						.after(function() {
 							$(this).next('p').remove();
 							if( 0 === $(this).find('li:not(.hidden)').length ) {
-								return  '<p>' + questionObject?.i18n.emptySearchResult + '</p>';
+								return  `<p>${questionObject?.i18n.emptySearchResult}</p>`;
 							}
 							return '';
 						})
@@ -392,17 +392,17 @@ window.wp = window.wp || {};
 							newItem.find('input.stlms-qid').val(res.post_id);
 							newItem.find('.stlms-save-questions').attr('data-post_id', res.post_id);
 							newItem.find('input, select, textarea').attr('name', function( i, val ) {
-								val = val.replace(/\[([0-9]+)\]/g, '[' + res.post_id + ']');
+								val = val.replace(/\[([0-9]+)\]/g, `[${res.post_id}]`);
 								return val;
 							});
 							// Move id/for values to the new question id so they don't duplicate the original's.
-							const oldPrefix = 'stlms-quiz-question-' + postId + '-';
-							const newPrefix = 'stlms-quiz-question-' + res.post_id + '-';
+							const oldPrefix = `stlms-quiz-question-${postId}-`;
+							const newPrefix = `stlms-quiz-question-${res.post_id}-`;
 							const swapPrefix = function( i, val ) {
 								return newPrefix + val.slice( oldPrefix.length );
 							};
-							newItem.find('[id^="' + oldPrefix + '"]').attr('id', swapPrefix);
-							newItem.find('label[for^="' + oldPrefix + '"]').attr('for', swapPrefix);
+							newItem.find(`[id^="${oldPrefix}"]`).attr('id', swapPrefix);
+							newItem.find(`label[for^="${oldPrefix}"]`).attr('for', swapPrefix);
 							$(newItem).insertAfter(cloneButton.parents('li'));
 							$(newItem).find('a[data-accordion]').trigger('click');
 						}

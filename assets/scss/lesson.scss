@@ -23,7 +23,8 @@
 	&.hidden {
 		display: none !important;
 	}
-	label{
+	label,
+	.stlms-media-choose__label{
 		width: 178px;
 		font-size: 12px;
 		font-weight: 600;

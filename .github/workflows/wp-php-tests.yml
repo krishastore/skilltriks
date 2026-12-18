@@ -1,4 +1,4 @@
-# WordPress + PHP Compatibility Tests — WP 6.5–6.9 × PHP 8.1–8.5
+# WordPress + PHP Compatibility Tests — WP 6.8–7.2 × PHP 8.3–8.6
 name: WordPress & PHP Compatibility
 
 concurrency:
@@ -63,20 +63,21 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        wp: ["6.5", "6.6", "6.7", "6.8", "6.9"]
-        php: ["8.1", "8.3", "8.4", "8.5"]
+        wp: ["6.8", "6.9", "7.0", "7.1", "7.2"]
+        php: ["8.3", "8.4", "8.5", "8.6"]
         # Exclude incompatible WP + PHP combinations
+        # Source: make.wordpress.org/core/handbook/references/php-compatibility-and-wordpress-versions/
         exclude:
-          # WP 6.5 — supports up to PHP 8.3 (beta)
-          - { wp: "6.5", php: "8.4" }
-          - { wp: "6.5", php: "8.5" }
-          # WP 6.6 — supports up to PHP 8.3 (beta)
-          - { wp: "6.6", php: "8.4" }
-          - { wp: "6.6", php: "8.5" }
-          # WP 6.7 — supports up to PHP 8.4 (beta)
-          - { wp: "6.7", php: "8.5" }
-          # WP 6.8 — supports up to PHP 8.4 (beta)
+          # WP 6.8 — supports up to PHP 8.4
           - { wp: "6.8", php: "8.5" }
+          - { wp: "6.8", php: "8.6" }
+          # WP 6.9 — supports up to PHP 8.5
+          - { wp: "6.9", php: "8.6" }
+          # WP 7.0 — supports up to PHP 8.5
+          - { wp: "7.0", php: "8.6" }
+          # WP 7.1 — supports up to PHP 8.5
+          - { wp: "7.1", php: "8.6" }
+          # WP 7.2 — supports up to PHP 8.6 (no exclusions)
 
     services:
       mysql:
@@ -183,15 +184,15 @@ jobs:
             const path = require('path');
 
             // ── Matrix definition (must match the strategy above) ─────
-            const wpVersions  = ['6.5', '6.6', '6.7', '6.8', '6.9'];
-            const phpVersions = ['8.1', '8.3', '8.4', '8.5'];
+            const wpVersions  = ['6.8', '6.9', '7.0', '7.1', '7.2'];
+            const phpVersions = ['8.3', '8.4', '8.5', '8.6'];
 
             // Excluded combos (same as strategy.matrix.exclude)
             const excluded = new Set([
-              '6.5+8.4', '6.5+8.5',
-              '6.6+8.4', '6.6+8.5',
-              '6.7+8.5',
-              '6.8+8.5',
+              '6.8+8.5', '6.8+8.6',
+              '6.9+8.6',
+              '7.0+8.6',
+              '7.1+8.6',
             ]);
 
             const overallResult = '${{ needs.test.result }}';
@@ -237,7 +238,7 @@ jobs:
             }
 
             // ── Build the matrix table ────────────────────────────────
-            // Header row: | WP \ PHP | 8.1 | 8.3 | 8.4 | 8.5 |
+            // Header row: | WP \ PHP | 8.3 | 8.4 | 8.5 | 8.6 |
             let header = '| WP \\ PHP |';
             let divider = '|:--------|';
             for (const php of phpVersions) {

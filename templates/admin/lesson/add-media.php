@@ -40,9 +40,9 @@ $ingestion_data = get_transient( 'stlms_video_ingestion_in_progress' );
 		if ( \LFI\Stlms\LicenseIntegration::instance()->is_pro() ) :
 			?>
 	<div class="stlms-media-choose ai-chatbot-option">
-		<label>
+		<span class="stlms-media-choose__label">
 			<?php esc_html_e( 'Enable AI Chatbot', 'skilltriks' ); ?>
-		</label>
+		</span>
 		<div>
 			<label for="stlms_media_ai_chatbot">
 				<input type="checkbox" id="stlms_media_ai_chatbot" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[media][ai_chatbot]" value="1"
@@ -63,7 +63,7 @@ $ingestion_data = get_transient( 'stlms_video_ingestion_in_progress' );
 	endif;
 	?>
 	<div class="stlms-media-choose">
-		<label><?php esc_html_e( 'Choose File', 'skilltriks' ); ?></label>
+		<span class="stlms-media-choose__label"><?php esc_html_e( 'Choose File', 'skilltriks' ); ?></span>
 		<div class="stlms-media-file">
 			<?php
 			if ( $video_id ) :
@@ -94,7 +94,7 @@ $ingestion_data = get_transient( 'stlms_video_ingestion_in_progress' );
 </div>
 <div id="media_file" class="stlms-video-type-box<?php echo in_array( $media_type, array( 'video', 'file' ), true ) ? ' hidden' : ''; ?>">
 	<div class="stlms-media-choose">
-		<label><?php esc_html_e( 'Choose File', 'skilltriks' ); ?></label>
+		<span class="stlms-media-choose__label"><?php esc_html_e( 'Choose File', 'skilltriks' ); ?></span>
 		<div class="stlms-media-file">
 			<?php
 			if ( $file_id ) :

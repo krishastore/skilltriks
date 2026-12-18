@@ -57,7 +57,7 @@ foreach ( $materials as $key => $material ) :
 				</select>
 			</div>
 			<div class="stlms-media-choose<?php echo esc_attr( 'upload' !== $method ? ' hidden' : '' ); ?>" data-media_type="choose_file">
-				<label><?php esc_html_e( 'Choose File', 'skilltriks' ); ?></label>
+				<span class="stlms-media-choose__label"><?php esc_html_e( 'Choose File', 'skilltriks' ); ?></span>
 				<div class="stlms-media-file">
 				<?php if ( $media_id ) : ?>
 					<?php $fileurl = wp_get_attachment_url( $media_id ); ?>

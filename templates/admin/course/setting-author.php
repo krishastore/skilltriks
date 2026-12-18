@@ -40,14 +40,14 @@ $active_class    = '';
 	</div>
 	<div class="stlms-author-box">
 		<div class="stlms-media-choose">
-			<label>
+			<span class="stlms-media-choose__label">
 				<?php esc_html_e( 'Authorised Signatory', 'skilltriks' ); ?>
-			</label>
+			</span>
 		</div>
 		<div class="stlms-media-choose show-certificate">
-			<label>
+			<span class="stlms-media-choose__label">
 				<?php esc_html_e( 'Show Course Certificate', 'skilltriks' ); ?>
-			</label>
+			</span>
 			<div>
 				<label for="stlms-course-signature-certificate"><input type="checkbox"
 					id="stlms-course-signature-certificate"
@@ -56,9 +56,9 @@ $active_class    = '';
 			</div>
 		</div>
 		<div class="stlms-media-choose">
-			<label>
+			<span class="stlms-media-choose__label">
 				<?php esc_html_e( 'Choose Signature File', 'skilltriks' ); ?>
-			</label>
+			</span>
 			<div class="stlms-media-file">
 			<?php
 			if ( $image_id ) :
@@ -78,7 +78,7 @@ $active_class    = '';
 			</div>
 		</div>
 		<div class="stlms-media-choose">
-			<label></label>
+			<span class="stlms-media-choose__label"></span>
 			<span>
 				<?php esc_html_e( 'Recommended size: 220px by 80px. Accepted file format: jpeg or png.', 'skilltriks' ); ?>
 			</span>

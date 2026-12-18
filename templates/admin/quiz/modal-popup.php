@@ -30,7 +30,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 <div id="questions_bank" class="hidden" style="max-width:463px">
 	<div class="stlms-qus-bank-modal">
-		<input type="text" placeholder="<?php esc_attr_e( 'Type here to search for the question', 'skilltriks' ); ?>" class="stlms-qus-bank-search">
+		<label for="stlms-quiz-question-search" class="screen-reader-text"><?php esc_html_e( 'Search questions', 'skilltriks' ); ?></label>
+		<input type="text" id="stlms-quiz-question-search"
+			placeholder="<?php esc_attr_e( 'Type here to search for the question', 'skilltriks' ); ?>" class="stlms-qus-bank-search">
 		<div class="stlms-qus-list" id="stlms_qus_list">
 			<?php
 			if ( ! empty( $fetch_request ) ) :

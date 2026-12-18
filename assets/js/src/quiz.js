@@ -395,6 +395,14 @@ window.wp = window.wp || {};
 								val = val.replace(/\[([0-9]+)\]/g, '[' + res.post_id + ']');
 								return val;
 							});
+							// Move id/for values to the new question id so they don't duplicate the original's.
+							const oldPrefix = 'stlms-quiz-question-' + postId + '-';
+							const newPrefix = 'stlms-quiz-question-' + res.post_id + '-';
+							const swapPrefix = function( i, val ) {
+								return newPrefix + val.slice( oldPrefix.length );
+							};
+							newItem.find('[id^="' + oldPrefix + '"]').attr('id', swapPrefix);
+							newItem.find('label[for^="' + oldPrefix + '"]').attr('for', swapPrefix);
 							$(newItem).insertAfter(cloneButton.parents('li'));
 							$(newItem).find('a[data-accordion]').trigger('click');
 						}

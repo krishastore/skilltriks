@@ -16,9 +16,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<li>
 			<div class="stlms-setting-label"><?php esc_html_e( 'Duration', 'skilltriks' ); ?></div>
 			<div class="stlms-setting-option">
-				<input name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[settings][duration]" type="number" class="stlms-setting-number-input" step="1" min="0"
-					value="<?php echo (int) $settings['duration']; ?>">
-				<select name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[settings][duration_type]">
+				<label for="stlms-quiz-duration" class="screen-reader-text"><?php esc_html_e( 'Duration', 'skilltriks' ); ?></label>
+				<input id="stlms-quiz-duration" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[settings][duration]"
+					type="number" class="stlms-setting-number-input"
+					step="1" min="0" value="<?php echo (int) $settings['duration']; ?>">
+				<label for="stlms-quiz-duration-type" class="screen-reader-text"><?php esc_html_e( 'Duration type', 'skilltriks' ); ?></label>
+				<select id="stlms-quiz-duration-type" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[settings][duration_type]">
 					<option value="minute"<?php selected( 'minute', $settings['duration_type'] ); ?>><?php esc_html_e( 'Minute(s)', 'skilltriks' ); ?></option>
 					<option value="hour"<?php selected( 'hour', $settings['duration_type'] ); ?>><?php esc_html_e( 'Hour(s)', 'skilltriks' ); ?></option>
 					<option value="day"<?php selected( 'day', $settings['duration_type'] ); ?>><?php esc_html_e( 'Day(s)', 'skilltriks' ); ?></option>
@@ -29,8 +32,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<li>
 			<div class="stlms-setting-label"><?php esc_html_e( 'Passing Marks', 'skilltriks' ); ?></div>
 			<div class="stlms-setting-option">
-				<input name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[settings][passing_marks]" type="number" class="stlms-setting-number-input" step="1" min="1"
-					value="<?php echo (int) $settings['passing_marks']; ?>">
+				<label for="stlms-quiz-passing-marks" class="screen-reader-text"><?php esc_html_e( 'Passing Marks', 'skilltriks' ); ?></label>
+				<input id="stlms-quiz-passing-marks" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[settings][passing_marks]"
+					type="number" class="stlms-setting-number-input"
+					step="1" min="1" value="<?php echo (int) $settings['passing_marks']; ?>">
 			</div>
 		</li>
 		<li>

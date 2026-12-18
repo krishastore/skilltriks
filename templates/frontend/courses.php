@@ -93,7 +93,8 @@ $courses     = new \WP_Query( $course_args );
 							<div class="stlms-accordion-collapse">
 								<div class="stlms-filter-list">
 									<div class="stlms-form-group">
-										<select class="stlms-form-control category">
+										<label for="stlms-courses-category" class="screen-reader-text"><?php esc_html_e( 'By Categories', 'skilltriks' ); ?></label>
+										<select class="stlms-form-control category" id="stlms-courses-category">
 											<option value=""><?php esc_html_e( 'Choose', 'skilltriks' ); ?></option>
 											<?php foreach ( $terms_list as $key => $term_level ) : ?>
 												<option value="<?php echo esc_attr( $term_level['id'] ); ?>"
@@ -166,7 +167,8 @@ $courses     = new \WP_Query( $course_args );
 					</div>
 					<div class="stlms-sort-by">
 						<form onsubmit="return false;">
-							<select>
+							<label for="stlms-courses-sort-by" class="screen-reader-text"><?php esc_html_e( 'Sort By', 'skilltriks' ); ?></label>
+							<select id="stlms-courses-sort-by">
 								<option value=""><?php esc_html_e( 'Sort By', 'skilltriks' ); ?></option>
 								<option value="asc"<?php selected( $_orderby, 'asc' ); ?>><?php esc_html_e( 'Alphabetically (A To Z)', 'skilltriks' ); ?></option>
 								<option value="desc"<?php selected( $_orderby, 'desc' ); ?>><?php esc_html_e( 'Alphabetically (Z To A)', 'skilltriks' ); ?></option>

@@ -217,7 +217,8 @@ $color_1: #23282d;
 	}
 }
 .stlms-answer-type {
-	label {
+	label,
+	.stlms-answer-type__title {
 		font-size: 14px;
 	}
 }

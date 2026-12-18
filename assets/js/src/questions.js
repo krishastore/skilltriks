@@ -378,6 +378,15 @@ window.wp = window.wp || {};
 					.find("input:checkbox, input:radio")
 					.prop("checked", false)
 					.removeAttr("checked");
+				// Give the cloned row unique id/for values so its labels stay linked to its own fields.
+				questionBank.cloneCount = (questionBank.cloneCount || 0) + 1;
+				newItem.find("[id]").each(function () {
+					const oldId = $(this).attr("id");
+					const newId =
+						oldId.replace(/-new-\d+$/, "") + "-new-" + questionBank.cloneCount;
+					newItem.find('label[for="' + oldId + '"]').attr("for", newId);
+					$(this).attr("id", newId);
+				});
 				$(newItem).insertAfter(lastItem);
 				// Show delete button.
 				$("ul.stlms-options-table__list", parentElement)

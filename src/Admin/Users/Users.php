@@ -174,6 +174,7 @@ class Users extends \ST\Lms\Admin\Core implements \ST\Lms\Interfaces\AdminCore {
 		);
 		?>
 
+		<label for="user_department" class="screen-reader-text"><?php esc_html_e( 'Filter by department', 'skilltriks' ); ?></label>
 		<select name="user_department" id="user_department" class="postform">
 			<option value="0"><?php esc_html_e( 'All Departments', 'skilltriks' ); ?></option>
 			<?php

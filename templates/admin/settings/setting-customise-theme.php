@@ -66,7 +66,13 @@ $theme_name = isset( $this->options['theme'] ) ? $this->options['theme'] : '';
 						<div class="picker">
 							<input id="<?php echo esc_html( $input_id ); ?>" class="color-picker" type="color"
 								value="<?php echo ! empty( $theme_data['colors'][ $color ] ) ? esc_attr( $theme_data['colors'][ $color ] ) : esc_attr( $value ); ?>">
-							<input id="<?php echo esc_html( $input_id ); ?>" name="<?php echo esc_html( $color ); ?>" class="color-input" type="text" autocomplete="off"
+							<label for="<?php echo esc_attr( $input_id . '-value' ); ?>" class="screen-reader-text">
+								<?php
+								/* translators: %s: color name */
+								echo esc_html( sprintf( __( '%s value', 'skilltriks' ), $color_name ) );
+								?>
+							</label>
+							<input id="<?php echo esc_attr( $input_id . '-value' ); ?>" name="<?php echo esc_html( $color ); ?>" class="color-input" type="text" autocomplete="off"
 								spellcheck="false">
 						</div>
 					</div>
@@ -106,7 +112,7 @@ $theme_name = isset( $this->options['theme'] ) ? $this->options['theme'] : '';
 								<ul>
 									<li>
 										<div class="stlms-form-group">
-											<label for="font-family-global"><?php esc_html_e( 'All Headings (Google Fonts)', 'skilltriks' ); ?></label>
+											<label for="font_family_global"><?php esc_html_e( 'All Headings (Google Fonts)', 'skilltriks' ); ?></label>
 											<select class="form-select" data-style="fontFamily" name="font_family_global" data-target="font-family-global" id="font_family_global">
 												<option <?php echo empty( $this->options[ $theme_name ]['typography']['global']['font_family'] ) ? 'selected' : ''; ?>
 													value=""><?php esc_html_e( 'Default', 'skilltriks' ); ?></option>
@@ -139,7 +145,7 @@ $theme_name = isset( $this->options['theme'] ) ? $this->options['theme'] : '';
 									</li>
 									<li>
 										<div class="stlms-form-group">
-											<label for="font-family-body"><?php esc_html_e( 'All Body (Google Fonts)', 'skilltriks' ); ?></label>
+											<label for="font_family_body"><?php esc_html_e( 'All Body (Google Fonts)', 'skilltriks' ); ?></label>
 											<select class="form-select" data-style="fontFamily" name="font_family_body" data-target="font-family-body" id="font_family_body">
 												<option <?php echo empty( $this->options[ $theme_name ]['typography']['body']['font_family'] ) ? 'selected' : ''; ?>
 													value=""><?php esc_html_e( 'Default', 'skilltriks' ); ?></option>

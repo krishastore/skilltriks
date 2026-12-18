@@ -9,6 +9,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Lesson media data, passed in by \ST\Lms\Admin\MetaBoxes\Lesson::render_add_media().
+ *
+ * @var array $media
+ */
 $media_type     = $media['media_type'];
 $video_id       = $media['video_id'];
 $video_url      = $media['embed_video_url'];
@@ -21,11 +26,11 @@ $ingestion_data = get_transient( 'stlms_video_ingestion_in_progress' );
 <?php do_action( 'stlms_lesson_media_before', $media, $this ); ?>
 <input type="hidden" name="stlms_nonce" value="<?php echo esc_attr( wp_create_nonce( STLMS_BASEFILE ) ); ?>">
 <div class="media-type-select">
-	<label><input type="radio" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[media][media_type]"
+	<label for="stlms_media_type_video"><input type="radio" id="stlms_media_type_video" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[media][media_type]"
 		value="video"<?php checked( 'video', $media_type ); ?>> <?php esc_html_e( 'Video', 'skilltriks' ); ?></label>
-	<label><input type="radio" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[media][media_type]"
+	<label for="stlms_media_type_text"><input type="radio" id="stlms_media_type_text" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[media][media_type]"
 		value="text"<?php checked( 'text', $media_type ); ?>> <?php esc_html_e( 'Text', 'skilltriks' ); ?></label>
-	<label><input type="radio" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[media][media_type]"
+	<label for="stlms_media_type_file"><input type="radio" id="stlms_media_type_file" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[media][media_type]"
 		value="file"<?php checked( 'file', $media_type ); ?>> <?php esc_html_e( 'File', 'skilltriks' ); ?></label>
 	<?php do_action( 'stlms_lesson_after_media_type', $media, $this ); ?>
 </div>
@@ -39,8 +44,9 @@ $ingestion_data = get_transient( 'stlms_video_ingestion_in_progress' );
 			<?php esc_html_e( 'Enable AI Chatbot', 'skilltriks' ); ?>
 		</label>
 		<div>
-			<label>
-				<input type="checkbox" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[media][ai_chatbot]" value="1" <?php checked( $has_ai_chatbot, 1 ); ?>
+			<label for="stlms_media_ai_chatbot">
+				<input type="checkbox" id="stlms_media_ai_chatbot" name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[media][ai_chatbot]" value="1"
+					<?php checked( $has_ai_chatbot, 1 ); ?>
 					<?php disabled( ! empty( $ingestion_data ), true ); ?>>
 				<?php
 				if ( ! empty( $ingestion_data ) ) {
@@ -116,6 +122,7 @@ $ingestion_data = get_transient( 'stlms_video_ingestion_in_progress' );
 	</div>
 </div>
 <div id="media_text" class="lesson-media-editor">
+	<label for="media_text_editor" class="screen-reader-text"><?php esc_html_e( 'Lesson text', 'skilltriks' ); ?></label>
 	<textarea name="<?php echo esc_attr( $this->meta_key_prefix ); ?>[media][text]" id="media_text_editor" rows="15" class="wp-editor-area"
 		style="width: 100%;"><?php echo esc_textarea( $text ); ?></textarea>
 </div>

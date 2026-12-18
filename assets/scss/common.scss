@@ -15,7 +15,8 @@ $border-color_1: black transparent transparent transparent;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	label {
+	label,
+	.stlms-answer-type__title {
 		font-size: 12px;
 		font-weight: 600;
 		color: $color_1;

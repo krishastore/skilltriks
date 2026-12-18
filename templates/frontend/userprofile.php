@@ -92,6 +92,7 @@ if ( is_user_logged_in() ) :
 															</button>
 															<div class="stlms-password-field wp-pwd hide-if-js" style="display: none;">
 																<div class="password-input-wrapper">
+																	<label for="pass1" class="screen-reader-text"><?php esc_html_e( 'New Password', 'skilltriks' ); ?></label>
 																	<input type="text" name="pass1" id="pass1" class="stlms-form-control" value=""
 																		autocomplete="new-password" spellcheck="false" aria-describedby="pass-strength-result"
 																		data-pw="<?php echo wp_kses_post( wp_generate_password() ); ?>" disabled="" />
@@ -116,8 +117,8 @@ if ( is_user_logged_in() ) :
 														</div>
 														<div class="pw-weak" style="display: none;">
 															<div class="stlms-form-group">
-																<label>
-																	<input type="checkbox" name="pw_weak" class="pw-checkbox stlms-check" />
+																<label for="stlms-pw-weak">
+																	<input type="checkbox" id="stlms-pw-weak" name="pw_weak" class="pw-checkbox stlms-check" />
 																	<span><?php esc_html_e( 'Confirm use of weak password', 'skilltriks' ); ?></span>
 																</label>
 															</div>
@@ -141,6 +142,7 @@ if ( is_user_logged_in() ) :
 															src="<?php echo $avatar_url ? esc_url( $avatar_url ) : esc_url( $default_avatar ); ?>"
 															alt="<?php esc_attr_e( 'Profile Photo', 'skilltriks' ); ?>" width="220" height="220">
 													</div>
+													<label for="fileInput" class="screen-reader-text"><?php esc_html_e( 'Upload Photo', 'skilltriks' ); ?></label>
 													<input type="file" id="fileInput" accept="image/png, image/jpeg, image/jpg" style="display:none">
 													<div class="stlms-profile-action">
 														<button type="button" class="stlms-btn" id="uploadBtn"><?php esc_html_e( 'Upload Photo', 'skilltriks' ); ?></button>

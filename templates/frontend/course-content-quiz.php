@@ -115,15 +115,18 @@ $total_questions = count( $questions );
 								?>
 								<div class="stlms-quiz-option-list">
 									<ul>
-										<?php foreach ( $answers as $answer ) : ?>
+										<?php
+										foreach ( $answers as $answer_key => $answer ) :
+											$answer_id = 'stlms-quiz-answer-' . $question . '-' . $answer_key;
+											?>
 											<li>
-												<label>
+												<label for="<?php echo esc_attr( $answer_id ); ?>">
 													<?php if ( in_array( $question_type, array( 'true_or_false', 'single_choice' ), true ) ) : ?>
-														<input type="radio" name="stlms_answers[<?php echo esc_attr( (string) $question ); ?>]" class="stlms-check"
-															value="<?php echo esc_attr( wp_hash( trim( $answer ) ) ); ?>">
+														<input type="radio" id="<?php echo esc_attr( $answer_id ); ?>" name="stlms_answers[<?php echo esc_attr( (string) $question ); ?>]"
+															class="stlms-check" value="<?php echo esc_attr( wp_hash( trim( $answer ) ) ); ?>">
 													<?php else : ?>
-														<input type="checkbox" name="stlms_answers[<?php echo esc_attr( (string) $question ); ?>][]" class="stlms-check"
-															value="<?php echo esc_attr( wp_hash( trim( $answer ) ) ); ?>">
+														<input type="checkbox" id="<?php echo esc_attr( $answer_id ); ?>" name="stlms_answers[<?php echo esc_attr( (string) $question ); ?>][]"
+															class="stlms-check" value="<?php echo esc_attr( wp_hash( trim( $answer ) ) ); ?>">
 													<?php endif; ?>
 													<?php echo esc_html( trim( $answer ) ); ?>
 												</label>
@@ -134,8 +137,10 @@ $total_questions = count( $questions );
 							<?php elseif ( 'fill_blank' === $question_type ) : ?>
 								<div class="stlms-quiz-input-ans">
 									<div class="stlms-form-group">
-										<label class="stlms-form-label"><?php esc_html_e( 'Your Answer', 'skilltriks' ); ?></label>
-										<input type="text" name="stlms_written_answer[<?php echo esc_attr( (string) $question ); ?>]" class="stlms-form-control"
+										<label class="stlms-form-label"
+											for="<?php echo esc_attr( 'stlms-quiz-written-answer-' . $question ); ?>"><?php esc_html_e( 'Your Answer', 'skilltriks' ); ?></label>
+										<input type="text" id="<?php echo esc_attr( 'stlms-quiz-written-answer-' . $question ); ?>"
+											name="stlms_written_answer[<?php echo esc_attr( (string) $question ); ?>]" class="stlms-form-control"
 											placeholder="<?php esc_attr_e( 'Enter Your thoughts here...', 'skilltriks' ); ?>">
 									</div>
 								</div>

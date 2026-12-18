@@ -13,7 +13,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 <div id="course_list_modal" class="hidden" style="max-width:463px">
 	<div class="stlms-qus-bank-modal">
-		<input type="text" placeholder="<?php esc_attr_e( 'Type here to search for the course', 'skilltriks' ); ?>" class="stlms-qus-bank-search">
+		<label for="stlms-lesson-course-search" class="screen-reader-text"><?php esc_html_e( 'Search courses', 'skilltriks' ); ?></label>
+		<input type="text" id="stlms-lesson-course-search"
+			placeholder="<?php esc_attr_e( 'Type here to search for the course', 'skilltriks' ); ?>" class="stlms-qus-bank-search">
 		<div class="stlms-qus-list" id="stlms_course_list">
 			<?php
 			if ( ! empty( $fetch_request ) ) :

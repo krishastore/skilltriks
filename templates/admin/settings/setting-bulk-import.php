@@ -19,6 +19,7 @@ use ST\Lms\Helpers\ImportTable as Table;
 			<div class="stlms-media-file">
 				<span class="stlms-media-name"><?php esc_html_e( 'No File Chosen', 'skilltriks' ); ?></span>
 				<div class="filter-wrap">
+					<label for="filter-import-type" class="screen-reader-text"><?php esc_html_e( 'Import type', 'skilltriks' ); ?></label>
 					<select name="filter" id="filter-import-type">
 						<option selected="selected" value="1"><?php esc_html_e( 'Questions', 'skilltriks' ); ?></option>
 						<option value="2"><?php esc_html_e( 'Lessons', 'skilltriks' ); ?></option>

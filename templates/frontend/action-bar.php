@@ -143,7 +143,8 @@ $result_page_url = sprintf( '%s/%s/%d/', untrailingslashit( home_url() ), $cours
 		</div>
 		<div class="stlms-ai-chat__footer">
 			<form class="stlms-ai-chat-form">
-				<textarea class="stlms-ai-chat-input"
+				<label for="stlms-ai-chat-message" class="screen-reader-text"><?php esc_html_e( 'Your message', 'skilltriks' ); ?></label>
+				<textarea id="stlms-ai-chat-message" class="stlms-ai-chat-input"
 					placeholder="<?php esc_attr_e( 'Max 150 characters. letters, numbers, and question punctuation only', 'skilltriks' ); ?>"></textarea>
 				<button type="submit" class="stlms-ai-chat-send-btn">
 					<svg class="icon" width="16" height="16">

@@ -65,13 +65,13 @@ window.wp = window.wp || {};
 
 						if ($post_id > 0) {
 							// define the edit row
-							const $edit_row = $(`#edit-${$post_id}`);
-							const $post_row = $(`#post-${$post_id}`);
+							const $editRow = $(`#edit-${$post_id}`);
+							const $postRow = $(`#post-${$post_id}`);
 
 							// get the data
-							const $levels = $(".column-levels", $post_row).text();
+							const $levels = $(".column-levels", $postRow).text();
 							// populate the data
-							$(".inline-edit-levels select", $edit_row).val(
+							$(".inline-edit-levels select", $editRow).val(
 								$levels?.toLowerCase(),
 							);
 						}

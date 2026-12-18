@@ -7,9 +7,9 @@
 
 $user_role       = isset( $_GET['role'] ) ? sanitize_text_field( wp_unslash( $_GET['role'] ) ) // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	: '';
-$user_role       = preg_replace( '/-/', '_', $user_role );
+$user_role       = str_replace( '-', '_', $user_role );
 $role_caps       = ! empty( get_role( $user_role ) ) ? get_role( $user_role )->capabilities : array();
-$role_name       = preg_replace( '/_/', ' ', $user_role );
+$role_name       = str_replace( '_', ' ', $user_role );
 $capability_list = \ST\Lms\user_capability_list();
 ?>
 

@@ -106,7 +106,7 @@ class Capability extends \WP_List_Table {
 			}
 
 			$role_id     = sanitize_text_field( wp_unslash( $_GET['id'] ) );
-			$role_id     = preg_replace( '/-/', '_', $role_id );
+			$role_id     = str_replace( '-', '_', $role_id );
 			$role_exists = get_option( 'stlms_settings', array() );
 			if ( ! empty( $role_id ) && array_key_exists( $role_id, $role_exists['user_role'] ) ) {
 				if ( ! empty( get_role( $role_id ) ) ) {

@@ -65,8 +65,8 @@ window.wp = window.wp || {};
 
 						if ($post_id > 0) {
 							// define the edit row
-							const $edit_row = $("#edit-" + $post_id);
-							const $post_row = $("#post-" + $post_id);
+							const $edit_row = $(`#edit-${$post_id}`);
+							const $post_row = $(`#post-${$post_id}`);
 
 							// get the data
 							const $levels = $(".column-levels", $post_row).text();
@@ -130,12 +130,12 @@ window.wp = window.wp || {};
 						if (editData[type]) {
 							const optionList = $(
 								".stlms-options-table__body .stlms-options-table__list-wrap",
-								$("#" + type),
+								$(`#${type}`),
 							);
 							optionList.empty();
 							$.each(editData[type], function (n, i) {
 								let optionListTpl = $(
-									"#" + type + "_option",
+									`#${type}_option`,
 								).html();
 								optionListTpl = optionListTpl.replace(
 									"{{VALUE}}",
@@ -155,7 +155,7 @@ window.wp = window.wp || {};
 								);
 								$(optionListTpl).appendTo(optionList);
 							});
-							$("#" + type).removeClass("hidden");
+							$(`#${type}`).removeClass("hidden");
 						} else if ("fill_blank" === type) {
 							let mandatoryTpl = $(
 								"#fill_blank_mandatory",
@@ -164,8 +164,8 @@ window.wp = window.wp || {};
 								"{{VALUE}}",
 								editData?.mandatory,
 							);
-							$("ul", "#" + type).empty();
-							$("ul", "#" + type).append(mandatoryTpl);
+							$("ul", `#${type}`).empty();
+							$("ul", `#${type}`).append(mandatoryTpl);
 							$.each(editData?.optional, function (i, optional) {
 								let optionalTpl = $(
 									"#fill_blank_optional",
@@ -174,9 +174,9 @@ window.wp = window.wp || {};
 									"{{VALUE}}",
 									optional,
 								);
-								$(optionalTpl).appendTo($("ul", "#" + type));
+								$(optionalTpl).appendTo($("ul", `#${type}`));
 							});
-							$("#" + type).removeClass("hidden");
+							$(`#${type}`).removeClass("hidden");
 						}
 
 						// Trigger select type dropdown.
@@ -184,7 +184,7 @@ window.wp = window.wp || {};
 
 						// Show edit row.
 						$(editRow)
-							.attr("id", "edit-" + id)
+							.attr("id", `edit-${id}`)
 							.addClass("inline-editor")
 							.show();
 						q.initSortable(q);
@@ -223,7 +223,7 @@ window.wp = window.wp || {};
 					$(
 						".stlms-answer-group, .inline-edit-col-left .stlms-options-table, .inline-edit-col-left .stlms-add-accepted-answers",
 					).addClass("hidden");
-					$("#" + type).removeClass("hidden");
+					$(`#${type}`).removeClass("hidden");
 				});
 				$("#stlms_answer_type").change();
 
@@ -356,7 +356,7 @@ window.wp = window.wp || {};
 					const AnsId = questionObject.alphabets[index];
 					$(item)
 						.find(".stlms-options-no")
-						.text(AnsId + ".");
+						.text(`${AnsId}.`);
 					$(item).find(".stlms-option-check-td input").val(index);
 				});
 			},
@@ -383,8 +383,8 @@ window.wp = window.wp || {};
 				newItem.find("[id]").each(function () {
 					const oldId = $(this).attr("id");
 					const newId =
-						oldId.replace(/-new-\d+$/, "") + "-new-" + questionBank.cloneCount;
-					newItem.find('label[for="' + oldId + '"]').attr("for", newId);
+						`${oldId.replace(/-new-\d+$/, "")}-new-${questionBank.cloneCount}`;
+					newItem.find(`label[for="${oldId}"]`).attr("for", newId);
 					$(this).attr("id", newId);
 				});
 				$(newItem).insertAfter(lastItem);
@@ -416,10 +416,10 @@ window.wp = window.wp || {};
 					stlms_nonce: questionObject.nonce
 				};
 
-				const fields = $("#edit-" + id)
+				const fields = $(`#edit-${id}`)
 					.find(":input")
 					.serialize();
-				params = fields + "&" + $.param(params);
+				params = `${fields}&${$.param(params)}`;
 
 				// Make Ajax request.
 				$.post(
@@ -427,9 +427,7 @@ window.wp = window.wp || {};
 					params,
 					function (r) {
 						const $errorNotice = $(
-								"#edit-" +
-									id +
-									" .inline-edit-save .notice-error",
+								`#edit-${id} .inline-edit-save .notice-error`,
 							),
 							$error = $errorNotice.find(".error");
 
@@ -441,7 +439,7 @@ window.wp = window.wp || {};
 									.siblings("tr.hidden")
 									.addBack()
 									.remove();
-								$("#edit-" + id)
+								$(`#edit-${id}`)
 									.before(r)
 									.remove();
 								$(window._inlineEditQuestion.editRowId)
@@ -499,7 +497,7 @@ window.wp = window.wp || {};
 					},
 					open: function (event, ui) {
 						$('#assign_quiz').load(
-							questionObject.contentLoadUrl + ' #assign_quiz > *',
+							`${questionObject.contentLoadUrl} #assign_quiz > *`,
 							{
 								fetch_quizzes: 1,
 								post_id: $('#post_ID').val()
@@ -603,7 +601,7 @@ window.wp = window.wp || {};
 						.after(function() {
 							$(this).next('p').remove();
 							if( 0 === $(this).find('li:not(.hidden)').length ) {
-								return  '<p>' + questionObject?.i18n.emptySearchResult + '</p>';
+								return  `<p>${questionObject?.i18n.emptySearchResult}</p>`;
 							}
 							return '';
 						})
@@ -620,8 +618,7 @@ window.wp = window.wp || {};
                     .parents('.stlms-qus-bank-modal')
                     .addClass("searching");
                     $("#stlms_quiz_list").load(
-                        questionObject.contentLoadUrl +
-                            " #stlms_quiz_list > *",
+                        `${questionObject.contentLoadUrl} #stlms_quiz_list > *`,
                         {
 							fetch_quizzes: 1,
 							post_id: $('#post_ID').val(),

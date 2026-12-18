@@ -296,7 +296,7 @@ $courses     = get_posts( $course_args );
 			</div>
 			<div class="stlms-dialog__content">
 				<div class="stlms-form-group">
-					<label for="completion-date"></label>
+					<label for="completion-date"><?php esc_html_e( 'Completion Date', 'skilltriks' ); ?></label>
 					<input type="date" id="completion-date">
 				</div>
 			</div>

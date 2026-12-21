@@ -140,7 +140,7 @@ if ( is_user_logged_in() ) :
 													<div class="stlms-profile-image">
 														<img id="preview"
 															src="<?php echo $avatar_url ? esc_url( $avatar_url ) : esc_url( $default_avatar ); ?>"
-															alt="<?php esc_attr_e( 'Profile Photo', 'skilltriks' ); ?>" width="220" height="220">
+															alt="<?php esc_attr_e( 'User avatar', 'skilltriks' ); ?>" width="220" height="220">
 													</div>
 													<label for="fileInput" class="screen-reader-text"><?php esc_html_e( 'Upload Photo', 'skilltriks' ); ?></label>
 													<input type="file" id="fileInput" accept="image/png, image/jpeg, image/jpg" style="display:none">

@@ -87,22 +87,22 @@ $theme_name = isset( $this->options['theme'] ) ? $this->options['theme'] : '';
 			<?php esc_html_e( 'Choose Fonts', 'skilltriks' ); ?>
 		</div>
 		<div class="stlms-customization-tab">
-			<ul class="nav nav-tabs" id="myTab" role="tablist">
-				<li class="nav-item" role="presentation">
+			<div class="nav nav-tabs" id="myTab" role="tablist">
+				<div class="nav-item">
 					<button class="nav-link active" id="font-family-tab" data-tab="font-family" type="button" role="tab" aria-controls="font-family"
 						aria-selected="true"><?php esc_html_e( 'Font Family', 'skilltriks' ); ?></button>
-				</li>
+				</div>
 				<?php
 				$layout = \ST\Lms\layout_typographies();
 				foreach ( $layout['tag'] as $index => $html_tag ) :
 					$tab_title = ucwords( str_replace( '_', ' ', $html_tag ) );
 					?>
-					<li class="nav-item" role="presentation">
+					<div class="nav-item">
 						<button class="nav-link" id="<?php echo esc_attr( $html_tag ); ?>-tab" data-tab="<?php echo esc_attr( $html_tag ); ?>" type="button" role="tab"
 							aria-controls="<?php echo esc_attr( $html_tag ); ?>" aria-selected="true"><?php echo esc_html( $tab_title ); ?></button>
-					</li>
+					</div>
 				<?php endforeach; ?>
-			</ul>
+			</div>
 			<div class="tab-content stlms-tab-content">
 				<div class="tab-pane active" id="font-family" role="tabpanel" aria-labelledby="font-family-tab">
 					<div class="tab-content-wrap">

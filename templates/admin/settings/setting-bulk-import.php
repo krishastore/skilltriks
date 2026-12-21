@@ -48,7 +48,7 @@ use ST\Lms\Helpers\ImportTable as Table;
 	<div class="stlms-import-data">
 		<div class="stlms-import-msg">
 			<div class="_left">
-				<h3></h3>
+				<h3><?php esc_html_e( 'Upload in Progress', 'skilltriks' ); ?></h3>
 				<div class="import-file-name">
 					<div class="name"></div>
 					<span></span>

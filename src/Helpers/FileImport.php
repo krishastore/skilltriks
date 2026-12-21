@@ -379,25 +379,23 @@ abstract class FileImport {
 			}
 		}
 
-		if ( 'remove' === $data ) {
-			if ( ! empty( $imported_data ) ) {
-				foreach ( $imported_data as $data_id ) {
-					wp_delete_post( $data_id, true );
-				}
-				EL::add(
-					sprintf(
-						'%1$s deleted: %2$s, %3$s ID: %4$d',
-						$post_type[ $import_type ],
-						// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_print_r
-						print_r( $imported_data, true ),
-						$post_type[ $import_type ],
-						$data_id
-					),
-					'info',
-					__FILE__,
-					__LINE__
-				);
+		if ( 'remove' === $data && ! empty( $imported_data ) ) {
+			foreach ( $imported_data as $data_id ) {
+				wp_delete_post( $data_id, true );
 			}
+			EL::add(
+				sprintf(
+					'%1$s deleted: %2$s, %3$s ID: %4$d',
+					$post_type[ $import_type ],
+					// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_print_r
+					print_r( $imported_data, true ),
+					$post_type[ $import_type ],
+					$data_id
+				),
+				'info',
+				__FILE__,
+				__LINE__
+			);
 		}
 
 		wp_send_json(

@@ -603,7 +603,6 @@
   .stlms-course-item {
     display: flex;
     flex-direction: row-reverse;
-    border: 0;
     border-radius: 24px;
     overflow: hidden;
     border: 1px solid $gray;
@@ -1574,7 +1573,6 @@
 }
 
 .stlms-course-completion{
-  height: 100%;
   border: 1px solid $gray;
   box-shadow: 2px 0px 24px rgba(0, 0, 0, 0.04);
   backdrop-filter: blur(24px);

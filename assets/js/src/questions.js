@@ -271,7 +271,7 @@ window.wp = window.wp || {};
 
 				tabs.forEach((tab) => {
 					tab.addEventListener("click", function () {
-						const tabId = this.getAttribute("data-tab");
+						const tabId = this.dataset.tab;
 
 						// Hide all tab contents
 						tabContents.forEach((content) => {

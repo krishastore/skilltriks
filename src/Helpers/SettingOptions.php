@@ -512,24 +512,22 @@ class SettingOptions {
 			$user_role    = isset( $_POST['role'] ) ? sanitize_text_field( wp_unslash( $_POST['role'] ) ) : '';
 			$default_caps = ! empty( get_role( 'editor' ) ) ? get_role( 'editor' )->capabilities : array( 'read' => true );
 
-			if ( ! empty( $user_role ) && ! empty( $caps ) ) {
-				if ( array_key_exists( $user_role, $this->options['user_role'] ) ) {
-					$caps        = array_fill_keys( $caps, true );
-					$role_exists = get_role( $user_role );
-					$caps        = array_merge( $caps, $default_caps );
-					if ( empty( $role_exists ) ) {
-						add_role( $user_role, $this->options['user_role'][ $user_role ], $caps );
-					} else {
-						$existing_caps = get_role( $user_role )->capabilities;
-						foreach ( $caps as $key => $value ) {
-							if ( ! array_key_exists( $key, $existing_caps ) ) {
-								$role_exists->add_cap( $key, true );
-							}
+			if ( ! empty( $user_role ) && ! empty( $caps ) && array_key_exists( $user_role, $this->options['user_role'] ) ) {
+				$caps        = array_fill_keys( $caps, true );
+				$role_exists = get_role( $user_role );
+				$caps        = array_merge( $caps, $default_caps );
+				if ( empty( $role_exists ) ) {
+					add_role( $user_role, $this->options['user_role'][ $user_role ], $caps );
+				} else {
+					$existing_caps = get_role( $user_role )->capabilities;
+					foreach ( $caps as $key => $value ) {
+						if ( ! array_key_exists( $key, $existing_caps ) ) {
+							$role_exists->add_cap( $key, true );
 						}
-						foreach ( $existing_caps as $key => $value ) {
-							if ( ! array_key_exists( $key, $caps ) ) {
-								$role_exists->remove_cap( $key );
-							}
+					}
+					foreach ( $existing_caps as $key => $value ) {
+						if ( ! array_key_exists( $key, $caps ) ) {
+							$role_exists->remove_cap( $key );
 						}
 					}
 				}

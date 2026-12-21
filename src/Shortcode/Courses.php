@@ -122,11 +122,9 @@ class Courses extends \ST\Lms\Shortcode\Register implements \ST\Lms\Interfaces\C
 		// SmartWizard.
 		wp_enqueue_script( $this->handler . '-smartwizard' );
 		wp_enqueue_style( $this->handler . '-smartwizard' );
-		if ( class_exists( \LFI\Stlms\LicenseIntegration::class ) ) {
-			if ( \LFI\Stlms\LicenseIntegration::instance()->is_pro() ) {
-				// Chatbot.
-				wp_enqueue_script( $this->handler . '-chatbot' );
-			}
+		if ( class_exists( \LFI\Stlms\LicenseIntegration::class ) && \LFI\Stlms\LicenseIntegration::instance()->is_pro() ) {
+			// Chatbot.
+			wp_enqueue_script( $this->handler . '-chatbot' );
 		}
 		// Frontend.
 		wp_enqueue_script( $this->handler );

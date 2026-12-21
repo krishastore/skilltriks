@@ -61,7 +61,7 @@ $company_logo = isset( $options['company_logo'] ) ? $options['company_logo'] : 0
 											</td>
 										</tr>
 										<tr>
-											<td style="padding-bottom: 16px;">Thanks</td>
+											<td style="padding-bottom: 16px;"><?php esc_html_e( 'Thanks', 'skilltriks' ); ?></td>
 										</tr>
 										<tr>
 											<td style="padding-top: 04px;">

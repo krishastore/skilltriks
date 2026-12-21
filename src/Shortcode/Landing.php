@@ -36,14 +36,12 @@ class Landing extends \ST\Lms\Shortcode\Register {
 
 		$template_name = 'landing-disabled.php';
 
-		if ( class_exists( \LFI\Stlms\LicenseIntegration::class ) ) :
-			if ( \LFI\Stlms\LicenseIntegration::instance()->is_pro() ) :
-				$template_name = 'landing.php';
-				wp_enqueue_style( $this->handler . '-swiper' );
-				wp_enqueue_script( $this->handler . '-swiper' );
-				wp_enqueue_script( $this->handler . '-chart' );
-				wp_enqueue_script( $this->handler . '-dashboard' );
-			endif;
+		if ( class_exists( \LFI\Stlms\LicenseIntegration::class ) && \LFI\Stlms\LicenseIntegration::instance()->is_pro() ) :
+			$template_name = 'landing.php';
+			wp_enqueue_style( $this->handler . '-swiper' );
+			wp_enqueue_script( $this->handler . '-swiper' );
+			wp_enqueue_script( $this->handler . '-chart' );
+			wp_enqueue_script( $this->handler . '-dashboard' );
 		endif;
 		ob_start();
 		load_template( \ST\Lms\locate_template( $template_name ), false, array() );

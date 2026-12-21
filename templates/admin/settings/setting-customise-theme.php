@@ -104,7 +104,7 @@ $theme_name = isset( $this->options['theme'] ) ? $this->options['theme'] : '';
 				<?php endforeach; ?>
 			</ul>
 			<div class="tab-content stlms-tab-content">
-				<div class="tab-pane active" id="font-family" role="tabpanel" aria-labelledby="font-family-tab" tabindex="0">
+				<div class="tab-pane active" id="font-family" role="tabpanel" aria-labelledby="font-family-tab">
 					<div class="tab-content-wrap">
 						<div class="tab-title"><?php esc_html_e( 'Font Family', 'skilltriks' ); ?></div>
 						<div class="tab-content-row">
@@ -201,8 +201,7 @@ $theme_name = isset( $this->options['theme'] ) ? $this->options['theme'] : '';
 				foreach ( $html_tags as $index => $html_tag ) :
 					$tab_title = ucwords( str_replace( '_', ' ', $html_tag ) );
 					?>
-					<div class="tab-pane stlms-tab-pane" id="<?php echo esc_attr( $html_tag ); ?>" role="tabpanel" aria-labelledby="<?php echo esc_attr( $html_tag ); ?>-tab"
-						tabindex="0">
+					<div class="tab-pane stlms-tab-pane" id="<?php echo esc_attr( $html_tag ); ?>" role="tabpanel" aria-labelledby="<?php echo esc_attr( $html_tag ); ?>-tab">
 						<div class="tab-content-wrap">
 							<div class="tab-title"><?php echo esc_html( $tab_title ); ?></div>
 							<div class="tab-content-row">

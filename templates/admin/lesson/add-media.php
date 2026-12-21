@@ -36,9 +36,8 @@ $ingestion_data = get_transient( 'stlms_video_ingestion_in_progress' );
 </div>
 <div id="media_video" class="stlms-video-type-box<?php echo in_array( $media_type, array( 'text', 'file' ), true ) ? ' hidden' : ''; ?>">
 	<?php
-	if ( class_exists( \LFI\Stlms\LicenseIntegration::class ) ) :
-		if ( \LFI\Stlms\LicenseIntegration::instance()->is_pro() ) :
-			?>
+	if ( class_exists( \LFI\Stlms\LicenseIntegration::class ) && \LFI\Stlms\LicenseIntegration::instance()->is_pro() ) :
+		?>
 	<div class="stlms-media-choose ai-chatbot-option">
 		<span class="stlms-media-choose__label">
 			<?php esc_html_e( 'Enable AI Chatbot', 'skilltriks' ); ?>
@@ -58,8 +57,7 @@ $ingestion_data = get_transient( 'stlms_video_ingestion_in_progress' );
 			</label>
 		</div>
 	</div>
-			<?php
-		endif;
+		<?php
 	endif;
 	?>
 	<div class="stlms-media-choose">

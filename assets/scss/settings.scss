@@ -287,7 +287,6 @@
 			}
 
 			.overlay {
-				transition: 0.5s ease;
 				opacity: 0;
 				visibility: hidden;
 				position: absolute;
@@ -595,7 +594,6 @@
 
 	input {
 		height: 23px;
-		border: none;
 		outline: 0;
 		margin: 0;
 		border: 0;

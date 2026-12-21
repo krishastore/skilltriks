@@ -413,7 +413,7 @@ window.wp = window.wp || {};
 					this.classList.add("active");
 					this.setAttribute("aria-selected", "true");
 
-					const tabId = this.getAttribute("data-tab");
+					const tabId = this.dataset.tab;
 					const tabContent = document.getElementById(tabId);
 
 					document.querySelectorAll(".form-select").forEach((select) => {
@@ -462,9 +462,9 @@ window.wp = window.wp || {};
 		},
 		updatePreviewText: function () {
 			document.querySelectorAll(".form-select").forEach((select) => {
-				const targetId = select.getAttribute("data-target");
+				const targetId = select.dataset.target;
 				const targetPreview = document.getElementById(targetId);
-				const dataStyle = select.getAttribute("data-style");
+				const dataStyle = select.dataset.style;
 		
 				// Apply the initial value from the form on page load
 				const value = select.value;

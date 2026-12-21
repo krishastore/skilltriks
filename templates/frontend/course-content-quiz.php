@@ -27,7 +27,7 @@ $total_questions = count( $questions );
 			<ul class="nav" style="display:none;">
 				<li class="nav-item">
 					<a class="nav-link" href="#step-1">
-						<div class="num">1</div>
+						<div class="num"><?php echo esc_html( number_format_i18n( 1 ) ); ?></div>
 						<?php
 							// phpcs:ignore WordPress.WP.I18n.MissingTranslatorsComment
 							echo esc_html( sprintf( __( 'Step %d', 'skilltriks' ), 1 ) );

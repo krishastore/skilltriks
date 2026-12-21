@@ -79,15 +79,14 @@ abstract class Notification {
 	 * @return string Rendered HTML message.
 	 */
 	protected function render_email_template( $template_name, $args = array() ) {
-		ob_start();
-
 		$template_full_path = STLMS_TEMPLATEPATH . '/email/' . $template_name . '.php';
 
 		if ( ! file_exists( $template_full_path ) ) {
 			return '';
 		}
-		$args = $args; // Resolve ( The method parameter $args is never used ) phpcs warning.
-		require_once $template_full_path;
+
+		ob_start();
+		load_template( $template_full_path, false, $args );
 
 		return ob_get_clean();
 	}

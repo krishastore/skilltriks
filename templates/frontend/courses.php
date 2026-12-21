@@ -324,7 +324,7 @@ $courses     = new \WP_Query( $course_args );
 																echo esc_html( sprintf( __( '%s Lessons', 'skilltriks' ), $total_lessons ) );
 															} else {
 																// phpcs:ignore WordPress.WP.I18n.MissingTranslatorsComment
-																echo esc_html( sprintf( __( '%s Lessons', 'skilltriks' ), $total_lessons ) );
+																echo esc_html( sprintf( __( '%s Lesson', 'skilltriks' ), $total_lessons ) );
 															}
 															?>
 														</li>
